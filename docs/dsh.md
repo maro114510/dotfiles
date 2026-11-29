@@ -82,9 +82,8 @@ Open `https://<host>:10000/` on the device. To remove it, run `tailscale serve -
 ## Tool result inline cap
 
 The home patch sets `maxInlineTokens` of `@deepseek-ai/dsh-spill-policy` to 5000, down from the plugin default of 12500.
-A tool result above the cap keeps its head and tail inline and the whole result in a spill file that the model can read, so no result is lost.
+A tool result above the cap stays fully recoverable from its spill file.
 The set of tools the cap covers does not change.
-The read tool and the skill listing are out of its reach, because the cap applies only to tool results that can be spilled.
 
 ### Unit
 
@@ -94,12 +93,10 @@ The read tool and the skill listing are out of its reach, because the cap applie
 ### Baseline
 
 The data are local DSH session logs from 2026-11-12 to 2026-11-26, one user on one machine, 753 root sessions and 1062 child sessions.
-All dollar figures are API list-price equivalents, and the quota weighting of cache reads and writes is not published.
 
 | Measure | Value |
 |---|---|
 | Carried tool results, share of total cost | About 24%, 95% interval 22.8% to 25.8% |
-| Results above 5000 tokens | 6.3% of tool results and 40.6% of their read cost |
 | Spills at the plugin default | 101 in 79 of 1815 sessions |
 | Spilled results later retrieved | 13 of 101, 12.9%, 95% interval 7.7% to 20.8% |
 | Break-even retrieval rate | 55% overall, and 9.5% per item in the 4000 to 5000 band |
@@ -107,12 +104,11 @@ All dollar figures are API list-price equivalents, and the quota weighting of ca
 | Error rate within 3 steps | 8.7% |
 
 Simulated saving at a cap of 5000, as a share of total cost, is 1.48% gross and 1.09% net in the middle retrieval scenario.
-The net figure ranges from 1.35% in the low scenario to 0.20% in the high one.
 The simulation extrapolates from 101 spills observed at 12500, and the retrieval rate at 5000 has not been observed.
 
 ### Decision rules
 
-- A global setting cannot be split into arms, so the effect is judged by comparing rates before and after over a 14-day window that starts the day the cap is applied.
+- A global setting cannot be split into arms, so the effect is judged by comparing rates before and after over a 14-day window.
 - At least 479 new spills are needed to estimate the retrieval rate within 3 points.
 - Total cost per session tree is observed and not used for the decision.
 
@@ -124,7 +120,6 @@ The simulation extrapolates from 101 spills observed at 12500, and the retrieval
 | Error rate within 3 steps | It exceeds the baseline of 8.7% by 5 points, so it passes 13.7% |
 
 - The cap steps down to 4000 only after the results at 5000 are measured.
-- A harmful rise in the re-issue rate cannot be told from legitimate extra investigation, so a rise is a reason to look at the cases, and the threshold is the point where the cap is withdrawn.
 
 ### Revert
 
