@@ -80,8 +80,6 @@ The rate at which a truncated or spilled result is fetched later depends on how 
 | Measure | Value |
 |---|---|
 | Claude Code, truncated Bash results | A first note of 0 fetches in 600 results was wrong. The spill path had been cut off at 200 characters, so it could not be matched. The corrected rates are in the figure |
-| Spilled results fetched later, mixed population | 13.53%, which mixes Claude at 34.6% with another provider at 5.3%. It is weakened, as the withdrawn claims below say |
-| Spilled results fetched later, DSH | 13 of 101, 12.9%, 95% interval 7.7% to 20.8%, from the DSH Issue linked above |
 
 ![Retrieval of truncated results](https://raw.githubusercontent.com/maro114510/dotfiles/f72f2fba171d9e93b3b65b2ee4afb96ae7e38a98/docs/assets/token-cost/fig11_retrieval.png)
 
