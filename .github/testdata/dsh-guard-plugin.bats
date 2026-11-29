@@ -223,9 +223,11 @@ EOF"
 }
 
 @test "a recursive rm of a temporary directory is allowed" {
+  local real_tmp
+  real_tmp="$(cd /tmp && pwd -P)"
   for command in \
     "rm -rf /tmp/build" \
-    "rm -r /private/tmp/build/out" \
+    "rm -r ${real_tmp}/build/out" \
     "rm -fr /var/folders/ab/cd/T/x" \
     "rm --recursive -f /tmp/a /tmp/b" \
     "rm -rf \"\${TMPDIR}/x\"" \
