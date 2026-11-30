@@ -25,6 +25,8 @@ permissions:
 jobs:
   run:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'opencode'
+    # The run uses no cache, so the call gets no cache access at all.
+    cache-mode: none
     uses: maro114510/dotfiles/.github/workflows/reusable-opencode.yml@main
     with:
       issue: ${{ github.event.issue.number || inputs.issue }}
