@@ -36,7 +36,7 @@ The branch is `opencode/issue-<Issue>-<run id>-<attempt>`, so a rerun never meet
 
 ## Blocks
 
-The key is a service account key that can only call models, so a leaked key cannot be revoked by a run. A run refuses it before it can leave.
+The key is a service account key that can only call models, so a leaked key cannot be revoked by a run. These blocks stop the model from writing the key into a change by accident. They do not stop a steered model: it reaches files outside the checkout through its shell, so it can rewrite the guard script, as the Appendix's Paths list says.
 
 - Generate refuses staged changes holding `oc_sk_` or this run's key, so the artifact never holds the key. Publish refuses `oc_sk_` again. Both search the staged content as text and not the patch, because git stores a binary file, or any file that `.gitattributes` marks binary, as compressed base85.
 - Publish refuses files whose path has a segment `.git`, `.github`, `.opencode`, `.envrc`, `.mise`, `mise.toml`, `.mise.toml`, `mise.local.toml`, or `.mise.local.toml`, at any depth and in any letter case.
