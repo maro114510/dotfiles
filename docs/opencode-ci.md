@@ -63,3 +63,7 @@ Items this design does not cover, listed without a decision.
 - maronium[bot] adds the `opencode` label, which starts a run as the owner's label does.
 - The model reaches the network or files outside the checkout through its shell.
 - The admin merges a draft in maro114510/skills without approving its checks.
+
+## Try it
+
+A run starts when the owner adds the `opencode` label to an Issue the owner opened, or runs the `opencode` workflow by hand with the Issue number. The draft pull request it opens needs a close and reopen to start its checks.
