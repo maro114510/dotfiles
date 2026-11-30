@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-11-26T00:51:03.321259+00:00'
-apm_version: 0.39.0
+generated_at: '2026-11-30T13:29:42.833917+00:00'
+apm_version: 0.39.1
 manifest_targets:
 - claude
 - codex
@@ -30,7 +30,7 @@ dependencies:
 - repo_url: maro114510/private-skills
   name: private-skills
   host: github.com
-  resolved_commit: c26e03a4d629bb9ff2b063c36570ba382c070170
+  resolved_commit: 7c2ec438e4a74d90b8b287a08f4b85b757ead977
   resolved_ref: main
   version: 0.1.0
   package_type: marketplace_plugin
@@ -76,7 +76,7 @@ dependencies:
     .agents/skills/company-interview-prep/references/side-gig.md: sha256:7e9355a1697726a319ee773d55cdd1e985aea4a9a059c102a90ec5c0fdaee64a
     .agents/skills/rust-mentor/SKILL.md: sha256:9c6a2f1cb0e4304fa098482ce817ca0ee9af4af990870565dbfdf1bca43c2275
     .agents/skills/rust-mentor/agents/openai.yaml: sha256:a6860e1128c7917cdb561d83c5c859c89e84308aff734ba0681e78de50761f14
-  content_hash: sha256:89d9d9896d27739626f50c16b5cf8a7a0138fb60687554b7df2369a7cb14640b
+  content_hash: sha256:9ddf502fb8b8b4ec1ec7cf548e8d0019698f81ed1c59d62a57d2210f355aca3e
   package_targets:
   - claude
   - codex
@@ -84,16 +84,16 @@ dependencies:
   native_plugin:
     name: private-skills
     root: .agents/plugins/private-skills
-    fingerprint: sha256:0094c3455df89b88cc144880c9ccc57594f0e367e228a9fc95bab079da169bc5
+    fingerprint: sha256:f809a7e33e8a894400b54a7c03dc56548471fe2e5b44e3fb0215759c4ca20699
     marketplace:
-      name: apm-u-580620a6
-      path: /Users/atsuki.nohira/.agents/plugins
+      name: apm-u-13f238b3
+      path: /Users/nohira/.agents/plugins
   native_declared:
   - claude
 - repo_url: maro114510/skills
   name: skills
   host: github.com
-  resolved_commit: d426a9532518473d9a0bf71e2cf39e07a93a2e81
+  resolved_commit: 1b8c93c30a881cb0bc6389e83239df5873eee122
   resolved_ref: main
   version: 1.2.0
   package_type: marketplace_plugin
@@ -136,6 +136,7 @@ dependencies:
   - .agents/skills/diagram-conventions/references/state.md
   - .agents/skills/domain-master
   - .agents/skills/domain-master/SKILL.md
+  - .agents/skills/domain-master/references/semantic-review.md
   - .agents/skills/extreme-compact
   - .agents/skills/extreme-compact/SKILL.md
   - .agents/skills/frame-problem
@@ -282,6 +283,7 @@ dependencies:
   - .config/opencode/skills/diagram-conventions/references/state.md
   - .config/opencode/skills/domain-master
   - .config/opencode/skills/domain-master/SKILL.md
+  - .config/opencode/skills/domain-master/references/semantic-review.md
   - .config/opencode/skills/extreme-compact
   - .config/opencode/skills/extreme-compact/SKILL.md
   - .config/opencode/skills/frame-problem
@@ -419,7 +421,8 @@ dependencies:
     .agents/skills/diagram-conventions/references/gantt.md: sha256:2e99653b0ba1dafac288cf38598fc8a3b0c34bd374beaa361b47ef44e4477dab
     .agents/skills/diagram-conventions/references/sequence.md: sha256:35114d1c5890af13a22ee5cc2ffa77b37db2f2d99452fd1131f03a573613f851
     .agents/skills/diagram-conventions/references/state.md: sha256:7b257943ff1bc79f3c6170b63f696dfe60d3500d0a5baa4fe8ba5fa747bd9b4b
-    .agents/skills/domain-master/SKILL.md: sha256:0de52141a458a198feccdbc5cf9478a35a6c7df73c481174d2203901a53c024c
+    .agents/skills/domain-master/SKILL.md: sha256:edb1d173c3dbe4c276345c5b51ecbc4ddbc092f2ab9bcbdbc018c7827eb38a14
+    .agents/skills/domain-master/references/semantic-review.md: sha256:f8be0914e2c5ecc771dfa5013d400e282803a0940d0236905daed05894ae627c
     .agents/skills/extreme-compact/SKILL.md: sha256:5d92367fa0535efb8cf4e5e245afc8b141f04aa43c7e00f8dc2802e258dcaa1f
     .agents/skills/frame-problem/SKILL.md: sha256:7482f3b551d3f42bc3468fb8adcaaf5b17bcd71ca4109f5b12b8fb49a0c0b5f7
     .agents/skills/frame-problem/references/question-loop.md: sha256:8e432ef20504effa9b92c83674110a3c793f3ddeb551afcf7635be740ce6d4ec
@@ -445,41 +448,41 @@ dependencies:
     .agents/skills/manage-design-documents/SKILL.md: sha256:1cbcc1e6038d595012ac4a3fcaee31a545ca1d85623ee34a23c36900084b7644
     .agents/skills/manage-design-documents/references/adr.md: sha256:d56595684fc701f848f8ad855b1b93e25f9327ae92f77e774474f48ebd1dfee5
     .agents/skills/manage-design-documents/references/design-doc.md: sha256:6b3ff3bedf5d083776f3ef8fe224b0bbbd04aca502ca989ca0ce4731c17a396f
-    .agents/skills/orchestrate-epic/SKILL.md: sha256:f76427482b15d613ac2e525933c069f5e78a8d3ea2bf5b67359e843074555d96
+    .agents/skills/orchestrate-epic/SKILL.md: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
     .agents/skills/orchestrate-epic/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
     .agents/skills/orchestrate-epic/scripts/oe: sha256:699ef679d5de0507ae53beaeb5bf30563fe55da4e368f46100fb2bcfbd3b3c23
     .agents/skills/orchestrate-epic/scripts/oe-bot.sh: sha256:6189be68b4ec5325b77f896901e58ed5c49106ad518647dcdf470195391a6a9f
     .agents/skills/orchestrate-epic/scripts/oe-brief.sh: sha256:596a31e5ae2e2e6521847ff228408e630ccf9d1bade8765eac725134975a9d8c
-    .agents/skills/orchestrate-epic/scripts/oe-config.sh: sha256:0b6a0b13a9c0e09918c9e5efad1f9715dd5133791eec6a2fb9da67307ae9d65c
+    .agents/skills/orchestrate-epic/scripts/oe-config.sh: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
     .agents/skills/orchestrate-epic/scripts/oe-hold.sh: sha256:c8c8a30540aea8ae938eae6f123b25dcf25f0222a506d5c98487ebd3f6a53cec
     .agents/skills/orchestrate-epic/scripts/oe-question.jq: sha256:d70086fdf21be8cccd70526b86fe788de5d98969aad91dfccc4b2e685b72ea19
     .agents/skills/orchestrate-epic/scripts/oe-question.sh: sha256:12893fc3fe8ea7317d812a9fdd73e20889a07da656e0eefbc3069528541d9777
     .agents/skills/orchestrate-epic/scripts/oe-ready-checks.graphql: sha256:e815c4a17fef50204047a4faef72614bbe88311e080872c8b24bdce736f4ca01
     .agents/skills/orchestrate-epic/scripts/oe-ready-commits.graphql: sha256:aec818f2120d69c7b8c61e8aef201e1e33156fcc6dddddf301babb4dfc5117b8
-    .agents/skills/orchestrate-epic/scripts/oe-ready-epic.graphql: sha256:9d64fd2bc047b14198edb2fcbf02468b8f61847016fd5b25ae805f28c0760ba3
+    .agents/skills/orchestrate-epic/scripts/oe-ready-epic.graphql: sha256:44429b81bfcb987ed7d62a1782c748528ce04e968048bb5e692e03276035c363
     .agents/skills/orchestrate-epic/scripts/oe-ready-head.graphql: sha256:e471a0779b7617e6ad9460f4f9779e35976a86143a04e7511d399dafa58eb705
     .agents/skills/orchestrate-epic/scripts/oe-ready-issue.graphql: sha256:ba6727303a9b3438cefcd677b201828e1157413074a96b6ec961cf958a9c512f
-    .agents/skills/orchestrate-epic/scripts/oe-ready.jq: sha256:114e8300cb040e13d8b23532f1210e9019c860425a2db873397806e3ec6683ee
-    .agents/skills/orchestrate-epic/scripts/oe-ready.sh: sha256:f4240696d769e037d23fb6f06ef29094d900680ab22322f2ba051952edef9f45
+    .agents/skills/orchestrate-epic/scripts/oe-ready.jq: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
+    .agents/skills/orchestrate-epic/scripts/oe-ready.sh: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
     .agents/skills/orchestrate-epic/scripts/oe-records.jq: sha256:dbfd58f651d1b3eee90e944d62e60c7351a7ef6f64ce7642ce4b4c8d6ac411e8
     .agents/skills/orchestrate-epic/scripts/oe-start.sh: sha256:0ec1629362c97067ed077e9495df0acf741d0722453c170e99c70d0910fae885
     .agents/skills/orchestrate-epic/scripts/oe-verdict.sh: sha256:d9faa0de5f6b7ad7f1f7f7f7b1f7787a21c52ed2ed153fe3b29d65f85755c950
-    .agents/skills/orchestrate-epic/scripts/oe-wait.sh: sha256:73f02bfa24cbb56e297972147d6fc83c40b9dfcd500142de3ba94127b9c88e5c
+    .agents/skills/orchestrate-epic/scripts/oe-wait.sh: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
     .agents/skills/orchestrate-epic/scripts/oe-worktree.sh: sha256:931b788704c3a0d8f5f3ae22c1f9d1cc2bde6aa79460b47ebc79ae7007754ecd
     .agents/skills/orchestrate-epic/scripts/test-oe-answer.bats: sha256:802c060ce9d6940ea64784765aa398a6cab3b5583a7cca8c69e7f32789a7ce23
     .agents/skills/orchestrate-epic/scripts/test-oe-bot.bats: sha256:317c8417ed14ec310f3485fd010a7d37f0d1cde8669c6f915c4634f798c59c79
     .agents/skills/orchestrate-epic/scripts/test-oe-brief.bats: sha256:24356bac18cb289d914ff9f483a57770bbeea50f431cdd3ae509d0bc8834be8a
-    .agents/skills/orchestrate-epic/scripts/test-oe-hold.bats: sha256:abc27aad46708ae12d1b97723856c3be13e16eccd2ce1689d55d898b9ec7987e
+    .agents/skills/orchestrate-epic/scripts/test-oe-hold.bats: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
     .agents/skills/orchestrate-epic/scripts/test-oe-question.bats: sha256:4f8194e90dc182f99d9878bfc6e246de73717ddc419bd9c0aac71344cc8a02ec
-    .agents/skills/orchestrate-epic/scripts/test-oe-ready.bats: sha256:ed47f62ce7d158b402b91752b9b80c330070491c84caa472f720c570b896aa1d
-    .agents/skills/orchestrate-epic/scripts/test-oe-start.bats: sha256:5b4c21538e2b4202638f9f05e7813da92484af62c6e708e8daeb8b408b586108
+    .agents/skills/orchestrate-epic/scripts/test-oe-ready.bats: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
+    .agents/skills/orchestrate-epic/scripts/test-oe-start.bats: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
     .agents/skills/orchestrate-epic/scripts/test-oe-verdict.bats: sha256:6102006bd334129f82777d75a6156d5f968f9d4c3801e93e51540a1d65daa114
-    .agents/skills/orchestrate-epic/scripts/test-oe-wait.bats: sha256:492985e9bdc91ab1f03e13b1f34c236efbf7af845b74ff783e8e12aab0f6fe3c
+    .agents/skills/orchestrate-epic/scripts/test-oe-wait.bats: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
     .agents/skills/orchestrate-epic/scripts/test-oe-worktree.bats: sha256:59893c4415ac02f07e7a4ea37b3432925cfaad9d0efd914c93a0c81a7373351a
     .agents/skills/orchestrate-epic/scripts/test-oe.bats: sha256:16e9af472f1793a4b229d3747cb68ff83daceef4414ce56fff07df64a3f90a59
     .agents/skills/orchestrate-epic/scripts/testdata/fake-gh.sh: sha256:eb179296a4bc102a7b575fdfac70b197369e582bf895365f29ad4884b2c4c088
     .agents/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq: sha256:a2e729e937cb3b5a23c3f09b8efc79343969790aedb05f33ab25837eb95190f8
-    .agents/skills/orchestrate-epic/scripts/testdata/fake-github.jq: sha256:16f45a9f3a718296299d330f1b6482097e7fc8db175fb67d9d839b65b53a8e91
+    .agents/skills/orchestrate-epic/scripts/testdata/fake-github.jq: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
     .agents/skills/pick-next/SKILL.md: sha256:10c7125b19a8e90d01da36ce02642624264f0d52f3f716fffd6f64843443eae5
     .agents/skills/pick-next/scripts/pick-discussions.graphql: sha256:181769731b55397814a7927b0c4f2f7d616721450515726fdde2cd7e4d627b73
     .agents/skills/pick-next/scripts/pick-issues.graphql: sha256:bf2a0acedde8438f5f9b58c5306fe20d2c43e929b399ef24288271593483121d
@@ -544,7 +547,8 @@ dependencies:
     .config/opencode/skills/diagram-conventions/references/gantt.md: sha256:2e99653b0ba1dafac288cf38598fc8a3b0c34bd374beaa361b47ef44e4477dab
     .config/opencode/skills/diagram-conventions/references/sequence.md: sha256:35114d1c5890af13a22ee5cc2ffa77b37db2f2d99452fd1131f03a573613f851
     .config/opencode/skills/diagram-conventions/references/state.md: sha256:7b257943ff1bc79f3c6170b63f696dfe60d3500d0a5baa4fe8ba5fa747bd9b4b
-    .config/opencode/skills/domain-master/SKILL.md: sha256:0de52141a458a198feccdbc5cf9478a35a6c7df73c481174d2203901a53c024c
+    .config/opencode/skills/domain-master/SKILL.md: sha256:edb1d173c3dbe4c276345c5b51ecbc4ddbc092f2ab9bcbdbc018c7827eb38a14
+    .config/opencode/skills/domain-master/references/semantic-review.md: sha256:f8be0914e2c5ecc771dfa5013d400e282803a0940d0236905daed05894ae627c
     .config/opencode/skills/extreme-compact/SKILL.md: sha256:5d92367fa0535efb8cf4e5e245afc8b141f04aa43c7e00f8dc2802e258dcaa1f
     .config/opencode/skills/frame-problem/SKILL.md: sha256:7482f3b551d3f42bc3468fb8adcaaf5b17bcd71ca4109f5b12b8fb49a0c0b5f7
     .config/opencode/skills/frame-problem/references/question-loop.md: sha256:8e432ef20504effa9b92c83674110a3c793f3ddeb551afcf7635be740ce6d4ec
@@ -570,41 +574,41 @@ dependencies:
     .config/opencode/skills/manage-design-documents/SKILL.md: sha256:1cbcc1e6038d595012ac4a3fcaee31a545ca1d85623ee34a23c36900084b7644
     .config/opencode/skills/manage-design-documents/references/adr.md: sha256:d56595684fc701f848f8ad855b1b93e25f9327ae92f77e774474f48ebd1dfee5
     .config/opencode/skills/manage-design-documents/references/design-doc.md: sha256:6b3ff3bedf5d083776f3ef8fe224b0bbbd04aca502ca989ca0ce4731c17a396f
-    .config/opencode/skills/orchestrate-epic/SKILL.md: sha256:f76427482b15d613ac2e525933c069f5e78a8d3ea2bf5b67359e843074555d96
+    .config/opencode/skills/orchestrate-epic/SKILL.md: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
     .config/opencode/skills/orchestrate-epic/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
     .config/opencode/skills/orchestrate-epic/scripts/oe: sha256:699ef679d5de0507ae53beaeb5bf30563fe55da4e368f46100fb2bcfbd3b3c23
     .config/opencode/skills/orchestrate-epic/scripts/oe-bot.sh: sha256:6189be68b4ec5325b77f896901e58ed5c49106ad518647dcdf470195391a6a9f
     .config/opencode/skills/orchestrate-epic/scripts/oe-brief.sh: sha256:596a31e5ae2e2e6521847ff228408e630ccf9d1bade8765eac725134975a9d8c
-    .config/opencode/skills/orchestrate-epic/scripts/oe-config.sh: sha256:0b6a0b13a9c0e09918c9e5efad1f9715dd5133791eec6a2fb9da67307ae9d65c
+    .config/opencode/skills/orchestrate-epic/scripts/oe-config.sh: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
     .config/opencode/skills/orchestrate-epic/scripts/oe-hold.sh: sha256:c8c8a30540aea8ae938eae6f123b25dcf25f0222a506d5c98487ebd3f6a53cec
     .config/opencode/skills/orchestrate-epic/scripts/oe-question.jq: sha256:d70086fdf21be8cccd70526b86fe788de5d98969aad91dfccc4b2e685b72ea19
     .config/opencode/skills/orchestrate-epic/scripts/oe-question.sh: sha256:12893fc3fe8ea7317d812a9fdd73e20889a07da656e0eefbc3069528541d9777
     .config/opencode/skills/orchestrate-epic/scripts/oe-ready-checks.graphql: sha256:e815c4a17fef50204047a4faef72614bbe88311e080872c8b24bdce736f4ca01
     .config/opencode/skills/orchestrate-epic/scripts/oe-ready-commits.graphql: sha256:aec818f2120d69c7b8c61e8aef201e1e33156fcc6dddddf301babb4dfc5117b8
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready-epic.graphql: sha256:9d64fd2bc047b14198edb2fcbf02468b8f61847016fd5b25ae805f28c0760ba3
+    .config/opencode/skills/orchestrate-epic/scripts/oe-ready-epic.graphql: sha256:44429b81bfcb987ed7d62a1782c748528ce04e968048bb5e692e03276035c363
     .config/opencode/skills/orchestrate-epic/scripts/oe-ready-head.graphql: sha256:e471a0779b7617e6ad9460f4f9779e35976a86143a04e7511d399dafa58eb705
     .config/opencode/skills/orchestrate-epic/scripts/oe-ready-issue.graphql: sha256:ba6727303a9b3438cefcd677b201828e1157413074a96b6ec961cf958a9c512f
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready.jq: sha256:114e8300cb040e13d8b23532f1210e9019c860425a2db873397806e3ec6683ee
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready.sh: sha256:f4240696d769e037d23fb6f06ef29094d900680ab22322f2ba051952edef9f45
+    .config/opencode/skills/orchestrate-epic/scripts/oe-ready.jq: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
+    .config/opencode/skills/orchestrate-epic/scripts/oe-ready.sh: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
     .config/opencode/skills/orchestrate-epic/scripts/oe-records.jq: sha256:dbfd58f651d1b3eee90e944d62e60c7351a7ef6f64ce7642ce4b4c8d6ac411e8
     .config/opencode/skills/orchestrate-epic/scripts/oe-start.sh: sha256:0ec1629362c97067ed077e9495df0acf741d0722453c170e99c70d0910fae885
     .config/opencode/skills/orchestrate-epic/scripts/oe-verdict.sh: sha256:d9faa0de5f6b7ad7f1f7f7f7b1f7787a21c52ed2ed153fe3b29d65f85755c950
-    .config/opencode/skills/orchestrate-epic/scripts/oe-wait.sh: sha256:73f02bfa24cbb56e297972147d6fc83c40b9dfcd500142de3ba94127b9c88e5c
+    .config/opencode/skills/orchestrate-epic/scripts/oe-wait.sh: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
     .config/opencode/skills/orchestrate-epic/scripts/oe-worktree.sh: sha256:931b788704c3a0d8f5f3ae22c1f9d1cc2bde6aa79460b47ebc79ae7007754ecd
     .config/opencode/skills/orchestrate-epic/scripts/test-oe-answer.bats: sha256:802c060ce9d6940ea64784765aa398a6cab3b5583a7cca8c69e7f32789a7ce23
     .config/opencode/skills/orchestrate-epic/scripts/test-oe-bot.bats: sha256:317c8417ed14ec310f3485fd010a7d37f0d1cde8669c6f915c4634f798c59c79
     .config/opencode/skills/orchestrate-epic/scripts/test-oe-brief.bats: sha256:24356bac18cb289d914ff9f483a57770bbeea50f431cdd3ae509d0bc8834be8a
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-hold.bats: sha256:abc27aad46708ae12d1b97723856c3be13e16eccd2ce1689d55d898b9ec7987e
+    .config/opencode/skills/orchestrate-epic/scripts/test-oe-hold.bats: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
     .config/opencode/skills/orchestrate-epic/scripts/test-oe-question.bats: sha256:4f8194e90dc182f99d9878bfc6e246de73717ddc419bd9c0aac71344cc8a02ec
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-ready.bats: sha256:ed47f62ce7d158b402b91752b9b80c330070491c84caa472f720c570b896aa1d
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-start.bats: sha256:5b4c21538e2b4202638f9f05e7813da92484af62c6e708e8daeb8b408b586108
+    .config/opencode/skills/orchestrate-epic/scripts/test-oe-ready.bats: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
+    .config/opencode/skills/orchestrate-epic/scripts/test-oe-start.bats: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
     .config/opencode/skills/orchestrate-epic/scripts/test-oe-verdict.bats: sha256:6102006bd334129f82777d75a6156d5f968f9d4c3801e93e51540a1d65daa114
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-wait.bats: sha256:492985e9bdc91ab1f03e13b1f34c236efbf7af845b74ff783e8e12aab0f6fe3c
+    .config/opencode/skills/orchestrate-epic/scripts/test-oe-wait.bats: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
     .config/opencode/skills/orchestrate-epic/scripts/test-oe-worktree.bats: sha256:59893c4415ac02f07e7a4ea37b3432925cfaad9d0efd914c93a0c81a7373351a
     .config/opencode/skills/orchestrate-epic/scripts/test-oe.bats: sha256:16e9af472f1793a4b229d3747cb68ff83daceef4414ce56fff07df64a3f90a59
     .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-gh.sh: sha256:eb179296a4bc102a7b575fdfac70b197369e582bf895365f29ad4884b2c4c088
     .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq: sha256:a2e729e937cb3b5a23c3f09b8efc79343969790aedb05f33ab25837eb95190f8
-    .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github.jq: sha256:16f45a9f3a718296299d330f1b6482097e7fc8db175fb67d9d839b65b53a8e91
+    .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github.jq: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
     .config/opencode/skills/pick-next/SKILL.md: sha256:10c7125b19a8e90d01da36ce02642624264f0d52f3f716fffd6f64843443eae5
     .config/opencode/skills/pick-next/scripts/pick-discussions.graphql: sha256:181769731b55397814a7927b0c4f2f7d616721450515726fdde2cd7e4d627b73
     .config/opencode/skills/pick-next/scripts/pick-issues.graphql: sha256:bf2a0acedde8438f5f9b58c5306fe20d2c43e929b399ef24288271593483121d
@@ -633,15 +637,15 @@ dependencies:
     .config/opencode/skills/steering-audit/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
     .config/opencode/skills/tear-down/SKILL.md: sha256:a9fe728d256eef32bcbb0b47c24a401cbb25b11d837ad80b9ae3b49f0983c293
     .config/opencode/skills/why-man/SKILL.md: sha256:761ade2d3fd6d54bdd2b3a8cb702689f5f1b0855d93788f1c06b3a9baab3c41b
-  content_hash: sha256:a88735b272cdd2ca18b6825c182fdd8715f383fbf0659e56b99f49b15c857b8f
+  content_hash: sha256:a36a51cc2552229f4be149fa3f5b86900aca3c2bab4705bc8d760f57f23f4faa
   declared_license: MIT
   native_plugin:
     name: skills
     root: .agents/plugins/skills
-    fingerprint: sha256:262e7bb41100b2bb7862440eb0effc329e9cd92b71d4e18c56bc7e66be9ac96d
+    fingerprint: sha256:a52d7a324268766647391f6690b38d7c513b7aa042da1c06862263c2deddb292
     marketplace:
-      name: apm-u-580620a6
-      path: /Users/atsuki.nohira/.agents/plugins
+      name: apm-u-13f238b3
+      path: /Users/nohira/.agents/plugins
   native_declared:
   - claude
 - repo_url: mizchi/skills
@@ -677,201 +681,6 @@ dependencies:
     .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:0a58ca4405635a7e79944736b93a8844d0b08b65c95a1f09ad971a3e496e82a7
     .config/opencode/skills/empirical-prompt-tuning/SKILL.md: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
   content_hash: sha256:57d571a8de0477775db300e3248080a55a996a3bcc7d8ef4ab1fe0bac88a3a0e
-- repo_url: x-asia/kauche-app
-  name: partner
-  host: github.com
-  resolved_commit: c6c2d3046be357653c559332b71397152fafb597
-  resolved_ref: c6c2d3046be357653c559332b71397152fafb597
-  version: 1.0.0
-  virtual_path: .claude/marketplace/plugins/partner
-  is_virtual: true
-  package_type: marketplace_plugin
-  deployed_files:
-  - .agents/skills/consignment-hub
-  - .agents/skills/consignment-hub/SKILL.md
-  - .agents/skills/consignment-hub/references/create-issue.md
-  - .agents/skills/consignment-hub/references/domain-map.md
-  - .agents/skills/consignment-hub/references/investigate.md
-  - .agents/skills/consignment-hub/references/record-decision.md
-  - .agents/skills/consignment-hub/references/source-map.md
-  - .agents/skills/consignment-hub/references/weekly-review.md
-  - .agents/skills/consignment-hub/scripts/check-hub.sh
-  - .agents/skills/consignment-hub/scripts/check-registration.sh
-  - .agents/skills/consignment-hub/scripts/observe-closed.sh
-  - .agents/skills/consignment-hub/scripts/project-read.sh
-  - .agents/skills/consignment-hub/tests/check-hub.test.sh
-  - .agents/skills/consignment-hub/tests/check-registration.test.sh
-  - .agents/skills/consignment-hub/tests/observe-closed.test.sh
-  - .agents/skills/consignment-hub/tests/project-read.test.sh
-  - .agents/skills/cpc-triage
-  - .agents/skills/cpc-triage/SKILL.md
-  - .agents/skills/grant-order-permission
-  - .agents/skills/grant-order-permission/SKILL.md
-  - .agents/skills/logiless-triage
-  - .agents/skills/logiless-triage/SKILL.md
-  - .agents/skills/logiless-triage/references/article-code-match.sql
-  - .agents/skills/qa-regression
-  - .agents/skills/qa-regression/SKILL.md
-  - .agents/skills/qa-regression/assets/sample-product-image.jpeg
-  - .agents/skills/qa-regression/assets/sample-product-upload.csv
-  - .agents/skills/qa-regression/references/checklist.md
-  - .agents/skills/qa-regression/references/deploy-check.md
-  - .agents/skills/qa-regression/references/notion-report.md
-  - .agents/skills/qa-regression/scripts/check-datadog-monitors.sh
-  - .agents/skills/qa-regression/scripts/check-deploy.sh
-  - .agents/skills/qa-regression/scripts/issue-login-link.sh
-  - .agents/skills/qa-regression/scripts/login.sh
-  - .agents/skills/qa-regression/scripts/prepare-product-csv.sh
-  - .agents/skills/qa-regression/tests/.gitignore
-  - .agents/skills/qa-regression/tests/check-deploy.test.sh
-  - .agents/skills/qa-regression/tests/global-setup.ts
-  - .agents/skills/qa-regression/tests/helpers.ts
-  - .agents/skills/qa-regression/tests/package-lock.json
-  - .agents/skills/qa-regression/tests/package.json
-  - .agents/skills/qa-regression/tests/playwright.config.ts
-  - .agents/skills/qa-regression/tests/specs/orders.spec.ts
-  - .agents/skills/qa-regression/tests/specs/products.spec.ts
-  - .agents/skills/qa-regression/tests/specs/release-additions.spec.ts
-  - .agents/skills/qa-regression/tests/specs/sale-suggestions.spec.ts
-  - .agents/skills/water-plus-triage
-  - .agents/skills/water-plus-triage/SKILL.md
-  - .config/opencode/skills/consignment-hub
-  - .config/opencode/skills/consignment-hub/SKILL.md
-  - .config/opencode/skills/consignment-hub/references/create-issue.md
-  - .config/opencode/skills/consignment-hub/references/domain-map.md
-  - .config/opencode/skills/consignment-hub/references/investigate.md
-  - .config/opencode/skills/consignment-hub/references/record-decision.md
-  - .config/opencode/skills/consignment-hub/references/source-map.md
-  - .config/opencode/skills/consignment-hub/references/weekly-review.md
-  - .config/opencode/skills/consignment-hub/scripts/check-hub.sh
-  - .config/opencode/skills/consignment-hub/scripts/check-registration.sh
-  - .config/opencode/skills/consignment-hub/scripts/observe-closed.sh
-  - .config/opencode/skills/consignment-hub/scripts/project-read.sh
-  - .config/opencode/skills/consignment-hub/tests/check-hub.test.sh
-  - .config/opencode/skills/consignment-hub/tests/check-registration.test.sh
-  - .config/opencode/skills/consignment-hub/tests/observe-closed.test.sh
-  - .config/opencode/skills/consignment-hub/tests/project-read.test.sh
-  - .config/opencode/skills/cpc-triage
-  - .config/opencode/skills/cpc-triage/SKILL.md
-  - .config/opencode/skills/grant-order-permission
-  - .config/opencode/skills/grant-order-permission/SKILL.md
-  - .config/opencode/skills/logiless-triage
-  - .config/opencode/skills/logiless-triage/SKILL.md
-  - .config/opencode/skills/logiless-triage/references/article-code-match.sql
-  - .config/opencode/skills/qa-regression
-  - .config/opencode/skills/qa-regression/SKILL.md
-  - .config/opencode/skills/qa-regression/assets/sample-product-image.jpeg
-  - .config/opencode/skills/qa-regression/assets/sample-product-upload.csv
-  - .config/opencode/skills/qa-regression/references/checklist.md
-  - .config/opencode/skills/qa-regression/references/deploy-check.md
-  - .config/opencode/skills/qa-regression/references/notion-report.md
-  - .config/opencode/skills/qa-regression/scripts/check-datadog-monitors.sh
-  - .config/opencode/skills/qa-regression/scripts/check-deploy.sh
-  - .config/opencode/skills/qa-regression/scripts/issue-login-link.sh
-  - .config/opencode/skills/qa-regression/scripts/login.sh
-  - .config/opencode/skills/qa-regression/scripts/prepare-product-csv.sh
-  - .config/opencode/skills/qa-regression/tests/.gitignore
-  - .config/opencode/skills/qa-regression/tests/check-deploy.test.sh
-  - .config/opencode/skills/qa-regression/tests/global-setup.ts
-  - .config/opencode/skills/qa-regression/tests/helpers.ts
-  - .config/opencode/skills/qa-regression/tests/package-lock.json
-  - .config/opencode/skills/qa-regression/tests/package.json
-  - .config/opencode/skills/qa-regression/tests/playwright.config.ts
-  - .config/opencode/skills/qa-regression/tests/specs/orders.spec.ts
-  - .config/opencode/skills/qa-regression/tests/specs/products.spec.ts
-  - .config/opencode/skills/qa-regression/tests/specs/release-additions.spec.ts
-  - .config/opencode/skills/qa-regression/tests/specs/sale-suggestions.spec.ts
-  - .config/opencode/skills/water-plus-triage
-  - .config/opencode/skills/water-plus-triage/SKILL.md
-  deployed_file_hashes:
-    .agents/skills/consignment-hub/SKILL.md: sha256:b59845f636eff0772e17c67df76d8a2f986ca11a63987b5b908a5ac05cda816e
-    .agents/skills/consignment-hub/references/create-issue.md: sha256:01c3ff15f4a6b9f813063bfa1a28e857c4f54362af945d9cc5ca93b809bbcc13
-    .agents/skills/consignment-hub/references/domain-map.md: sha256:1decdc9953f0d9276fd1e16228ff522f1af57e2e8b1c120c8bf8b27a1699ed7c
-    .agents/skills/consignment-hub/references/investigate.md: sha256:2f5349552eab911e49d2b8463458572a16c829d2007afe3b87c608ec4c467195
-    .agents/skills/consignment-hub/references/record-decision.md: sha256:2b95d52462def50673b68e0081620b6dd27b7549485fd76609e196bcbc12cc46
-    .agents/skills/consignment-hub/references/source-map.md: sha256:7881678b72850952fac8aa01819f7253e3e07e458eb219534df4870b591513cc
-    .agents/skills/consignment-hub/references/weekly-review.md: sha256:915e95f7d63df3c960ad6f151bdedea9bedd5f0337795e3d56e28f47ae4c3dd4
-    .agents/skills/consignment-hub/scripts/check-hub.sh: sha256:c8b50a31d84ab481b87aa738ab12ea5c5eb38efc9e7b7fd08be7b9fae10d3635
-    .agents/skills/consignment-hub/scripts/check-registration.sh: sha256:cbc488cc17f8627b74b49d7d9c9ca883bdc9694d03c625708257d07525af528d
-    .agents/skills/consignment-hub/scripts/observe-closed.sh: sha256:6b2b411518fc419b9463bdd0664fb3a882c7084e0a9bbe7f8a94d716dca93030
-    .agents/skills/consignment-hub/scripts/project-read.sh: sha256:8330429328fde11b6646178ffef1a2248bd384d8b96cd19b789c7663d4235656
-    .agents/skills/consignment-hub/tests/check-hub.test.sh: sha256:4bf3d063e2b30044f40dc6566934163d659c41e8780fc8f6fb1cfbc3fc73a7d9
-    .agents/skills/consignment-hub/tests/check-registration.test.sh: sha256:30d1587c38b7ff3abfc886f206321055fe3e21a3ac8423ea3bfa4b6d5be56044
-    .agents/skills/consignment-hub/tests/observe-closed.test.sh: sha256:2b4a0d84b108c99095b9f3fe5e9e5b2b9ca29ff25c46fb1b586c48742b259cc3
-    .agents/skills/consignment-hub/tests/project-read.test.sh: sha256:36d055ce3012fe577bde7f220ea71d268ce29e82a10d94a6380e0ec602b46590
-    .agents/skills/cpc-triage/SKILL.md: sha256:a7d420e4ba3bd2edb24929d613dc052b2fdaab1e47c6e46866c6348a0071d571
-    .agents/skills/grant-order-permission/SKILL.md: sha256:4a92150ccc58378ec68fdb83f68d7fe34b083f1de29f8e28f83293befe9d0eeb
-    .agents/skills/logiless-triage/SKILL.md: sha256:e15ff21efe1acfc3da99438aca5f44cd18cc505c71f46cdba32631d2248f314f
-    .agents/skills/logiless-triage/references/article-code-match.sql: sha256:71dcf6c27fef82413c4588c57d69f19a8824d2023111668cc946fb22d3c67090
-    .agents/skills/qa-regression/SKILL.md: sha256:ee29164119c8774ea8feeea3acac1099556f0cbcb848a811089b74499405cb64
-    .agents/skills/qa-regression/assets/sample-product-image.jpeg: sha256:81f840a32f3dfede7786eca0cadbc7a6a580dfdd55cd5788609d191f3c0fedc5
-    .agents/skills/qa-regression/assets/sample-product-upload.csv: sha256:88785a3d7dd388b6b0b8901ee2c4523e70c4dc3562b1f23b0a8beaa4ca7feedf
-    .agents/skills/qa-regression/references/checklist.md: sha256:38268473742ab5a1d05331df9b0bc5bd885d0b7ab727626fee7271d2e4ad884e
-    .agents/skills/qa-regression/references/deploy-check.md: sha256:2277a4b9d70b47b64ac2036becdf72c115db2dfe834c6e465b95973832ecba1b
-    .agents/skills/qa-regression/references/notion-report.md: sha256:4bfd23a091ace5095e1429d196ed85f7dd2bad6c90cc511a0e5c65e0141ffc1d
-    .agents/skills/qa-regression/scripts/check-datadog-monitors.sh: sha256:5dd6ce30f6d8f58f2f38eb6ec0e83c6c32d9e523e0302ff93a95697166311793
-    .agents/skills/qa-regression/scripts/check-deploy.sh: sha256:94f814fe6c417826d61844ed560a3b3ac6a95b42d3a32a7f29536456f1bde434
-    .agents/skills/qa-regression/scripts/issue-login-link.sh: sha256:3673cf2cb05a88fea1afc524bfe12dd85bf1d73d0c7add4444e4df97d80a2af8
-    .agents/skills/qa-regression/scripts/login.sh: sha256:58a5b348aa6158122e9565fd2ac53681088d60845ca8fea4bc8c5d9643eb96b1
-    .agents/skills/qa-regression/scripts/prepare-product-csv.sh: sha256:6e3919c43f23ed09029c4fa0624f1c17f6372ba1123c03bc399efff64f65a9c1
-    .agents/skills/qa-regression/tests/.gitignore: sha256:74ca265d0617bb8cbdf121f792125d7dee5f4ef32ade123420c3c42210d34b06
-    .agents/skills/qa-regression/tests/check-deploy.test.sh: sha256:8275e0634d09fda2149a4da2e02313df8db0ce8742d6a5f583b222ed2fb4a58d
-    .agents/skills/qa-regression/tests/global-setup.ts: sha256:ddfc91c0469d12e6f899949878bd3a89169948469b75942793aee14d20e43e90
-    .agents/skills/qa-regression/tests/helpers.ts: sha256:20a7b190de09cc6d2b6973b3420c2503cfa3815a264806bb2bc3b43bd054d409
-    .agents/skills/qa-regression/tests/package-lock.json: sha256:f978cf1e2db6799da39a3a04998f6ed8ac7e5f1a3fbe831a3b51357e25b1cb3e
-    .agents/skills/qa-regression/tests/package.json: sha256:cfed27b1dbd5804129081df39a1b202a8046c06122c5fcc437b6ca5d885f3336
-    .agents/skills/qa-regression/tests/playwright.config.ts: sha256:b3ed702becb34243dccf0713eda08a436ac171a7a8a0ea7e8d5d36ffb87fb5b4
-    .agents/skills/qa-regression/tests/specs/orders.spec.ts: sha256:69558d78adb396b154ef3feac99a4c98345a2bb3f5b1b1e88fd2be1683dbea84
-    .agents/skills/qa-regression/tests/specs/products.spec.ts: sha256:deb3abf0d3809756ece6a2b786584f7e080e84fdb49d7f2f2c6f5e8fb124535e
-    .agents/skills/qa-regression/tests/specs/release-additions.spec.ts: sha256:b1bb4e4936bb056994d4a4959a099908d521035e93f9d1b5cc790143c78dea80
-    .agents/skills/qa-regression/tests/specs/sale-suggestions.spec.ts: sha256:6ae6b00ca1ee5ad52f458fd975718f15307fdbf0cd12ba3636760958c393e764
-    .agents/skills/water-plus-triage/SKILL.md: sha256:2e991354af9e3a5564f2597ea2a8bb37f7d47ce4f906d0a9dffd9bf532dcbac6
-    .config/opencode/skills/consignment-hub/SKILL.md: sha256:b59845f636eff0772e17c67df76d8a2f986ca11a63987b5b908a5ac05cda816e
-    .config/opencode/skills/consignment-hub/references/create-issue.md: sha256:01c3ff15f4a6b9f813063bfa1a28e857c4f54362af945d9cc5ca93b809bbcc13
-    .config/opencode/skills/consignment-hub/references/domain-map.md: sha256:1decdc9953f0d9276fd1e16228ff522f1af57e2e8b1c120c8bf8b27a1699ed7c
-    .config/opencode/skills/consignment-hub/references/investigate.md: sha256:2f5349552eab911e49d2b8463458572a16c829d2007afe3b87c608ec4c467195
-    .config/opencode/skills/consignment-hub/references/record-decision.md: sha256:2b95d52462def50673b68e0081620b6dd27b7549485fd76609e196bcbc12cc46
-    .config/opencode/skills/consignment-hub/references/source-map.md: sha256:7881678b72850952fac8aa01819f7253e3e07e458eb219534df4870b591513cc
-    .config/opencode/skills/consignment-hub/references/weekly-review.md: sha256:915e95f7d63df3c960ad6f151bdedea9bedd5f0337795e3d56e28f47ae4c3dd4
-    .config/opencode/skills/consignment-hub/scripts/check-hub.sh: sha256:c8b50a31d84ab481b87aa738ab12ea5c5eb38efc9e7b7fd08be7b9fae10d3635
-    .config/opencode/skills/consignment-hub/scripts/check-registration.sh: sha256:cbc488cc17f8627b74b49d7d9c9ca883bdc9694d03c625708257d07525af528d
-    .config/opencode/skills/consignment-hub/scripts/observe-closed.sh: sha256:6b2b411518fc419b9463bdd0664fb3a882c7084e0a9bbe7f8a94d716dca93030
-    .config/opencode/skills/consignment-hub/scripts/project-read.sh: sha256:8330429328fde11b6646178ffef1a2248bd384d8b96cd19b789c7663d4235656
-    .config/opencode/skills/consignment-hub/tests/check-hub.test.sh: sha256:4bf3d063e2b30044f40dc6566934163d659c41e8780fc8f6fb1cfbc3fc73a7d9
-    .config/opencode/skills/consignment-hub/tests/check-registration.test.sh: sha256:30d1587c38b7ff3abfc886f206321055fe3e21a3ac8423ea3bfa4b6d5be56044
-    .config/opencode/skills/consignment-hub/tests/observe-closed.test.sh: sha256:2b4a0d84b108c99095b9f3fe5e9e5b2b9ca29ff25c46fb1b586c48742b259cc3
-    .config/opencode/skills/consignment-hub/tests/project-read.test.sh: sha256:36d055ce3012fe577bde7f220ea71d268ce29e82a10d94a6380e0ec602b46590
-    .config/opencode/skills/cpc-triage/SKILL.md: sha256:a7d420e4ba3bd2edb24929d613dc052b2fdaab1e47c6e46866c6348a0071d571
-    .config/opencode/skills/grant-order-permission/SKILL.md: sha256:4a92150ccc58378ec68fdb83f68d7fe34b083f1de29f8e28f83293befe9d0eeb
-    .config/opencode/skills/logiless-triage/SKILL.md: sha256:e15ff21efe1acfc3da99438aca5f44cd18cc505c71f46cdba32631d2248f314f
-    .config/opencode/skills/logiless-triage/references/article-code-match.sql: sha256:71dcf6c27fef82413c4588c57d69f19a8824d2023111668cc946fb22d3c67090
-    .config/opencode/skills/qa-regression/SKILL.md: sha256:ee29164119c8774ea8feeea3acac1099556f0cbcb848a811089b74499405cb64
-    .config/opencode/skills/qa-regression/assets/sample-product-image.jpeg: sha256:81f840a32f3dfede7786eca0cadbc7a6a580dfdd55cd5788609d191f3c0fedc5
-    .config/opencode/skills/qa-regression/assets/sample-product-upload.csv: sha256:88785a3d7dd388b6b0b8901ee2c4523e70c4dc3562b1f23b0a8beaa4ca7feedf
-    .config/opencode/skills/qa-regression/references/checklist.md: sha256:38268473742ab5a1d05331df9b0bc5bd885d0b7ab727626fee7271d2e4ad884e
-    .config/opencode/skills/qa-regression/references/deploy-check.md: sha256:2277a4b9d70b47b64ac2036becdf72c115db2dfe834c6e465b95973832ecba1b
-    .config/opencode/skills/qa-regression/references/notion-report.md: sha256:4bfd23a091ace5095e1429d196ed85f7dd2bad6c90cc511a0e5c65e0141ffc1d
-    .config/opencode/skills/qa-regression/scripts/check-datadog-monitors.sh: sha256:5dd6ce30f6d8f58f2f38eb6ec0e83c6c32d9e523e0302ff93a95697166311793
-    .config/opencode/skills/qa-regression/scripts/check-deploy.sh: sha256:94f814fe6c417826d61844ed560a3b3ac6a95b42d3a32a7f29536456f1bde434
-    .config/opencode/skills/qa-regression/scripts/issue-login-link.sh: sha256:3673cf2cb05a88fea1afc524bfe12dd85bf1d73d0c7add4444e4df97d80a2af8
-    .config/opencode/skills/qa-regression/scripts/login.sh: sha256:58a5b348aa6158122e9565fd2ac53681088d60845ca8fea4bc8c5d9643eb96b1
-    .config/opencode/skills/qa-regression/scripts/prepare-product-csv.sh: sha256:6e3919c43f23ed09029c4fa0624f1c17f6372ba1123c03bc399efff64f65a9c1
-    .config/opencode/skills/qa-regression/tests/.gitignore: sha256:74ca265d0617bb8cbdf121f792125d7dee5f4ef32ade123420c3c42210d34b06
-    .config/opencode/skills/qa-regression/tests/check-deploy.test.sh: sha256:8275e0634d09fda2149a4da2e02313df8db0ce8742d6a5f583b222ed2fb4a58d
-    .config/opencode/skills/qa-regression/tests/global-setup.ts: sha256:ddfc91c0469d12e6f899949878bd3a89169948469b75942793aee14d20e43e90
-    .config/opencode/skills/qa-regression/tests/helpers.ts: sha256:20a7b190de09cc6d2b6973b3420c2503cfa3815a264806bb2bc3b43bd054d409
-    .config/opencode/skills/qa-regression/tests/package-lock.json: sha256:f978cf1e2db6799da39a3a04998f6ed8ac7e5f1a3fbe831a3b51357e25b1cb3e
-    .config/opencode/skills/qa-regression/tests/package.json: sha256:cfed27b1dbd5804129081df39a1b202a8046c06122c5fcc437b6ca5d885f3336
-    .config/opencode/skills/qa-regression/tests/playwright.config.ts: sha256:b3ed702becb34243dccf0713eda08a436ac171a7a8a0ea7e8d5d36ffb87fb5b4
-    .config/opencode/skills/qa-regression/tests/specs/orders.spec.ts: sha256:69558d78adb396b154ef3feac99a4c98345a2bb3f5b1b1e88fd2be1683dbea84
-    .config/opencode/skills/qa-regression/tests/specs/products.spec.ts: sha256:deb3abf0d3809756ece6a2b786584f7e080e84fdb49d7f2f2c6f5e8fb124535e
-    .config/opencode/skills/qa-regression/tests/specs/release-additions.spec.ts: sha256:b1bb4e4936bb056994d4a4959a099908d521035e93f9d1b5cc790143c78dea80
-    .config/opencode/skills/qa-regression/tests/specs/sale-suggestions.spec.ts: sha256:6ae6b00ca1ee5ad52f458fd975718f15307fdbf0cd12ba3636760958c393e764
-    .config/opencode/skills/water-plus-triage/SKILL.md: sha256:2e991354af9e3a5564f2597ea2a8bb37f7d47ce4f906d0a9dffd9bf532dcbac6
-  content_hash: sha256:bf4e669b64eada41208b2f8cde09ba32d8b454be30ecc9d761f8c32ccc2f4c6b
-  package_targets:
-  - codex
-  - opencode
 - repo_url: yoshiko-pg/difit
   name: difit
   host: github.com
@@ -1235,168 +1044,6 @@ deployments:
   content_hash: sha256:7e9355a1697726a319ee773d55cdd1e985aea4a9a059c102a90ec5c0fdaee64a
 - kind: project-relative
   target: codex
-  value: .agents/skills/consignment-hub
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:b59845f636eff0772e17c67df76d8a2f986ca11a63987b5b908a5ac05cda816e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/references/create-issue.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:01c3ff15f4a6b9f813063bfa1a28e857c4f54362af945d9cc5ca93b809bbcc13
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/references/domain-map.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:1decdc9953f0d9276fd1e16228ff522f1af57e2e8b1c120c8bf8b27a1699ed7c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/references/investigate.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2f5349552eab911e49d2b8463458572a16c829d2007afe3b87c608ec4c467195
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/references/record-decision.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2b95d52462def50673b68e0081620b6dd27b7549485fd76609e196bcbc12cc46
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/references/source-map.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:7881678b72850952fac8aa01819f7253e3e07e458eb219534df4870b591513cc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/references/weekly-review.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:915e95f7d63df3c960ad6f151bdedea9bedd5f0337795e3d56e28f47ae4c3dd4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/scripts/check-hub.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:c8b50a31d84ab481b87aa738ab12ea5c5eb38efc9e7b7fd08be7b9fae10d3635
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/scripts/check-registration.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:cbc488cc17f8627b74b49d7d9c9ca883bdc9694d03c625708257d07525af528d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/scripts/observe-closed.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:6b2b411518fc419b9463bdd0664fb3a882c7084e0a9bbe7f8a94d716dca93030
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/scripts/project-read.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:8330429328fde11b6646178ffef1a2248bd384d8b96cd19b789c7663d4235656
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/tests/check-hub.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:4bf3d063e2b30044f40dc6566934163d659c41e8780fc8f6fb1cfbc3fc73a7d9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/tests/check-registration.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:30d1587c38b7ff3abfc886f206321055fe3e21a3ac8423ea3bfa4b6d5be56044
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/tests/observe-closed.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2b4a0d84b108c99095b9f3fe5e9e5b2b9ca29ff25c46fb1b586c48742b259cc3
-- kind: project-relative
-  target: codex
-  value: .agents/skills/consignment-hub/tests/project-read.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:36d055ce3012fe577bde7f220ea71d268ce29e82a10d94a6380e0ec602b46590
-- kind: project-relative
-  target: codex
-  value: .agents/skills/cpc-triage
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/cpc-triage/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:a7d420e4ba3bd2edb24929d613dc052b2fdaab1e47c6e46866c6348a0071d571
-- kind: project-relative
-  target: codex
   value: .agents/skills/create-github-issues
   runtime: null
   scope: user
@@ -1754,7 +1401,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0de52141a458a198feccdbc5cf9478a35a6c7df73c481174d2203901a53c024c
+  content_hash: sha256:edb1d173c3dbe4c276345c5b51ecbc4ddbc092f2ab9bcbdbc018c7827eb38a14
+- kind: project-relative
+  target: codex
+  value: .agents/skills/domain-master/references/semantic-review.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:f8be0914e2c5ecc771dfa5013d400e282803a0940d0236905daed05894ae627c
 - kind: project-relative
   target: codex
   value: .agents/skills/empirical-prompt-tuning
@@ -1845,24 +1501,6 @@ deployments:
   - maro114510/skills
   active_owner: maro114510/skills
   content_hash: sha256:e7beb1dbc4f13862166550f429c0bbc6d05dbf59f69f80edc672a34c911000ee
-- kind: project-relative
-  target: codex
-  value: .agents/skills/grant-order-permission
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/grant-order-permission/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:4a92150ccc58378ec68fdb83f68d7fe34b083f1de29f8e28f83293befe9d0eeb
 - kind: project-relative
   target: codex
   value: .agents/skills/herdr
@@ -2063,33 +1701,6 @@ deployments:
   content_hash: sha256:3e04d454e06399de32e8f5af61043affebc2189a085abc8940efe3e9c0a8a0c4
 - kind: project-relative
   target: codex
-  value: .agents/skills/logiless-triage
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/logiless-triage/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:e15ff21efe1acfc3da99438aca5f44cd18cc505c71f46cdba32631d2248f314f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/logiless-triage/references/article-code-match.sql
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:71dcf6c27fef82413c4588c57d69f19a8824d2023111668cc946fb22d3c67090
-- kind: project-relative
-  target: codex
   value: .agents/skills/manage-design-documents
   runtime: null
   scope: user
@@ -2141,7 +1752,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:f76427482b15d613ac2e525933c069f5e78a8d3ea2bf5b67359e843074555d96
+  content_hash: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/agents/openai.yaml
@@ -2186,7 +1797,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0b6a0b13a9c0e09918c9e5efad1f9715dd5133791eec6a2fb9da67307ae9d65c
+  content_hash: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-hold.sh
@@ -2240,7 +1851,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:9d64fd2bc047b14198edb2fcbf02468b8f61847016fd5b25ae805f28c0760ba3
+  content_hash: sha256:44429b81bfcb987ed7d62a1782c748528ce04e968048bb5e692e03276035c363
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-ready-head.graphql
@@ -2267,7 +1878,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:114e8300cb040e13d8b23532f1210e9019c860425a2db873397806e3ec6683ee
+  content_hash: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-ready.sh
@@ -2276,7 +1887,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:f4240696d769e037d23fb6f06ef29094d900680ab22322f2ba051952edef9f45
+  content_hash: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-records.jq
@@ -2312,7 +1923,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:73f02bfa24cbb56e297972147d6fc83c40b9dfcd500142de3ba94127b9c88e5c
+  content_hash: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-worktree.sh
@@ -2357,7 +1968,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:abc27aad46708ae12d1b97723856c3be13e16eccd2ce1689d55d898b9ec7987e
+  content_hash: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-question.bats
@@ -2375,7 +1986,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:ed47f62ce7d158b402b91752b9b80c330070491c84caa472f720c570b896aa1d
+  content_hash: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-start.bats
@@ -2384,7 +1995,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:5b4c21538e2b4202638f9f05e7813da92484af62c6e708e8daeb8b408b586108
+  content_hash: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-verdict.bats
@@ -2402,7 +2013,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:492985e9bdc91ab1f03e13b1f34c236efbf7af845b74ff783e8e12aab0f6fe3c
+  content_hash: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-worktree.bats
@@ -2447,7 +2058,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:16f45a9f3a718296299d330f1b6482097e7fc8db175fb67d9d839b65b53a8e91
+  content_hash: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
 - kind: project-relative
   target: codex
   value: .agents/skills/pick-next
@@ -2666,213 +2277,6 @@ deployments:
   content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
 - kind: project-relative
   target: codex
-  value: .agents/skills/qa-regression
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:ee29164119c8774ea8feeea3acac1099556f0cbcb848a811089b74499405cb64
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/assets/sample-product-image.jpeg
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:81f840a32f3dfede7786eca0cadbc7a6a580dfdd55cd5788609d191f3c0fedc5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/assets/sample-product-upload.csv
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:88785a3d7dd388b6b0b8901ee2c4523e70c4dc3562b1f23b0a8beaa4ca7feedf
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/references/checklist.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:38268473742ab5a1d05331df9b0bc5bd885d0b7ab727626fee7271d2e4ad884e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/references/deploy-check.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2277a4b9d70b47b64ac2036becdf72c115db2dfe834c6e465b95973832ecba1b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/references/notion-report.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:4bfd23a091ace5095e1429d196ed85f7dd2bad6c90cc511a0e5c65e0141ffc1d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/scripts/check-datadog-monitors.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:5dd6ce30f6d8f58f2f38eb6ec0e83c6c32d9e523e0302ff93a95697166311793
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/scripts/check-deploy.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:94f814fe6c417826d61844ed560a3b3ac6a95b42d3a32a7f29536456f1bde434
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/scripts/issue-login-link.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:3673cf2cb05a88fea1afc524bfe12dd85bf1d73d0c7add4444e4df97d80a2af8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/scripts/login.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:58a5b348aa6158122e9565fd2ac53681088d60845ca8fea4bc8c5d9643eb96b1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/scripts/prepare-product-csv.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:6e3919c43f23ed09029c4fa0624f1c17f6372ba1123c03bc399efff64f65a9c1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/.gitignore
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:74ca265d0617bb8cbdf121f792125d7dee5f4ef32ade123420c3c42210d34b06
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/check-deploy.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:8275e0634d09fda2149a4da2e02313df8db0ce8742d6a5f583b222ed2fb4a58d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/global-setup.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:ddfc91c0469d12e6f899949878bd3a89169948469b75942793aee14d20e43e90
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/helpers.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:20a7b190de09cc6d2b6973b3420c2503cfa3815a264806bb2bc3b43bd054d409
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/package-lock.json
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:f978cf1e2db6799da39a3a04998f6ed8ac7e5f1a3fbe831a3b51357e25b1cb3e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/package.json
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:cfed27b1dbd5804129081df39a1b202a8046c06122c5fcc437b6ca5d885f3336
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/playwright.config.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:b3ed702becb34243dccf0713eda08a436ac171a7a8a0ea7e8d5d36ffb87fb5b4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/specs/orders.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:69558d78adb396b154ef3feac99a4c98345a2bb3f5b1b1e88fd2be1683dbea84
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/specs/products.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:deb3abf0d3809756ece6a2b786584f7e080e84fdb49d7f2f2c6f5e8fb124535e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/specs/release-additions.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:b1bb4e4936bb056994d4a4959a099908d521035e93f9d1b5cc790143c78dea80
-- kind: project-relative
-  target: codex
-  value: .agents/skills/qa-regression/tests/specs/sale-suggestions.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:6ae6b00ca1ee5ad52f458fd975718f15307fdbf0cd12ba3636760958c393e764
-- kind: project-relative
-  target: codex
   value: .agents/skills/rust-mentor
   runtime: null
   scope: user
@@ -3008,24 +2412,6 @@ deployments:
   content_hash: sha256:a9fe728d256eef32bcbb0b47c24a401cbb25b11d837ad80b9ae3b49f0983c293
 - kind: project-relative
   target: codex
-  value: .agents/skills/water-plus-triage
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/water-plus-triage/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2e991354af9e3a5564f2597ea2a8bb37f7d47ce4f906d0a9dffd9bf532dcbac6
-- kind: project-relative
-  target: codex
   value: .agents/skills/why-man
   runtime: null
   scope: user
@@ -3114,168 +2500,6 @@ deployments:
   - maro114510/skills
   active_owner: maro114510/skills
   content_hash: sha256:798da812f9886b7208bebcef7c427cd1cf5ea1116c0b307cb98fb93eec4e1979
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:b59845f636eff0772e17c67df76d8a2f986ca11a63987b5b908a5ac05cda816e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/references/create-issue.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:01c3ff15f4a6b9f813063bfa1a28e857c4f54362af945d9cc5ca93b809bbcc13
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/references/domain-map.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:1decdc9953f0d9276fd1e16228ff522f1af57e2e8b1c120c8bf8b27a1699ed7c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/references/investigate.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2f5349552eab911e49d2b8463458572a16c829d2007afe3b87c608ec4c467195
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/references/record-decision.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2b95d52462def50673b68e0081620b6dd27b7549485fd76609e196bcbc12cc46
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/references/source-map.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:7881678b72850952fac8aa01819f7253e3e07e458eb219534df4870b591513cc
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/references/weekly-review.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:915e95f7d63df3c960ad6f151bdedea9bedd5f0337795e3d56e28f47ae4c3dd4
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/scripts/check-hub.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:c8b50a31d84ab481b87aa738ab12ea5c5eb38efc9e7b7fd08be7b9fae10d3635
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/scripts/check-registration.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:cbc488cc17f8627b74b49d7d9c9ca883bdc9694d03c625708257d07525af528d
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/scripts/observe-closed.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:6b2b411518fc419b9463bdd0664fb3a882c7084e0a9bbe7f8a94d716dca93030
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/scripts/project-read.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:8330429328fde11b6646178ffef1a2248bd384d8b96cd19b789c7663d4235656
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/tests/check-hub.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:4bf3d063e2b30044f40dc6566934163d659c41e8780fc8f6fb1cfbc3fc73a7d9
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/tests/check-registration.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:30d1587c38b7ff3abfc886f206321055fe3e21a3ac8423ea3bfa4b6d5be56044
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/tests/observe-closed.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2b4a0d84b108c99095b9f3fe5e9e5b2b9ca29ff25c46fb1b586c48742b259cc3
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/consignment-hub/tests/project-read.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:36d055ce3012fe577bde7f220ea71d268ce29e82a10d94a6380e0ec602b46590
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/cpc-triage
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/cpc-triage/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:a7d420e4ba3bd2edb24929d613dc052b2fdaab1e47c6e46866c6348a0071d571
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/create-github-issues
@@ -3635,7 +2859,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0de52141a458a198feccdbc5cf9478a35a6c7df73c481174d2203901a53c024c
+  content_hash: sha256:edb1d173c3dbe4c276345c5b51ecbc4ddbc092f2ab9bcbdbc018c7827eb38a14
+- kind: project-relative
+  target: opencode
+  value: .config/opencode/skills/domain-master/references/semantic-review.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:f8be0914e2c5ecc771dfa5013d400e282803a0940d0236905daed05894ae627c
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/empirical-prompt-tuning
@@ -3726,24 +2959,6 @@ deployments:
   - maro114510/skills
   active_owner: maro114510/skills
   content_hash: sha256:e7beb1dbc4f13862166550f429c0bbc6d05dbf59f69f80edc672a34c911000ee
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/grant-order-permission
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/grant-order-permission/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:4a92150ccc58378ec68fdb83f68d7fe34b083f1de29f8e28f83293befe9d0eeb
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/herdr
@@ -3944,33 +3159,6 @@ deployments:
   content_hash: sha256:3e04d454e06399de32e8f5af61043affebc2189a085abc8940efe3e9c0a8a0c4
 - kind: project-relative
   target: opencode
-  value: .config/opencode/skills/logiless-triage
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/logiless-triage/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:e15ff21efe1acfc3da99438aca5f44cd18cc505c71f46cdba32631d2248f314f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/logiless-triage/references/article-code-match.sql
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:71dcf6c27fef82413c4588c57d69f19a8824d2023111668cc946fb22d3c67090
-- kind: project-relative
-  target: opencode
   value: .config/opencode/skills/manage-design-documents
   runtime: null
   scope: user
@@ -4022,7 +3210,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:f76427482b15d613ac2e525933c069f5e78a8d3ea2bf5b67359e843074555d96
+  content_hash: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/agents/openai.yaml
@@ -4067,7 +3255,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0b6a0b13a9c0e09918c9e5efad1f9715dd5133791eec6a2fb9da67307ae9d65c
+  content_hash: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/oe-hold.sh
@@ -4121,7 +3309,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:9d64fd2bc047b14198edb2fcbf02468b8f61847016fd5b25ae805f28c0760ba3
+  content_hash: sha256:44429b81bfcb987ed7d62a1782c748528ce04e968048bb5e692e03276035c363
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready-head.graphql
@@ -4148,7 +3336,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:114e8300cb040e13d8b23532f1210e9019c860425a2db873397806e3ec6683ee
+  content_hash: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready.sh
@@ -4157,7 +3345,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:f4240696d769e037d23fb6f06ef29094d900680ab22322f2ba051952edef9f45
+  content_hash: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/oe-records.jq
@@ -4193,7 +3381,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:73f02bfa24cbb56e297972147d6fc83c40b9dfcd500142de3ba94127b9c88e5c
+  content_hash: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/oe-worktree.sh
@@ -4238,7 +3426,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:abc27aad46708ae12d1b97723856c3be13e16eccd2ce1689d55d898b9ec7987e
+  content_hash: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-question.bats
@@ -4256,7 +3444,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:ed47f62ce7d158b402b91752b9b80c330070491c84caa472f720c570b896aa1d
+  content_hash: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-start.bats
@@ -4265,7 +3453,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:5b4c21538e2b4202638f9f05e7813da92484af62c6e708e8daeb8b408b586108
+  content_hash: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-verdict.bats
@@ -4283,7 +3471,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:492985e9bdc91ab1f03e13b1f34c236efbf7af845b74ff783e8e12aab0f6fe3c
+  content_hash: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-worktree.bats
@@ -4328,7 +3516,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:16f45a9f3a718296299d330f1b6482097e7fc8db175fb67d9d839b65b53a8e91
+  content_hash: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/pick-next
@@ -4547,213 +3735,6 @@ deployments:
   content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
 - kind: project-relative
   target: opencode
-  value: .config/opencode/skills/qa-regression
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:ee29164119c8774ea8feeea3acac1099556f0cbcb848a811089b74499405cb64
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/assets/sample-product-image.jpeg
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:81f840a32f3dfede7786eca0cadbc7a6a580dfdd55cd5788609d191f3c0fedc5
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/assets/sample-product-upload.csv
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:88785a3d7dd388b6b0b8901ee2c4523e70c4dc3562b1f23b0a8beaa4ca7feedf
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/references/checklist.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:38268473742ab5a1d05331df9b0bc5bd885d0b7ab727626fee7271d2e4ad884e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/references/deploy-check.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2277a4b9d70b47b64ac2036becdf72c115db2dfe834c6e465b95973832ecba1b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/references/notion-report.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:4bfd23a091ace5095e1429d196ed85f7dd2bad6c90cc511a0e5c65e0141ffc1d
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/scripts/check-datadog-monitors.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:5dd6ce30f6d8f58f2f38eb6ec0e83c6c32d9e523e0302ff93a95697166311793
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/scripts/check-deploy.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:94f814fe6c417826d61844ed560a3b3ac6a95b42d3a32a7f29536456f1bde434
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/scripts/issue-login-link.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:3673cf2cb05a88fea1afc524bfe12dd85bf1d73d0c7add4444e4df97d80a2af8
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/scripts/login.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:58a5b348aa6158122e9565fd2ac53681088d60845ca8fea4bc8c5d9643eb96b1
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/scripts/prepare-product-csv.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:6e3919c43f23ed09029c4fa0624f1c17f6372ba1123c03bc399efff64f65a9c1
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/.gitignore
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:74ca265d0617bb8cbdf121f792125d7dee5f4ef32ade123420c3c42210d34b06
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/check-deploy.test.sh
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:8275e0634d09fda2149a4da2e02313df8db0ce8742d6a5f583b222ed2fb4a58d
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/global-setup.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:ddfc91c0469d12e6f899949878bd3a89169948469b75942793aee14d20e43e90
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/helpers.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:20a7b190de09cc6d2b6973b3420c2503cfa3815a264806bb2bc3b43bd054d409
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/package-lock.json
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:f978cf1e2db6799da39a3a04998f6ed8ac7e5f1a3fbe831a3b51357e25b1cb3e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/package.json
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:cfed27b1dbd5804129081df39a1b202a8046c06122c5fcc437b6ca5d885f3336
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/playwright.config.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:b3ed702becb34243dccf0713eda08a436ac171a7a8a0ea7e8d5d36ffb87fb5b4
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/specs/orders.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:69558d78adb396b154ef3feac99a4c98345a2bb3f5b1b1e88fd2be1683dbea84
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/specs/products.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:deb3abf0d3809756ece6a2b786584f7e080e84fdb49d7f2f2c6f5e8fb124535e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/specs/release-additions.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:b1bb4e4936bb056994d4a4959a099908d521035e93f9d1b5cc790143c78dea80
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/qa-regression/tests/specs/sale-suggestions.spec.ts
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:6ae6b00ca1ee5ad52f458fd975718f15307fdbf0cd12ba3636760958c393e764
-- kind: project-relative
-  target: opencode
   value: .config/opencode/skills/shakedown
   runtime: null
   scope: user
@@ -4860,24 +3841,6 @@ deployments:
   - maro114510/skills
   active_owner: maro114510/skills
   content_hash: sha256:a9fe728d256eef32bcbb0b47c24a401cbb25b11d837ad80b9ae3b49f0983c293
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/water-plus-triage
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/water-plus-triage/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - x-asia/kauche-app/.claude/marketplace/plugins/partner
-  active_owner: x-asia/kauche-app/.claude/marketplace/plugins/partner
-  content_hash: sha256:2e991354af9e3a5564f2597ea2a8bb37f7d47ce4f906d0a9dffd9bf532dcbac6
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/why-man
