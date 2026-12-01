@@ -1,6 +1,6 @@
 # Token cost across harnesses
 
-This page records a measurement of token cost in OpenCode 1.x, Claude Code, and DSH, so that a later change can be compared with it and no claim is repeated from memory. It records and decides nothing, and it changes no setting.
+This page records a measurement of token cost in OpenCode 1.x, Claude Code, and DSH, so that a later change can be compared with it and no claim is repeated from memory. It records the measurement and decides nothing. A setting applied because of it has its own section.
 
 The DSH-specific baseline stays in [dsh.md](dsh.md) and in the Issue [Lower the tool-result inline cap in the shared DSH policy](https://github.com/maro114510/dotfiles/issues/446). Independent reviewers with fresh contexts tried to break the first-pass result, and several claims were withdrawn. The sections below hold what survived.
 
@@ -82,6 +82,49 @@ The rate at which a truncated or spilled result is fetched later depends on how 
 | Claude Code, truncated Bash results | A first note of 0 fetches in 600 results was wrong. The spill path had been cut off at 200 characters, so it could not be matched. The corrected rates are in the figure |
 
 ![Retrieval of truncated results](https://raw.githubusercontent.com/maro114510/dotfiles/f72f2fba171d9e93b3b65b2ee4afb96ae7e38a98/docs/assets/token-cost/fig11_retrieval.png)
+
+## OpenCode tool-output cap
+
+The shared OpenCode config sets `tool_output.max_bytes` in `dot_config/opencode/opencode.jsonc` to 15000, down from the default of 51200.
+`max_lines` stays at its default of 2000.
+A result above the cap stays fully recoverable from OpenCode's tool-output file, and retention is unchanged.
+
+### Unit
+
+- The cap counts bytes of UTF-8, not characters.
+- A cap of 15000 bytes is about 5000 Japanese characters.
+
+### Baseline
+
+The data are local logs from 2026-11-03 to 2026-11-26, one user on one machine.
+
+| Measure | Value |
+|---|---|
+| Fetch rate after a spill at Claude Code's own Bash cap of 30000 bytes | 35.3%, 208 of 589, 95% interval 31.6% to 39.3% |
+| Fetch rate after a spill in the OpenCode 2.x shell | 30.0%, 15 of 50, 95% interval 19.1% to 43.8% |
+| Net saving at 15000 bytes, as a share of 4,420 USD of Claude Code Bash cost | 3.1% low, 2.1% middle, 1.4% high |
+| Simulated net saving on the OpenCode route | About 79 USD, 2.8%, in the middle scenario, with 114 USD low and 57 USD high |
+
+- The saving on the OpenCode route assumes that its shell behaves like Claude Code's Bash tool. It is a simulation and was not measured.
+- No data exist for a lower OpenCode cap, and the fetch rate was observed only at 30000 bytes.
+- A lower cap than 15000, such as 10000, waits until the fetch rate at 15000 is observed.
+
+### Decision rules
+
+- A global setting cannot be split into arms, so the effect is judged by comparing rates before and after over a window.
+- The window is 14 days or until at least 351 new truncations exist, whichever is later.
+
+| Indicator | Reverts when |
+|---|---|
+| Fetch rate of truncated results | The upper 95% bound reaches 75% |
+| Realized net saving per new truncation | The lower 95% bound is at or below zero |
+| Re-issue rate of a similar command within 3 steps | It exceeds its level before the change by 5 points |
+| Error rate within 3 steps | It rises by 5 points |
+
+### Revert
+
+Meeting any one condition above reverts the cap.
+Reverting means setting `tool_output.max_bytes` in `dot_config/opencode/opencode.jsonc` back to 51200, then applying.
 
 ## Fixed prefix
 
@@ -170,12 +213,12 @@ External facts were checked against the vendor pages for [pricing](https://platf
 
 ## Candidate actions
 
-None of these is decided. They are ordered by how well the evidence supports them. An action that is built is tracked in its own Issue, one config key each, and linked in the Issue column.
+Unless the Status column says otherwise, none of these is decided. They are ordered by how well the evidence supports them. An action that is built is tracked in its own Issue, one config key each, and linked in the Issue column.
 
 | Order | Candidate | Evidence | Reversal | Issue | Status |
 |---|---|---|---|---|---|
 | 1 | Keep the 1-hour lifetime for interactive parent threads | Strong. Net positive in three harnesses | Not applicable | None | undecided |
-| 2 | Lower OpenCode's tool-output cap | Medium. Mechanism clear, effect extrapolated | One config key | [Lower the OpenCode tool-output cap in the shared OpenCode config](https://github.com/maro114510/dotfiles/issues/449) | undecided |
+| 2 | Lower OpenCode's tool-output cap | Medium. Mechanism clear, effect extrapolated | One config key | [Lower the OpenCode tool-output cap in the shared OpenCode config](https://github.com/maro114510/dotfiles/issues/449) | applied |
 | 3 | Lower the DSH inline cap | Medium. Mechanism clear, effect small | One config key | [Lower the tool-result inline cap in the shared DSH policy](https://github.com/maro114510/dotfiles/issues/446) | undecided |
 | 4 | Use a 5-minute lifetime for non-interactive evaluation runs, by prefixing the runner's launch line with `CLAUDE_CODE_PROMPT_CACHE_TTL=5m` | Medium. About 2.85% before 11-02 and 0.92% after. The runner is not in this repository. A global setting would also affect interactive threads, so it must not be global | Remove the prefix | None | undecided |
 | 5 | Find out whether OpenCode 2.x child sessions can run at 5 minutes | Weak. At best minus 51 USD at 1 hour. No setting path found | Not applicable | None | undecided |
@@ -198,6 +241,6 @@ None of these is decided. They are ordered by how well the evidence supports the
 
 ## Not included
 
-- Any setting change, including cache lifetime, output caps, and models.
+- Any setting change other than the OpenCode tool-output cap recorded above, including cache lifetime, other output caps, and models.
 - Compaction, result dropping, and Opus to Sonnet routing, which the corrected analysis does not support.
 - A script that recomputes the indicators from raw logs, and allowance measurement, which need a separate decision.
