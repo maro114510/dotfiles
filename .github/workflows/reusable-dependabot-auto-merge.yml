@@ -23,6 +23,14 @@ on:
         required: false
         type: number
         default: 20
+      required-checks:
+        description: >-
+          Newline-separated names of checks that must be present and have passed
+          before the merge, for a check that an external service registers late.
+          Empty requires nothing beyond the checks already on the pull request.
+        required: false
+        type: string
+        default: ""
 
 jobs:
   automerge:
@@ -53,6 +61,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           MERGE_METHOD: ${{ inputs.merge-method }}
           WAIT_MINUTES: ${{ inputs.wait-minutes }}
+          REQUIRED_CHECKS: ${{ inputs.required-checks }}
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
@@ -64,6 +73,7 @@ jobs:
             echo "::error::wait-minutes must be an integer between 1 and 25"
             exit 1
           fi
+          required="$(jq -Rsc 'split("\n") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))' <<<"${REQUIRED_CHECKS:-}")"
           deadline=$(( SECONDS + WAIT_MINUTES * 60 ))
           while :; do
             head="$(gh pr view "$PR" --repo "$REPO" --json headRefOid --jq '.headRefOid')"
@@ -92,7 +102,13 @@ jobs:
               echo "::error::Unknown check state; refusing to merge."
               exit 1
             fi
-            if jq -e 'length > 0 and all(.[]; .bucket == "pass" or .bucket == "skipping")' <<<"$checks" >/dev/null; then
+            # A required check must be listed and passed; one not yet registered keeps waiting.
+            if jq -e --argjson required "$required" '
+              . as $c
+              | length > 0
+                and all($c[]; .bucket == "pass" or .bucket == "skipping")
+                and all($required[]; . as $n | any($c[]; .name == $n and .bucket == "pass"))
+            ' <<<"$checks" >/dev/null; then
               head="$(gh pr view "$PR" --repo "$REPO" --json headRefOid --jq '.headRefOid')"
               if [[ "$head" != "$EXPECTED_HEAD" ]]; then
                 echo "::notice::PR head changed while evaluating checks."

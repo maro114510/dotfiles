@@ -41,6 +41,14 @@ case "${1:-}/${2:-}" in
     fi
     ;;
   pr/checks)
+    if [[ -n "${FAKE_CHECKS_JSON_LATER:-}" ]]; then
+      seen="$(cat "$TEST_TMP/checks-counter" 2>/dev/null || printf '0')"
+      printf '%s' "$((seen + 1))" > "$TEST_TMP/checks-counter"
+      if (( seen > 0 )); then
+        printf '%s\n' "$FAKE_CHECKS_JSON_LATER"
+        exit "$FAKE_CHECKS_EXIT"
+      fi
+    fi
     printf '%s\n' "$FAKE_CHECKS_JSON"
     exit "$FAKE_CHECKS_EXIT"
     ;;
@@ -54,6 +62,19 @@ case "${1:-}/${2:-}" in
 esac
 STUB
   chmod +x "$TEST_TMP/bin/gh"
+
+  # No real waiting: after the third sleep the stub ends the run, so a check
+  # that never arrives cannot loop for the whole deadline.
+  cat > "$TEST_TMP/bin/sleep" <<'STUB'
+#!/usr/bin/env bash
+seen="$(cat "$TEST_TMP/sleep-counter" 2>/dev/null || printf '0')"
+printf '%s' "$((seen + 1))" > "$TEST_TMP/sleep-counter"
+if (( seen >= 2 )); then
+  echo "SLEEP_LIMIT"
+  exit 1
+fi
+STUB
+  chmod +x "$TEST_TMP/bin/sleep"
 }
 
 teardown() {
@@ -111,4 +132,66 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" == *"PR head changed"* ]]
   [[ "$output" != *"MERGED:"* ]]
+}
+
+@test "an unset required-checks list changes nothing" {
+  unset REQUIRED_CHECKS
+  run bash "$TEST_TMP/merge.sh"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"MERGED:"* ]]
+}
+
+@test "a required check that has passed lets the merge through" {
+  export REQUIRED_CHECKS=$'Workers Builds: app\n'
+  export FAKE_CHECKS_JSON='[{"name":"build","bucket":"pass"},{"name":"Workers Builds: app","bucket":"pass"}]'
+  run bash "$TEST_TMP/merge.sh"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"MERGED:"* ]]
+}
+
+@test "a required check that is not registered yet keeps the merge waiting" {
+  export REQUIRED_CHECKS="Workers Builds: app"
+  export FAKE_CHECKS_JSON='[{"name":"build","bucket":"pass"}]'
+  run bash "$TEST_TMP/merge.sh"
+  [[ "$output" == *"SLEEP_LIMIT"* ]]
+  [[ "$output" != *"MERGED:"* ]]
+}
+
+@test "a required check that registers later is waited for, then merged" {
+  export REQUIRED_CHECKS="Workers Builds: app"
+  export FAKE_CHECKS_JSON='[{"name":"build","bucket":"pass"}]'
+  export FAKE_CHECKS_JSON_LATER='[{"name":"build","bucket":"pass"},{"name":"Workers Builds: app","bucket":"pass"}]'
+  run bash "$TEST_TMP/merge.sh"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"MERGED:"* ]]
+}
+
+@test "a pending required check keeps the merge waiting" {
+  export REQUIRED_CHECKS="Workers Builds: app"
+  export FAKE_CHECKS_JSON='[{"name":"build","bucket":"pass"},{"name":"Workers Builds: app","bucket":"pending"}]'
+  run bash "$TEST_TMP/merge.sh"
+  [[ "$output" == *"SLEEP_LIMIT"* ]]
+  [[ "$output" != *"MERGED:"* ]]
+}
+
+@test "a failing required check blocks the merge" {
+  export REQUIRED_CHECKS="Workers Builds: app"
+  export FAKE_CHECKS_JSON='[{"name":"build","bucket":"pass"},{"name":"Workers Builds: app","bucket":"fail"}]'
+  run bash "$TEST_TMP/merge.sh"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"failed or was cancelled"* ]]
+  [[ "$output" != *"MERGED:"* ]]
+}
+
+@test "every listed required check must pass, and blank lines are ignored" {
+  export REQUIRED_CHECKS=$'  first  \n\nsecond'
+  export FAKE_CHECKS_JSON='[{"name":"first","bucket":"pass"}]'
+  run bash "$TEST_TMP/merge.sh"
+  [[ "$output" == *"SLEEP_LIMIT"* ]]
+  [[ "$output" != *"MERGED:"* ]]
+  export FAKE_CHECKS_JSON='[{"name":"first","bucket":"pass"},{"name":"second","bucket":"pass"}]'
+  rm -f "$TEST_TMP/sleep-counter"
+  run bash "$TEST_TMP/merge.sh"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"MERGED:"* ]]
 }
