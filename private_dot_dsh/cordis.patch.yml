@@ -34,6 +34,12 @@
   name: "@deepseek-ai/dsh-goal"
   config:
     defaultMaxGoalRounds: 8
+# Spills a tool result above 5000 estimated tokens, counted as characters divided by 4, down from the plugin's 12500.
+# The plugin has no other key, so the entry restates nothing. The baseline and the revert condition are in docs/dsh.md.
+- id: spill-policy
+  name: "@deepseek-ai/dsh-spill-policy"
+  config:
+    maxInlineTokens: 5000
 - id: session-log-deepseek
   name: "@deepseek-ai/dsh-session-log-deepseek"
   config:

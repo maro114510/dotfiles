@@ -72,6 +72,14 @@ seed_manifest() {
   grep -A4 '^- id: goal$' "${home_patch}" | grep -q 'defaultMaxGoalRounds: 8'
 }
 
+@test "the home patch caps the inline tool result at 5000 estimated tokens and sets no other spill key" {
+  run apply
+  [ "$status" -eq 0 ]
+  grep -A4 '^- id: spill-policy$' "${home_patch}" | grep -q 'name: "@deepseek-ai/dsh-spill-policy"'
+  [ "$(grep -A4 '^- id: spill-policy$' "${home_patch}" | grep -c 'maxInlineTokens: 5000$')" -eq 1 ]
+  [ "$(grep -c 'maxInlineTokens' "${home_patch}")" -eq 1 ]
+}
+
 @test "the home patch disables the official session log upload" {
   run apply
   [ "$status" -eq 0 ]

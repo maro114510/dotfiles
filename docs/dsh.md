@@ -80,6 +80,53 @@ Open `https://<host>:10000/` on the device. To remove it, run `tailscale serve -
 - The patch defines the Notion MCP server as disabled, because an unused server adds tool definitions to every request.
 - A profile patch that defines the same id as well produces two entries, so remove the profile copy after the first apply.
 
+## Tool result inline cap
+
+The home patch sets `maxInlineTokens` of `@deepseek-ai/dsh-spill-policy` to 5000, down from the plugin default of 12500.
+A tool result above the cap stays fully recoverable from its spill file.
+The set of tools the cap covers does not change.
+
+### Unit
+
+- The cap counts characters divided by 4, so 5000 is about 20000 characters.
+- It is not a calibrated token count. A setting of 4000 is about 15900 characters, or about 6566 calibrated tokens.
+
+### Baseline
+
+The data are local DSH session logs from 2026-11-12 to 2026-11-26, one user on one machine, 753 root sessions and 1062 child sessions.
+
+| Measure | Value |
+|---|---|
+| Carried tool results, share of total cost | About 24%, 95% interval 22.8% to 25.8% |
+| Spills at the plugin default | 101 in 79 of 1815 sessions |
+| Spilled results later retrieved | 13 of 101, 12.9%, 95% interval 7.7% to 20.8% |
+| Break-even retrieval rate | 55% overall, and 9.5% per item in the 4000 to 5000 band |
+| Re-issue of a similar command within 3 steps after a spilled result | 25.0%, against 15.4% for comparable unspilled results |
+| Error rate within 3 steps | 8.7% |
+
+Simulated saving at a cap of 5000, as a share of total cost, is 1.48% gross and 1.09% net in the middle retrieval scenario.
+The simulation extrapolates from 101 spills observed at 12500, and the retrieval rate at 5000 has not been observed.
+
+### Decision rules
+
+- A global setting cannot be split into arms, so the effect is judged by comparing rates before and after over a 14-day window.
+- At least 479 new spills are needed to estimate the retrieval rate within 3 points.
+- Total cost per session tree is observed and not used for the decision.
+
+| Indicator | Reverts when |
+|---|---|
+| Retrieval rate of new spills | The upper 95% bound reaches the break-even rate of 55% |
+| Realized net saving per new spill | The lower 95% bound is at or below zero |
+| Re-issue rate within 3 steps | It exceeds the baseline of 25.0% by 5 points, so it passes 30.0% |
+| Error rate within 3 steps | It exceeds the baseline of 8.7% by 5 points, so it passes 13.7% |
+
+- The cap steps down to 4000 only after the results at 5000 are measured.
+
+### Revert
+
+Meeting any one condition above reverts the cap.
+Reverting means setting `maxInlineTokens` in the `spill-policy` entry of `private_dot_dsh/cordis.patch.yml` back to 12500, then applying.
+
 ## Not shared
 
 - Web UI preferences such as language, transcript view, and dismissed notices.
