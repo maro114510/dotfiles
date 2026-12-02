@@ -82,11 +82,40 @@ run_within() {
   output="$(cat "${sandbox}/stdout")"
 }
 
+# A terminal makes `[ -t 0 ]` true, which is the condition the defect needs: the
+# wrapper only asks the vault when a person could answer its prompt.
+run_in_pty() {
+  local seconds="$1"
+  shift
+  : >"${sandbox}/stdout"
+  if script -q /dev/null true >/dev/null 2>&1; then
+    script -q "${sandbox}/stdout" "${wrapper}" "$@" >/dev/null 2>&1 &
+  else
+    script -qec "$(printf '%q ' "${wrapper}" "$@")" /dev/null >"${sandbox}/stdout" 2>&1 &
+  fi
+  local pid=$!
+  local waited=0
+  while kill -0 "${pid}" 2>/dev/null; do
+    if [ "${waited}" -ge $((seconds * 10)) ]; then
+      pkill -P "${pid}" 2>/dev/null || true
+      kill -9 "${pid}" 2>/dev/null || true
+      output="$(cat "${sandbox}/stdout")"
+      status=124
+      return 0
+    fi
+    sleep 0.1
+    waited=$((waited + 1))
+  done
+  if wait "${pid}"; then status=0; else status=$?; fi
+  output="$(cat "${sandbox}/stdout")"
+}
+
 @test "vault never answers, file token present: returns in time and serves the read" {
   file_token
   vault_that_never_answers
-  run_within 8 project list
+  run_in_pty 8 project list
   [ "${status}" -eq 0 ]
+  [ -e "${sandbox}/op.log" ]
   [[ "${output}" == *"cli-ok project list"* ]]
 }
 
