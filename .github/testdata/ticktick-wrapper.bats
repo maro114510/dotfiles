@@ -146,3 +146,20 @@ EOF
   [ "${status}" -eq 0 ]
   [[ "${output}" == *"cli-ok task delete some-task-id"* ]]
 }
+@test "token on disk: never reaches the CLI's argv or environment" {
+  file_token
+  cat >"${sandbox}/cli/ticktick" <<'EOF'
+#!/bin/sh
+printf '%s\n' "$@" >"${SANDBOX_ARGV}"
+env >"${SANDBOX_ENV}"
+printf 'cli-ok\n'
+EOF
+  chmod +x "${sandbox}/cli/ticktick"
+  export SANDBOX_ARGV="${sandbox}/argv" SANDBOX_ENV="${sandbox}/env"
+  printf '#!/bin/sh\nexit 1\n' >"${sandbox}/bin/op"
+  chmod +x "${sandbox}/bin/op"
+  run_within 8 project list
+  [ "${status}" -eq 0 ]
+  ! grep -q 'test-token-123' "${SANDBOX_ARGV}"
+  ! grep -q 'test-token-123' "${SANDBOX_ENV}"
+}
