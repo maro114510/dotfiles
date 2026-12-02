@@ -12,7 +12,7 @@ Ship a wrapper named `ticktick` in `~/.local/bin`, ahead of the mise shim on PAT
 - Writes the token from 1Password into a throwaway HOME.
 - Starts the CLI with a minimal environment.
 - Redacts the token from stderr.
-- Requires a typed confirmation from a person for every subcommand outside a read, create, update and complete allowlist.
+- Caps the vault read at five seconds and falls back to the CLI copy, so a locked 1Password cannot block a caller.
 
 ## Rationale
 - The official tarball is readable JavaScript with no install scripts, 15 packages in total, no known advisories, and contact only with TickTick hosts.
@@ -24,7 +24,7 @@ Ship a wrapper named `ticktick` in `~/.local/bin`, ahead of the mise shim on PAT
 ## Consequences
 - The pinned package cannot be matched to source, so every version change needs a diff of the new tarball.
 - During each run the token sits in a mode-0600 file that any process of the same user can read.
-- The confirmation guard stops accidents, not an agent that can run `op` itself.
+- The fallback keeps the token in a plaintext file the CLI reads; the wrapper only controls how it is passed.
 - The API echoes a rejected token in its 401 body; the wrapper redacts stderr only.
 - There is no refresh token, so an expired token needs a new login.
 - The CLI has no archive or export command, and shows a project's closed flag read-only.

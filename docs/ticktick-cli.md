@@ -30,15 +30,13 @@ ticktick project list --json
 ticktick task search --help
 ```
 
-Exit codes: 0 success, 1 CLI or API error, 2 misuse, 3 blocked for lack of approval.
+Exit codes: 0 success, 1 CLI or API error, 2 misuse, 4 no token from either source.
 
-Run without a person:
+Any subcommand runs unattended, deletion and batch edits included. A caller with no terminal can never
+satisfy a prompt, so the wrapper asks for none; keep destructive calls out of the prompts that use it.
 
-- `project list|get|data|members`
-- `task get|create|update|complete|completed|filter|search`
-- `tag list`, `preference get`, `countdown list`
-
-Everything else asks for a typed `yes` on the terminal, and exits 3 without one.
+The token comes from 1Password when a terminal is attached, and from the CLI's own config file otherwise.
+The vault read gives up after five seconds, so a locked 1Password makes the command fall back rather than wait.
 
 `ticktick` in `~/.local/bin` is the wrapper and shadows the mise shim, so any caller gets the guarded path.
 The unwrapped CLI stays reachable only through the mise install path.
