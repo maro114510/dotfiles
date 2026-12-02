@@ -19,17 +19,17 @@
 #   ticktick <ticktick args>   # e.g. project list --json
 #
 # Environment (non-secret): TICKTICK_OP_VAULT (Personal), TICKTICK_OP_ITEM
-# (TickTick CLI), TICKTICK_OP_CLI (override the CLI path), TICKTICK_OP_TIMEOUT
-# (5), TICKTICK_TOKEN_FILE (~/.config/ticktick-cli/config.json), TICKTICK_OP
-# (1 forces the vault, 0 forbids it, unset decides by the terminal).
+# (TickTick CLI), TICKTICK_OP_CLI (override the CLI path).
 set -euo pipefail
 umask 077
 
 vault="${TICKTICK_OP_VAULT:-Personal}"
 item="${TICKTICK_OP_ITEM:-TickTick CLI}"
 ref="op://${vault}/${item}/credential"
-timeout_s="${TICKTICK_OP_TIMEOUT:-5}"
-token_file="${TICKTICK_TOKEN_FILE:-$HOME/.config/ticktick-cli/config.json}"
+# Five seconds: a locked vault never answers, and a batch of nineteen project
+# reads would pay this cap on every one of them.
+timeout_s=5
+token_file="$HOME/.config/ticktick-cli/config.json"
 
 die() { printf 'ticktick: %s\n' "$1" >&2; exit "${2:-1}"; }
 
@@ -40,13 +40,7 @@ py_bin="$(command -v /usr/bin/python3 || command -v python3)" || die 'python3 no
 
 # Prefer the vault only for a person at a terminal. A cron or agent caller pays
 # the five-second cap on every invocation while it cannot approve the prompt.
-want_vault() {
-  case "${TICKTICK_OP:-auto}" in
-    1 | true | yes) return 0 ;;
-    0 | false | no) return 1 ;;
-  esac
-  [ -t 0 ]
-}
+want_vault() { [ -t 0 ]; }
 
 run_cli() {
   local home_dir="$1"
@@ -124,6 +118,24 @@ case "$cmd" in
       die "no token: cannot read op://${vault}/${item} nor ${token_file}" 4
     fi
     printf 'cli: %s\n' "$cli_bin"
+    exit 0
+    ;;
+  login)
+    [ -t 0 ] && [ -t 1 ] || die 'login needs an interactive terminal' 3
+    new_home
+    run_cli "$tmp" auth login
+    cfg="$tmp/.config/ticktick-cli/config.json"
+    [ -s "$cfg" ] || die 'no token was written'
+    # The token travels over stdin only; jq -R reads it as raw text.
+    template="$(jq -r .access_token "$cfg" | jq -Rn --arg title "$item" \
+      'input as $t | {title:$title, category:"API_CREDENTIAL",
+       fields:[{id:"credential",label:"credential",type:"CONCEALED",value:$t}]}')"
+    if op item get "$item" --vault "$vault" >/dev/null 2>&1; then
+      printf '%s' "$template" | op item edit "$item" --vault "$vault" >/dev/null
+    else
+      printf '%s' "$template" | op item create --vault "$vault" >/dev/null
+    fi
+    printf 'token stored in op://%s/%s\n' "$vault" "$item"
     exit 0
     ;;
 esac
