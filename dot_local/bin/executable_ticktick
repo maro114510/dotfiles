@@ -11,10 +11,13 @@
 # blocks forever instead of failing, which silently stalled a cron run for 12h
 # on 2026-12-02. A locked vault degrades to the file token, it does not hang.
 #
-# Safety: only the allowlisted read/create/update subcommands run unattended.
-# Anything else (delete, move, batch, project or tag changes, ...) needs a typed
-# "yes" on the controlling terminal and is refused when there is none. This is a
-# guard rail, not a sandbox — the file token is readable by this user's processes.
+# Safety: subcommands run unattended — deletes, moves, batch edits and
+# project/tag changes included. The guard that required a typed "yes" was
+# removed on 2026-12-02 by the operator's call: every cron caller only reads,
+# creates, updates and completes, so the gate never fired for an agent and only
+# got in the way of a deliberate one-off. What stays is the part that fixes real
+# failures: a 5s cap on the vault read, the throwaway HOME, and stderr redaction.
+# Destructive calls are still the caller's responsibility — see SKILL.md.
 #
 # Usage:
 #   ticktick status            # which token source is live? (no token output)
@@ -38,31 +41,6 @@ node_bin="$(mise which node)" || die 'node not found via mise'
 cli_bin="${TICKTICK_OP_CLI:-$(mise which ticktick)}" || die 'ticktick not found; run mise install'
 cli_bin="$(realpath "$cli_bin")"
 py_bin="$(command -v /usr/bin/python3 || command -v python3)" || die 'python3 not found'
-
-# 0 = allowed unattended, 1 = needs human confirmation.
-is_allowlisted() {
-  local -a words=()
-  local a
-  for a in "$@"; do
-    case "$a" in -*) ;; *) words[${#words[@]}]="$a" ;; esac
-    [[ ${#words[@]} -ge 2 ]] && break
-  done
-  case "${words[0]:-} ${words[1]:-}" in
-    'project list' | 'project get' | 'project data' | 'project members') return 0 ;;
-    'task get' | 'task create' | 'task update' | 'task complete' | 'task comment') return 0 ;;
-    'task completed' | 'task filter' | 'task search') return 0 ;;
-    'tag list' | 'preference get' | 'countdown list' | 'habit list') return 0 ;;
-  esac
-  return 1
-}
-
-confirm_human() {
-  { : </dev/tty; } 2>/dev/null || die "blocked: '$*' needs human approval and there is no terminal" 3
-  printf 'ticktick: run "ticktick %s"? type yes: ' "$*" >/dev/tty
-  local ans=''
-  read -r ans </dev/tty || true
-  [[ "$ans" == "yes" ]] || die 'not approved' 3
-}
 
 run_cli() {
   local home_dir="$1"
@@ -163,8 +141,6 @@ done
 
 # `auth` is replaced by the subcommands above: it would print token fragments or rewrite config.
 [[ "$cmd" == auth ]] && die 'use "status" instead of "auth"' 2
-
-is_allowlisted "$@" || confirm_human "$@"
 
 token="$(read_token)" || die "no token: cannot read op://${vault}/${item} nor ${token_file}" 4
 new_home
