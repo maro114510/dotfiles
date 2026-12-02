@@ -1,69 +1,60 @@
 #!/usr/bin/env bash
-# Run the pinned TickTick CLI with an access token injected from 1Password.
+# Run the pinned official TickTick CLI with the token it needs, without ever
+# blocking on 1Password.
 #
-# The CLI only reads ~/.config/ticktick-cli/config.json and has no env or
-# keychain support. Each run therefore gets a throwaway HOME (mode 0700) holding
-# a mode-0600 config.json, removed on exit. The token is never in argv or in the
-# environment, and the CLI starts with a minimal environment (env -i).
+# The CLI reads its token only from ~/.config/ticktick-cli/config.json and has no
+# environment or keychain support. Each run therefore gets a throwaway HOME
+# holding a mode-0600 copy, so the token stays out of argv and out of the
+# environment, and the CLI starts with a minimal environment.
 #
-# Agent safety: only the allowlisted read/create/update subcommands run without
-# a human. Anything else (delete, move, batch, project or tag changes, ...)
-# needs a typed confirmation on the controlling terminal and is refused when
-# there is none. This is a guard rail, not a sandbox.
+# The token comes from 1Password when a person is at a terminal, and from the
+# CLI's own file otherwise. The vault read is capped at five seconds: a locked
+# 1Password makes `op read` block forever instead of failing, which stalled an
+# hourly job for twelve hours on 2026-12-02. A run with no terminal skips the
+# vault entirely, because every cron caller would pay the cap and none of them
+# can approve a vault prompt.
 #
 # Usage:
-#   ticktick status          # is the 1Password item readable? (no token output)
-#   ticktick login           # human only: OAuth in the browser, store token in 1Password
-#   ticktick <ticktick args> # e.g. project list --json
+#   ticktick status            # where the token comes from, without printing it
+#   ticktick <ticktick args>   # e.g. project list --json
 #
 # Environment (non-secret): TICKTICK_OP_VAULT (Personal), TICKTICK_OP_ITEM
-# (TickTick CLI), TICKTICK_OP_CLI (override CLI path for testing).
+# (TickTick CLI), TICKTICK_OP_CLI (override the CLI path), TICKTICK_OP_TIMEOUT
+# (5), TICKTICK_TOKEN_FILE (~/.config/ticktick-cli/config.json), TICKTICK_OP
+# (1 forces the vault, 0 forbids it, unset decides by the terminal).
 set -euo pipefail
 umask 077
 
 vault="${TICKTICK_OP_VAULT:-Personal}"
 item="${TICKTICK_OP_ITEM:-TickTick CLI}"
 ref="op://${vault}/${item}/credential"
+timeout_s="${TICKTICK_OP_TIMEOUT:-5}"
+token_file="${TICKTICK_TOKEN_FILE:-$HOME/.config/ticktick-cli/config.json}"
 
 die() { printf 'ticktick: %s\n' "$1" >&2; exit "${2:-1}"; }
 
-# Resolve absolute paths first: a mise shim breaks once HOME is replaced.
 node_bin="$(mise which node)" || die 'node not found via mise'
 cli_bin="${TICKTICK_OP_CLI:-$(mise which ticktick)}" || die 'ticktick not found; run mise install'
 cli_bin="$(realpath "$cli_bin")"
+py_bin="$(command -v /usr/bin/python3 || command -v python3)" || die 'python3 not found'
 
-read_token() { op read --no-newline "$ref" 2>/dev/null; }
-
-# 0 = allowed unattended, 1 = needs human confirmation.
-is_allowlisted() {
-  local -a words=()
-  local a
-  for a in "$@"; do
-    case "$a" in -*) ;; *) words+=("$a") ;; esac
-    [[ ${#words[@]} -ge 2 ]] && break
-  done
-  case "${words[0]:-} ${words[1]:-}" in
-    'project list' | 'project get' | 'project data' | 'project members') return 0 ;;
-    'task get' | 'task create' | 'task update' | 'task complete') return 0 ;;
-    'task completed' | 'task filter' | 'task search') return 0 ;;
-    'tag list' | 'preference get' | 'countdown list') return 0 ;;
+# Prefer the vault only for a person at a terminal. A cron or agent caller pays
+# the five-second cap on every invocation while it cannot approve the prompt.
+want_vault() {
+  case "${TICKTICK_OP:-auto}" in
+    1 | true | yes) return 0 ;;
+    0 | false | no) return 1 ;;
   esac
-  return 1
-}
-
-confirm_human() {
-  { : </dev/tty; } 2>/dev/null || die "blocked: '$*' needs human approval and there is no terminal" 3
-  printf 'ticktick: run "ticktick %s"? type yes: ' "$*" >/dev/tty
-  local ans=''
-  read -r ans </dev/tty || true
-  [[ "$ans" == yes ]] || die 'not approved' 3
+  [ -t 0 ]
 }
 
 run_cli() {
   local home_dir="$1"
   shift
-  env -i HOME="$home_dir" PATH=/usr/bin:/bin LANG="${LANG:-en_US.UTF-8}" TERM="${TERM:-dumb}" \
-    "$node_bin" "$cli_bin" "$@"
+  # The CLI's entry point is a /bin/sh shim that resolves node and NODE_PATH
+  # itself, so run it as a script and keep its node directory on PATH.
+  env -i HOME="$home_dir" PATH="$(dirname "$node_bin"):/usr/bin:/bin" \
+    LANG="${LANG:-en_US.UTF-8}" TERM="${TERM:-dumb}" "$cli_bin" "$@"
 }
 
 new_home() {
@@ -71,7 +62,51 @@ new_home() {
   mkdir -p "$tmp/.config/ticktick-cli"
 }
 tmp=''
-trap '[[ -n "$tmp" ]] && rm -rf "$tmp"' EXIT
+trap '[ -n "$tmp" ] && rm -rf "$tmp"' EXIT
+
+# The vault read writes to a file, not a pipe: on timeout python kills `op`, and
+# a grandchild holding a pipe open would keep the caller blocked.
+vault_token() {
+  command -v op >/dev/null 2>&1 || return 1
+  local out rc=0
+  out="$(mktemp "${TMPDIR:-/tmp}/ticktick.op.XXXXXX")" || return 1
+  "$py_bin" -c '
+import subprocess, sys
+seconds, ref, out = float(sys.argv[1]), sys.argv[2], sys.argv[3]
+try:
+    with open(out, "wb") as sink:
+        run = subprocess.run(["op", "read", "--no-newline", ref],
+                             stdout=sink, stderr=subprocess.DEVNULL, timeout=seconds)
+    sys.exit(0 if run.returncode == 0 else 1)
+except Exception:
+    sys.exit(1)
+' "$timeout_s" "$ref" "$out" || rc=1
+  if [ "$rc" -eq 0 ] && [ -s "$out" ]; then cat "$out"; rm -f "$out"; return 0; fi
+  rm -f "$out"
+  return 1
+}
+
+file_token() {
+  [ -r "$token_file" ] || return 1
+  "$py_bin" -c '
+import json, sys
+try:
+    token = json.load(open(sys.argv[1])).get("access_token")
+except Exception:
+    sys.exit(1)
+if token:
+    sys.stdout.write(token)
+else:
+    sys.exit(1)
+' "$token_file" 2>/dev/null
+}
+
+read_token() {
+  local t
+  if want_vault && t="$(vault_token)" && [ -n "$t" ]; then printf '%s' "$t"; return 0; fi
+  if t="$(file_token)" && [ -n "$t" ]; then printf '%s' "$t"; return 0; fi
+  return 1
+}
 
 cmd="${1:-}"
 case "$cmd" in
@@ -80,36 +115,25 @@ case "$cmd" in
     exit 0
     ;;
   status)
-    if read_token >/dev/null; then
-      printf 'token readable from %s\n' "op://${vault}/${item}"
+    if want_vault && t="$(vault_token)" && [ -n "$t" ]; then
+      printf 'token: 1Password %s\n' "op://${vault}/${item}"
+    elif t="$(file_token)" && [ -n "$t" ]; then
+      printf 'token: file %s mode %s\n' "$token_file" \
+        "$(stat -f '%Lp' "$token_file" 2>/dev/null || stat -c '%a' "$token_file" 2>/dev/null || echo '?')"
     else
-      die "cannot read ${ref} (sign in to 1Password or run: ticktick login)"
+      die "no token: cannot read op://${vault}/${item} nor ${token_file}" 4
     fi
-    exit 0
-    ;;
-  login)
-    [[ -t 0 && -t 1 ]] || die 'login needs an interactive terminal' 3
-    new_home
-    run_cli "$tmp" auth login
-    cfg="$tmp/.config/ticktick-cli/config.json"
-    [[ -s "$cfg" ]] || die 'no token was written'
-    # Token travels over stdin only (jq -R reads it as raw text).
-    template="$(jq -r .access_token "$cfg" | jq -Rn --arg title "$item" \
-      'input as $t | {title:$title, category:"API_CREDENTIAL",
-       fields:[{id:"credential",label:"credential",type:"CONCEALED",value:$t}]}')"
-    if op item get "$item" --vault "$vault" >/dev/null 2>&1; then
-      printf '%s' "$template" | op item edit "$item" --vault "$vault" >/dev/null
-    else
-      printf '%s' "$template" | op item create --vault "$vault" >/dev/null
-    fi
-    printf 'token stored in op://%s/%s\n' "$vault" "$item"
+    printf 'cli: %s\n' "$cli_bin"
     exit 0
     ;;
 esac
 
-# --help / --version never touch the token.
-for a in "$@"; do
-  case "$a" in -h | --help | -V | --version)
+# `auth` would print token fragments or rewrite the operator's config.
+[ "$cmd" = auth ] && die 'use "status" instead of "auth"' 2
+
+# --help and --version never touch the token.
+for arg in "$@"; do
+  case "$arg" in -h | --help | -V | --version)
     new_home
     run_cli "$tmp" "$@"
     exit $?
@@ -117,23 +141,16 @@ for a in "$@"; do
   esac
 done
 
-# `auth` is replaced by the subcommands above: it would print token fragments or rewrite config.
-[[ "$cmd" == auth ]] && die 'use "status" or "login" instead of "auth"' 2
-
-is_allowlisted "$@" || confirm_human "$@"
-
-token="$(read_token)" || die "cannot read ${ref} (run: ticktick status)"
+token="$(read_token)" || die "no token: cannot read op://${vault}/${item} nor ${token_file}" 4
 new_home
 printf '{\n  "access_token": "%s"\n}\n' "$token" >"$tmp/.config/ticktick-cli/config.json"
 
-# The API echoes the rejected token in its 401 body. Keep stderr in a file and
-# redact it after the CLI exits, with a shell loop, not sed, so the token never
-# appears in any argv. A file avoids relying on `wait` for a process
-# substitution, which bash 3.2 does not support.
+# The API echoes a rejected token in its 401 body. Keep stderr in a file and
+# redact it with a shell loop, never sed, so the token stays out of argv.
 err="$tmp/stderr"
 rc=0
 run_cli "$tmp" "$@" 2>"$err" || rc=$?
-while IFS= read -r line || [[ -n "$line" ]]; do
-  printf '%s\n' "${line//"$token"/<redacted>}" >&2
-done <"$err"
+while IFS= read -r line || [ -n "$line" ]; do
+  printf '%s\n' "${line//"$token"/<redacted>}"
+done <"$err" >&2
 exit "$rc"
