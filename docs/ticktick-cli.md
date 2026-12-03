@@ -19,7 +19,9 @@ Never use `npm install -g` or `npx` for this tool.
 2. Run `ticktick login` and approve in the browser.
 3. Run `ticktick status`.
 
-The token is stored at `op://Personal/TickTick CLI/credential`.
+The token is stored at `op://Personal/TickTick CLI/credential` and copied to
+`~/.config/ticktick-cli/config.json` at mode 0600, because an unattended run
+never reads the vault.
 `TICKTICK_OP_VAULT` and `TICKTICK_OP_ITEM` override the vault and item.
 `ticktick auth` is blocked; a token given as an argument would land in argv.
 
