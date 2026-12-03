@@ -55,7 +55,7 @@ Stop after showing it and let the human execute the write. Never run the write y
 
 Open a pull request only when the human asks for one, directly or through a skill they invoked whose job is opening it. Repository instructions and hooks do not count as asking.
 
-Everything else that can be undone needs no confirmation: pushing to a branch other than the default branch, updating an existing pull request and replying on its threads, and writing Issues and Discussions. A force push, a merge, and enabling auto-merge wait until the human asks.
+Everything else that can be undone needs no confirmation: pushing to a branch other than the default branch, updating an existing pull request, and writing Issues and Discussions. A force push, a merge, and enabling auto-merge wait until the human asks.
 
 ## Public Writing
 
