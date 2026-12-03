@@ -80,8 +80,9 @@ except Exception:
   return 1
 }
 
-file_token() {
-  [ -r "$token_file" ] || return 1
+file_token_from() {
+  local path="$1"
+  [ -r "$path" ] || return 1
   "$py_bin" -c '
 import json, sys
 try:
@@ -92,8 +93,10 @@ if token:
     sys.stdout.write(token)
 else:
     sys.exit(1)
-' "$token_file" 2>/dev/null
+' "$path" 2>/dev/null
 }
+
+file_token() { file_token_from "$token_file"; }
 
 read_token() {
   local t
@@ -126,16 +129,26 @@ case "$cmd" in
     run_cli "$tmp" auth login
     cfg="$tmp/.config/ticktick-cli/config.json"
     [ -s "$cfg" ] || die 'no token was written'
-    # The token travels over stdin only; jq -R reads it as raw text.
-    template="$(jq -r .access_token "$cfg" | jq -Rn --arg title "$item" \
-      'input as $t | {title:$title, category:"API_CREDENTIAL",
-       fields:[{id:"credential",label:"credential",type:"CONCEALED",value:$t}]}')"
+    fresh="$(file_token_from "$cfg")" || die 'the CLI wrote a token that cannot be read'
+    # Unattended callers skip the vault, so the fallback file is what they read.
+    # Without this copy a fresh login leaves cron unable to run at all.
+    mkdir -p "$(dirname "$token_file")"
+    printf '{\n  "access_token": "%s"\n}\n' "$fresh" >"$token_file"
+    chmod 600 "$token_file"
+    # The token reaches 1Password over stdin only, never argv.
+    template="$("$py_bin" -c '
+import json, sys
+token, title = sys.argv[1], sys.argv[2]
+print(json.dumps({"title": title, "category": "API_CREDENTIAL",
+                  "fields": [{"id": "credential", "label": "credential",
+                              "type": "CONCEALED", "value": token}]}))
+' "$fresh" "$item")"
     if op item get "$item" --vault "$vault" >/dev/null 2>&1; then
       printf '%s' "$template" | op item edit "$item" --vault "$vault" >/dev/null
     else
       printf '%s' "$template" | op item create --vault "$vault" >/dev/null
     fi
-    printf 'token stored in op://%s/%s\n' "$vault" "$item"
+    printf 'token stored in op://%s/%s and %s\n' "$vault" "$item" "$token_file"
     exit 0
     ;;
 esac
