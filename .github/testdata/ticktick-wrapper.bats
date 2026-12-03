@@ -163,3 +163,28 @@ EOF
   ! grep -q 'test-token-123' "${SANDBOX_ARGV}"
   ! grep -q 'test-token-123' "${SANDBOX_ENV}"
 }
+@test "login: leaves the token where an unattended run reads it" {
+  cat >"${sandbox}/cli/ticktick" <<'EOF'
+#!/bin/sh
+if [ "$1" = auth ] && [ "$2" = login ]; then
+  mkdir -p "${HOME}/.config/ticktick-cli"
+  printf '{"access_token":"fresh-token-999"}\n' >"${HOME}/.config/ticktick-cli/config.json"
+  exit 0
+fi
+printf 'cli-ok %s\n' "$*"
+EOF
+  chmod +x "${sandbox}/cli/ticktick"
+  cat >"${sandbox}/bin/op" <<EOF
+#!/bin/sh
+printf '%s\n' "\$*" >>"${sandbox}/op-args"
+cat >"${sandbox}/op-stdin"
+exit 0
+EOF
+  chmod +x "${sandbox}/bin/op"
+  run_in_pty 10 login
+  [ "${status}" -eq 0 ]
+  [ -s "${HOME}/.config/ticktick-cli/config.json" ]
+  [ "$(printf '%s' "$(stat -f '%Lp' "${HOME}/.config/ticktick-cli/config.json" 2>/dev/null || stat -c '%a' "${HOME}/.config/ticktick-cli/config.json")")" = "600" ]
+  grep -q 'fresh-token-999' "${HOME}/.config/ticktick-cli/config.json"
+  ! grep -q 'fresh-token-999' "${sandbox}/op-args"
+}
