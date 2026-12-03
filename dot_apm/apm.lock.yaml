@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-11-30T13:29:42.833917+00:00'
-apm_version: 0.39.1
+generated_at: '2026-12-03T00:13:13.521357+00:00'
+apm_version: 0.39.4
 manifest_targets:
 - claude
 - codex
@@ -30,7 +30,7 @@ dependencies:
 - repo_url: maro114510/private-skills
   name: private-skills
   host: github.com
-  resolved_commit: 7c2ec438e4a74d90b8b287a08f4b85b757ead977
+  resolved_commit: e0967e176754fe11af4e5281805f7e3d8a57a4a5
   resolved_ref: main
   version: 0.1.0
   package_type: marketplace_plugin
@@ -53,6 +53,10 @@ dependencies:
   - .agents/skills/company-interview-prep/references/notion-save.md
   - .agents/skills/company-interview-prep/references/readability.md
   - .agents/skills/company-interview-prep/references/side-gig.md
+  - .agents/skills/interview-transcript
+  - .agents/skills/interview-transcript/SKILL.md
+  - .agents/skills/interview-transcript/agents/openai.yaml
+  - .agents/skills/interview-transcript/scripts/transcribe.sh
   - .agents/skills/rust-mentor
   - .agents/skills/rust-mentor/SKILL.md
   - .agents/skills/rust-mentor/agents/openai.yaml
@@ -74,9 +78,12 @@ dependencies:
     .agents/skills/company-interview-prep/references/notion-save.md: sha256:e6f4c7b900f926cf0aa5a52e00428e0a6620c716f1af350cd3634339a224ffd9
     .agents/skills/company-interview-prep/references/readability.md: sha256:c9394ac263f8a59fea36890f9fb789e95eb20fc7415e13f891bf8a5808398884
     .agents/skills/company-interview-prep/references/side-gig.md: sha256:7e9355a1697726a319ee773d55cdd1e985aea4a9a059c102a90ec5c0fdaee64a
+    .agents/skills/interview-transcript/SKILL.md: sha256:74d5d693dfb7f74055c889cf5b258fd5cda2e5c7492885e154f81f6c8d5ac8eb
+    .agents/skills/interview-transcript/agents/openai.yaml: sha256:b29fd858323b961970826b051493cfcd67e812b9641bf8175dd45c92fee2fb84
+    .agents/skills/interview-transcript/scripts/transcribe.sh: sha256:9d858979b1ebe37d929b616994e366b402485aa31c8e8f9ebd9843db2f84f8b8
     .agents/skills/rust-mentor/SKILL.md: sha256:9c6a2f1cb0e4304fa098482ce817ca0ee9af4af990870565dbfdf1bca43c2275
     .agents/skills/rust-mentor/agents/openai.yaml: sha256:a6860e1128c7917cdb561d83c5c859c89e84308aff734ba0681e78de50761f14
-  content_hash: sha256:9ddf502fb8b8b4ec1ec7cf548e8d0019698f81ed1c59d62a57d2210f355aca3e
+  content_hash: sha256:d95ace49f4a053a33120edb7fed8d226d869ff205c2e35b91caec67829b8a6c2
   package_targets:
   - claude
   - codex
@@ -84,7 +91,7 @@ dependencies:
   native_plugin:
     name: private-skills
     root: .agents/plugins/private-skills
-    fingerprint: sha256:f809a7e33e8a894400b54a7c03dc56548471fe2e5b44e3fb0215759c4ca20699
+    fingerprint: sha256:c631980a89a34134b614da84454667a6abcb6a7360e0b9f04163d8fc688d7477
     marketplace:
       name: apm-u-13f238b3
       path: /Users/nohira/.agents/plugins
@@ -93,7 +100,7 @@ dependencies:
 - repo_url: maro114510/skills
   name: skills
   host: github.com
-  resolved_commit: 1b8c93c30a881cb0bc6389e83239df5873eee122
+  resolved_commit: c7f95b563a48b4b11130979ad5f2a72eed64f163
   resolved_ref: main
   version: 1.2.0
   package_type: marketplace_plugin
@@ -637,12 +644,12 @@ dependencies:
     .config/opencode/skills/steering-audit/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
     .config/opencode/skills/tear-down/SKILL.md: sha256:a9fe728d256eef32bcbb0b47c24a401cbb25b11d837ad80b9ae3b49f0983c293
     .config/opencode/skills/why-man/SKILL.md: sha256:761ade2d3fd6d54bdd2b3a8cb702689f5f1b0855d93788f1c06b3a9baab3c41b
-  content_hash: sha256:a36a51cc2552229f4be149fa3f5b86900aca3c2bab4705bc8d760f57f23f4faa
+  content_hash: sha256:d4b9ebeadc6e61969e532b365338e973b640aa8e0a7e612bfb5d35eb9de6853b
   declared_license: MIT
   native_plugin:
     name: skills
     root: .agents/plugins/skills
-    fingerprint: sha256:a52d7a324268766647391f6690b38d7c513b7aa042da1c06862263c2deddb292
+    fingerprint: sha256:7a1adccf3a511552d2ef0c24b55c9b356f1fe917d12eca32b1252e354d9ce9a6
     marketplace:
       name: apm-u-13f238b3
       path: /Users/nohira/.agents/plugins
@@ -651,7 +658,7 @@ dependencies:
 - repo_url: mizchi/skills
   name: empirical-prompt-tuning
   host: github.com
-  resolved_commit: 672a5b282ab736e8cd7468094918b439f82f3918
+  resolved_commit: f9a3069b86a7813c9f39a878667fc811c65b93f1
   resolved_ref: main
   version: unknown
   virtual_path: empirical-prompt-tuning
@@ -671,16 +678,16 @@ dependencies:
   - .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md
   - .config/opencode/skills/empirical-prompt-tuning/SKILL.md
   deployed_file_hashes:
-    .agents/skills/empirical-prompt-tuning/README.md: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
-    .agents/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:0a58ca4405635a7e79944736b93a8844d0b08b65c95a1f09ad971a3e496e82a7
-    .agents/skills/empirical-prompt-tuning/SKILL.md: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
-    .claude/skills/empirical-prompt-tuning/README.md: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
-    .claude/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:0a58ca4405635a7e79944736b93a8844d0b08b65c95a1f09ad971a3e496e82a7
-    .claude/skills/empirical-prompt-tuning/SKILL.md: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
-    .config/opencode/skills/empirical-prompt-tuning/README.md: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
-    .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:0a58ca4405635a7e79944736b93a8844d0b08b65c95a1f09ad971a3e496e82a7
-    .config/opencode/skills/empirical-prompt-tuning/SKILL.md: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
-  content_hash: sha256:57d571a8de0477775db300e3248080a55a996a3bcc7d8ef4ab1fe0bac88a3a0e
+    .agents/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
+    .agents/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
+    .agents/skills/empirical-prompt-tuning/SKILL.md: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+    .claude/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
+    .claude/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
+    .claude/skills/empirical-prompt-tuning/SKILL.md: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+    .config/opencode/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
+    .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
+    .config/opencode/skills/empirical-prompt-tuning/SKILL.md: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+  content_hash: sha256:99e533fa41a7c1e65552a1e66226fccd9e47f029858e6aa604933090fbd7eb3e
 - repo_url: yoshiko-pg/difit
   name: difit
   host: github.com
@@ -807,7 +814,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
+  content_hash: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
 - kind: project-relative
   target: claude
   value: .claude/skills/empirical-prompt-tuning/SKILL-ja.md
@@ -816,7 +823,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:0a58ca4405635a7e79944736b93a8844d0b08b65c95a1f09ad971a3e496e82a7
+  content_hash: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
 - kind: project-relative
   target: claude
   value: .claude/skills/empirical-prompt-tuning/SKILL.md
@@ -825,7 +832,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
+  content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
 - kind: project-relative
   target: claude
   value: .claude/skills/herdr
@@ -1428,7 +1435,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
+  content_hash: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
 - kind: project-relative
   target: codex
   value: .agents/skills/empirical-prompt-tuning/SKILL-ja.md
@@ -1437,7 +1444,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:0a58ca4405635a7e79944736b93a8844d0b08b65c95a1f09ad971a3e496e82a7
+  content_hash: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
 - kind: project-relative
   target: codex
   value: .agents/skills/empirical-prompt-tuning/SKILL.md
@@ -1446,7 +1453,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
+  content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
 - kind: project-relative
   target: codex
   value: .agents/skills/extreme-compact
@@ -1645,6 +1652,42 @@ deployments:
   - maro114510/skills
   active_owner: maro114510/skills
   content_hash: sha256:2a0fd2b0085455f2b0449f58878780b80f3f353454cec9770ba06d82dc92abd2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-transcript
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-transcript/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:74d5d693dfb7f74055c889cf5b258fd5cda2e5c7492885e154f81f6c8d5ac8eb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-transcript/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:b29fd858323b961970826b051493cfcd67e812b9641bf8175dd45c92fee2fb84
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-transcript/scripts/transcribe.sh
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:9d858979b1ebe37d929b616994e366b402485aa31c8e8f9ebd9843db2f84f8b8
 - kind: project-relative
   target: codex
   value: .agents/skills/locate
@@ -2886,7 +2929,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
+  content_hash: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md
@@ -2895,7 +2938,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:0a58ca4405635a7e79944736b93a8844d0b08b65c95a1f09ad971a3e496e82a7
+  content_hash: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/empirical-prompt-tuning/SKILL.md
@@ -2904,7 +2947,7 @@ deployments:
   owners:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
+  content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
 - kind: project-relative
   target: opencode
   value: .config/opencode/skills/extreme-compact
