@@ -116,7 +116,7 @@ case "$cmd" in
       printf 'token: 1Password %s\n' "op://${vault}/${item}"
     elif t="$(file_token)" && [ -n "$t" ]; then
       printf 'token: file %s mode %s\n' "$token_file" \
-        "$(stat -f '%Lp' "$token_file" 2>/dev/null || stat -c '%a' "$token_file" 2>/dev/null || echo '?')"
+        "$(stat -c '%a' "$token_file" 2>/dev/null || stat -f '%Lp' "$token_file" 2>/dev/null || echo '?')"
     else
       die "no token: cannot read op://${vault}/${item} nor ${token_file}" 4
     fi

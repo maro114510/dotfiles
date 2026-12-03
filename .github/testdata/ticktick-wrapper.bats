@@ -184,7 +184,8 @@ EOF
   run_in_pty 10 login
   [ "${status}" -eq 0 ]
   [ -s "${HOME}/.config/ticktick-cli/config.json" ]
-  [ "$(printf '%s' "$(stat -f '%Lp' "${HOME}/.config/ticktick-cli/config.json" 2>/dev/null || stat -c '%a' "${HOME}/.config/ticktick-cli/config.json")")" = "600" ]
+  mode="$(stat -c '%a' "${HOME}/.config/ticktick-cli/config.json" 2>/dev/null || stat -f '%Lp' "${HOME}/.config/ticktick-cli/config.json")"
+  [ "${mode}" = "600" ]
   grep -q 'fresh-token-999' "${HOME}/.config/ticktick-cli/config.json"
   ! grep -q 'fresh-token-999' "${sandbox}/op-args"
 }
