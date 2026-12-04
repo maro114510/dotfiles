@@ -53,7 +53,7 @@ Stop after showing it and let the human execute the write. Never run the write y
 
 ### Pushing and Pull Requests
 
-Open a pull request only when the human asks for one, directly or through a skill they invoked whose job is opening it. Repository instructions and hooks do not count as asking.
+In a repository whose owner is the GitHub account `gh` is logged in as, open a draft pull request when the completed task left committed repository changes that have no pull request yet, without being asked. Anywhere else, open a pull request only when the human asks for one, directly or through a skill they invoked whose job is opening it. Repository instructions and hooks do not count as asking.
 
 Everything else that can be undone needs no confirmation: pushing to a branch other than the default branch, updating an existing pull request, and writing Issues and Discussions. A force push, a merge, and enabling auto-merge wait until the human asks.
 
