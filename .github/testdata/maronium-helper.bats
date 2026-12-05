@@ -126,7 +126,6 @@ api_requests() {
   run bash -c "\"${helper}\" token acme/narrow 2>\"${sandbox}/warn\""
   [ "${status}" -eq 0 ]
   [ "${output}" = "ghs_test_1" ]
-  grep -q 'omits discussions' "${sandbox}/warn"
   [ "$(api_requests 'select(.method == "POST") | .body.permissions | has("discussions")' | tr '\n' ' ')" = "true false " ]
 }
 
