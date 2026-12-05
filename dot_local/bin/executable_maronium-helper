@@ -54,6 +54,7 @@ const BOT_PERMISSIONS = {
   contents: 'write',
   pull_requests: 'write',
   issues: 'write',
+  discussions: 'read',
   statuses: 'write',
   checks: 'read',
   actions: 'read',
@@ -167,7 +168,7 @@ function createAppClient(config, key) {
     },
 
     async mintToken(name, account) {
-      const response = await apiRequest(
+      let response = await apiRequest(
         'POST',
         `/app/installations/${config.installationId}/access_tokens`,
         jwt(),
@@ -179,6 +180,20 @@ function createAppClient(config, key) {
         const installed = await apiRequest('GET', `/repos/${account}/${name}/installation`, jwt())
         if (installed.status === 404) {
           throw new Error(`refusing ${account}/${name}: the Bot installation does not cover this repository`)
+        }
+        // The App may not grant every permission we ask for (discussions is
+        // optional). Retry once without the optional ones so a narrower App
+        // still yields a usable token instead of failing every command.
+        const optional = { ...BOT_PERMISSIONS }
+        delete optional.discussions
+        response = await apiRequest(
+          'POST',
+          `/app/installations/${config.installationId}/access_tokens`,
+          jwt(),
+          { repositories: [name], permissions: optional },
+        )
+        if (response.status === 201 && response.body?.token) {
+          console.error('maronium-helper: the Bot token omits discussions (the App does not grant it)')
         }
       }
       if (response.status !== 201 || !response.body?.token) {

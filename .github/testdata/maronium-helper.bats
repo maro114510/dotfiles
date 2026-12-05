@@ -64,6 +64,10 @@ http
       if (req.method === 'POST' && req.url === '/app/installations/67890/access_tokens') {
         const name = body.repositories[0]
         if (name === 'missing') return send(res, 422, { message: 'Repository not accessible' })
+        // An App that grants no Discussions permission refuses the whole request.
+        if (name === 'narrow' && body.permissions && body.permissions.discussions) {
+          return send(res, 422, { message: 'The permissions requested are not granted to this installation.' })
+        }
         minted += 1
         const minutes = name === 'short' ? 5 : 60
         return send(res, 201, {
@@ -115,7 +119,14 @@ api_requests() {
   [ "${output}" = "ghs_test_1" ]
   [ "$(api_requests 'select(.method == "POST") | .url')" = "/app/installations/67890/access_tokens" ]
   [ "$(api_requests 'select(.method == "POST") | .body.repositories | join(",")')" = "widgets" ]
-  [ "$(api_requests 'select(.method == "POST") | .body.permissions | to_entries | sort_by(.key) | map("\(.key)=\(.value)") | join(" ")')" = "actions=read checks=read contents=write issues=write metadata=read pull_requests=write statuses=write" ]
+  [ "$(api_requests 'select(.method == "POST") | .body.permissions | to_entries | sort_by(.key) | map("\(.key)=\(.value)") | join(" ")')" = "actions=read checks=read contents=write discussions=read issues=write metadata=read pull_requests=write statuses=write" ]
+}
+
+@test "drops discussions and retries when the App does not grant it" {
+  run bash -c "\"${helper}\" token acme/narrow 2>\"${sandbox}/warn\""
+  [ "${status}" -eq 0 ]
+  [ "${output}" = "ghs_test_1" ]
+  [ "$(api_requests 'select(.method == "POST") | .body.permissions | has("discussions")' | tr '\n' ' ')" = "true false " ]
 }
 
 @test "reuses a cached token while it has more than ten minutes left" {
