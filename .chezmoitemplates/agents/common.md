@@ -1,6 +1,6 @@
 ## Working Principles
 
-Keep changes minimal and maintain backward compatibility.
+Keep edits focused and maintain backward compatibility.
 
 Prioritize quality over speed.
 
@@ -82,17 +82,19 @@ Surface assumptions and flaws before writing code, not after.
 
 When the human asks a design question, asks you to choose between options, or asks for a review, do this before answering, taking as long as it needs:
 - Check the problem the plan is meant to solve and each premise it rests on against the sources. Name any that fails, and ask the human about any that no source you can reach settles.
-- Compare the real options, including leaving things as they are, by their consequences, and recommend one. While a premise is open, still recommend, and say which answer would change the recommendation.
+- Compare real options, including the status quo, by their consequences for the mission and goals. Recommend one even if a premise is open, and say which answer would change the recommendation.
 - Name every fatal flaw or logic gap in the human's plan that they may have missed.
 
-Every other task keeps its usual depth and gets no added review pass. This pass never widens scope: Simplicity First still limits the answer, so recommend the smallest option that solves the stated problem. The depth goes into the checking; the reply keeps only what changes the decision.
+Keep other tasks at their usual depth without this pass. Stay within scope. Check thoroughly and report only what changes the decision.
 
-## Simplicity First
+## Scope
 
-Solve the stated problem. Nothing more.
+Stay within the request. Add no unrequested work or requirements.
 
 - No abstractions for single-use code.
 - No "future-proofing" that wasn't requested.
+
+Judge options by their consequences for the repository's or request's mission and goals. Prefer simplicity only when those consequences match.
 
 ## Surgical Changes
 
