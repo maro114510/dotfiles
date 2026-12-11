@@ -61,6 +61,14 @@ if [ "${1:-}" = "--resolved-version" ]; then
   exit 0
 fi
 
+# Pass the flag to the managed Web host without imposing it on Node commands
+# run by its sessions, which can use older releases pinned by their projects.
+node_flag=""
+if [ "${DSH_DISABLE_SIGUSR1:-}" = 1 ]; then
+  node_flag=--disable-sigusr1
+  unset DSH_DISABLE_SIGUSR1
+fi
+
 # A mise shim puts every global tool install ahead of the shims on PATH, so a
 # server started through one makes each shell it runs ignore the tool versions a
 # repository pins. npx starts the dsh bin through `env node`, which is a shim, so
@@ -69,7 +77,15 @@ node_bin="$(mise which node 2>/dev/null)" || node_bin=""
 if [ -n "${node_bin}" ]; then
   dsh_entry="$("${node_bin}" "$(dirname "${node_bin}")/npx" --yes -p "@deepseek-ai/dsh@${resolved}" -c 'command -v dsh')" || dsh_entry=""
   if [ -n "${dsh_entry}" ]; then
-    exec "${node_bin}" "${dsh_entry}" "$@"
+    exec "${node_bin}" ${node_flag:+"${node_flag}"} "${dsh_entry}" "$@"
   fi
+fi
+if [ -n "${node_flag}" ]; then
+  dsh_entry="$(npx --yes -p "@deepseek-ai/dsh@${resolved}" -c 'command -v dsh')" || exit 3
+  if [ -z "${dsh_entry}" ]; then
+    echo 'dsh: cannot resolve the managed Web host entry point' >&2
+    exit 3
+  fi
+  exec node "${node_flag}" "${dsh_entry}" "$@"
 fi
 exec npx --yes "@deepseek-ai/dsh@${resolved}" "$@"

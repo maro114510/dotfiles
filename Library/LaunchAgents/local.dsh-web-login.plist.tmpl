@@ -12,7 +12,10 @@
   <key>RunAtLoad</key>
   <true/>
   <key>KeepAlive</key>
-  <true/>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
   <key>ThrottleInterval</key>
   <integer>30</integer>
   <key>WorkingDirectory</key>
@@ -23,6 +26,8 @@
     <string>{{ .chezmoi.homeDir }}</string>
     <key>PATH</key>
     <string>{{ .chezmoi.homeDir }}/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>NODE_OPTIONS</key>
+    <string>--disable-sigusr1</string>
   </dict>
   <key>StandardOutPath</key>
   <string>{{ .chezmoi.homeDir }}/.local/state/dsh-web/login.log</string>
