@@ -22,6 +22,7 @@ Credentials, sessions, and other runtime state stay out of this repository.
 | `~/Library/LaunchAgents/local.dsh-web.plist` | dotfiles |
 | `~/Library/LaunchAgents/local.dsh-web-login.plist` | dotfiles |
 | `~/.dsh/web-launch.conf` | the machine, never tracked |
+| `~/.dsh/web-allow-same-uid` | the owner's opt-in to running the managed Web GUI for trusted work on this Mac |
 | `~/.local/state/dsh/`, `~/.local/state/dsh-web/` | runtime state, never tracked |
 
 ## How the layers combine
@@ -39,12 +40,14 @@ Credentials, sessions, and other runtime state stay out of this repository.
 | Try a plugin on one Mac | Install it from the DSH UI; it stays as a local addition |
 | Change a shared setting | Edit `private_dot_dsh/cordis.patch.yml`, then apply |
 | Change a machine-local setting | Change it in the DSH UI; it stays in the profile patch |
-| Restore a new Mac | Follow [setup.md](setup.md), run `chezmoi apply`, then start `dsh web` |
+| Restore a new Mac | Follow [setup.md](setup.md) and run `chezmoi apply`. See [Web GUI runtime](#web-gui-runtime) before enabling the managed Web GUI |
 | Update DSH | Merge the Dependabot pull request that raises `@deepseek-ai/dsh` in `dot_config/dsh/package.json`, or edit that version by hand, then apply. A manual `dsh` runs the pinned release, and `DSH_VERSION=<version>` overrides it for one run. A wrapper with no pin and no `DSH_VERSION` exits 3 |
 | Move the Web GUI to the pinned release | Run `dsh-web-supervisor takeover` from outside the session after applying a new pin. It records the pinned release, stops the running server, loads the LaunchAgent, and starts it. `DSH_VERSION=<version> dsh-web-supervisor takeover` records that release instead, and refuses one that failed in the last six hours until its marker in `~/.local/state/dsh/failing/` is removed. Before recording, it warns when the release would skip a profile bundle for a version mismatch, using a `dsh web --dump-config` dry run. After the restart it reports every skipped bundle and disabled plugin row from `server.log`; neither stops the takeover |
 | Change the tested plugin versions | Edit the dependency versions in `modify_private_package.json`, then apply |
 
 ## Login gateway
+
+A Mac must opt in to the [managed Web GUI](#web-gui-runtime) before the gateway will start or serve a login redirect. Use the gateway only for trusted work. Its loopback listener trusts Tailscale Serve to set `Tailscale-User-Login`, so processes on the Mac must also be trusted.
 
 A device with no cookie cannot open the Web GUI, because the process token changes at every start and the URL is not stored anywhere a person could read it without the Mac. `dsh-web-login` closes that gap without a new secret: Tailscale Serve forwards each tailnet request to it and puts the caller's login in `Tailscale-User-Login`, dropping any copy a client sent. A request from the one allowed login gets a redirect to the current token URL in `~/.local/state/dsh-web/url`, and the Web GUI turns that into its usual cookie. Any other login, or none, gets 403.
 
@@ -56,13 +59,17 @@ LOGIN_PORT=3081
 ```
 
 ```sh
-launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/local.dsh-web-login.plist
+if launchctl print "gui/$(id -u)/local.dsh-web-login" >/dev/null 2>&1; then
+  launchctl kickstart -k "gui/$(id -u)/local.dsh-web-login"
+else
+  launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/local.dsh-web-login.plist
+fi
 tailscale serve --bg --https=10000 http://127.0.0.1:3081
 ```
 
 Open `https://<host>:10000/` on the device. To remove it, run `tailscale serve --https=10000 off` and `launchctl bootout "gui/$(id -u)/local.dsh-web-login"`.
 
-- The gateway listens on loopback only, so the allowed login is decided by Tailscale Serve and not by the caller.
+- The gateway listens on loopback. For tailnet requests, Tailscale Serve supplies the caller's login.
 - Never expose the gateway with `tailscale funnel`, and never forward it from another proxy that lets a client set `Tailscale-User-Login`. Either lets anyone claim the allowed login.
 - The gateway reads the URL file at each request, so a restart of the server needs no change here.
 - A device the tailnet marks with a tag sends no login header and is refused.
@@ -135,7 +142,7 @@ Reverting means setting `maxInlineTokens` in the `spill-policy` entry of `privat
 
 ## Risks
 
-- The shared policy sets approval `never` with full access, so every restored Mac inherits it.
+- The shared policy defaults every profile to `danger-full-access` with approval `never`. The owner [kept `never` for unattended runs](https://github.com/maro114510/dotfiles/issues/444#issuecomment-7190105310) because a prompt would stall a scheduled job. The interactive default is pending the owner's decision in [#481](https://github.com/maro114510/dotfiles/issues/481). Revisit the shared default when the Web host has a verified execution boundary and the unattended profile can keep its own approval policy, or sooner if an agent accesses protected host data.
 - The pinned release is a prerelease, so a release may regress. The supervisor marks a release that fails its health check, records the last good one, and the next restart runs it.
 - The managed plugin versions can lag the runtime. A plugin that rejects the runtime fails the start, and the supervisor rolls back.
 - The first restore needs network access for `npx` and `pnpm`. A failed install prints a message and the apply still succeeds, so run `dsh plugin --profile web install` again before `dsh web`.
@@ -147,9 +154,17 @@ Reverting means setting `maxInlineTokens` in the `spill-policy` entry of `privat
 
 ## Web GUI runtime
 
-`~/Library/LaunchAgents/local.dsh-web.plist` runs `dsh-web-supervisor run`, which starts `dsh web` on the release recorded in `~/.local/state/dsh-web/version`. A first start records the pinned release. launchd restarts it on the same release when it exits and after login, and passes its stop request to the server. The LaunchAgent starts with the next login; run `dsh-web-supervisor takeover` to move the current session under it now.
+The managed Web GUI and login gateway are off by default. `chezmoi apply` unloads both services if `~/.dsh/web-allow-same-uid` is absent. Run the first apply from outside the Web GUI so launchd can stop the running host. Manually started servers must be stopped separately.
 
-Machine-local flags live in `~/.dsh/web-launch.conf`, which this repository never tracks. The file and every key are optional; without `PUBLIC_URL` and `TRUSTED_HOST` the server listens on loopback only:
+The host, token files, browser session credentials, and agent tools share the macOS account. The managed launch disables Node's signal-triggered inspector, and modes 700 and 600 protect the state from other OS users. Treat the Web host and its approvals as trusted by any agent running in the account, including under `workspace-write`. Upstream supports separate SSH execution for headless profiles, and its Web workspace UI still assumes the host filesystem. [DSH SSH provider limitations](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/ssh/ssh/README.md#known-limitations-and-deferred-work)
+
+For trusted work, the owner can create the empty `~/.dsh/web-allow-same-uid` file on that Mac and run `dsh-web-supervisor takeover`. Use the managed launcher so the Node flag is applied. To revoke the opt-in, remove the file and apply from outside the Web GUI.
+
+Before enabling the Web GUI by default again, verify on the deployed Mac that the agent cannot signal or inspect the host or read its credential files, and that owner sign-in and approval still work across a restart.
+
+`~/Library/LaunchAgents/local.dsh-web.plist` runs `dsh-web-supervisor run`, which starts `dsh web` on the release recorded in `~/.local/state/dsh-web/version`. A first start records the pinned release. With the opt-in, launchd starts it after login and restarts it on the same release after an unexpected exit. It also passes its stop request to the server.
+
+Machine-local flags live in `~/.dsh/web-launch.conf`, which this repository never tracks. The listener binds to loopback. `PUBLIC_URL` and `TRUSTED_HOST` configure the advertised proxy address and accepted host header.
 
 ```sh
 PORT=3080

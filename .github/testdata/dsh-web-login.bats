@@ -19,6 +19,7 @@ setup() {
   token_url='https://gui.example.test/?token=SECRET_TOKEN_1'
   printf '%s\n' "${token_url}" >"${url_file}"
   printf 'LOGIN_ALLOWED_USER=me@example.com\nLOGIN_PORT=0\n' >"${conf}"
+  : >"${sandbox}/web-allow-same-uid"
   pid=""
   port=""
 }
@@ -29,7 +30,7 @@ teardown() {
 }
 
 start_gateway() {
-  XDG_STATE_HOME="${sandbox}/state" DSH_WEB_CONF="${conf}" node "${gateway}" >"${sandbox}/out" 2>&1 &
+  XDG_STATE_HOME="${sandbox}/state" DSH_HOME="${sandbox}" node "${gateway}" >"${sandbox}/out" 2>&1 &
   pid=$!
   local waited=0
   while [ "${waited}" -lt 50 ]; do
@@ -51,6 +52,21 @@ header() {
 }
 
 # --- who is let in ---
+
+@test "the gateway exits cleanly without listening until the owner opts in" {
+  rm "${sandbox}/web-allow-same-uid"
+  XDG_STATE_HOME="${sandbox}/state" DSH_HOME="${sandbox}" run node "${gateway}"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *'DSH web is disabled'* ]]
+  [[ "$output" != *'listening on'* ]]
+}
+
+@test "removing the opt-in stops redirects from a running gateway" {
+  start_gateway
+  rm "${sandbox}/web-allow-same-uid"
+  [ "$(request -H 'Tailscale-User-Login: me@example.com' "http://127.0.0.1:${port}/")" = 503 ]
+  [ -z "$(header location)" ]
+}
 
 @test "the allowed Tailscale login is redirected to the current token URL" {
   start_gateway
@@ -117,7 +133,7 @@ header() {
 
 @test "the gateway refuses to start without an allowed login" {
   printf 'LOGIN_PORT=0\n' >"${conf}"
-  run env XDG_STATE_HOME="${sandbox}/state" DSH_WEB_CONF="${conf}" node "${gateway}"
+  XDG_STATE_HOME="${sandbox}/state" DSH_HOME="${sandbox}" run node "${gateway}"
   [ "$status" -ne 0 ]
   [[ "$output" == *LOGIN_ALLOWED_USER* ]]
 }
