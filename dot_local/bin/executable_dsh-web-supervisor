@@ -9,7 +9,7 @@
 #          stops, when the release excludes an installed plugin.
 #
 # Machine-local values live in ~/.dsh/web-launch.conf, never in this repository.
-# The file and every key are optional; without PUBLIC_URL the server stays local-only.
+# The listener is loopback-only. PUBLIC_URL advertises the address of a proxy.
 #   PORT=3080
 #   PUBLIC_URL=https://example.ts.net/
 #   TRUSTED_HOST=example.ts.net
@@ -17,7 +17,9 @@
 set -uo pipefail
 
 prog="dsh-web-supervisor"
-conf="${DSH_WEB_CONF:-${DSH_HOME:-${HOME}/.dsh}/web-launch.conf}"
+dsh_home="${DSH_HOME:-${HOME}/.dsh}"
+conf="${DSH_WEB_CONF:-${dsh_home}/web-launch.conf}"
+same_uid_opt_in="${dsh_home}/web-allow-same-uid"
 state_dir="${XDG_STATE_HOME:-${HOME}/.local/state}/dsh-web"
 shared_state="${XDG_STATE_HOME:-${HOME}/.local/state}/dsh"
 last_good_file="${shared_state}/last-good"
@@ -37,6 +39,7 @@ trusted_host=""
 patch_file=""
 
 # The server log carries the process-token URL, so only the owner may read this directory.
+umask 077
 mkdir -p "${state_dir}"
 chmod 700 "${state_dir}"
 for private in "${log_file}" "${launchd_log}"; do
@@ -57,6 +60,10 @@ notify() {
 fail() {
   log "error: $*"
   exit 1
+}
+
+disabled_message() {
+  printf 'DSH web is disabled for shared-account execution; see docs/dsh.md (%s)\n' "${same_uid_opt_in}" >&2
 }
 
 load_conf() {
@@ -131,7 +138,7 @@ web_arguments() {
   # --patch is a launcher option, so it must come before the web app's own flags.
   web_args=(web)
   [ -n "${patch_file}" ] && [ -f "${patch_file}" ] && web_args+=(--patch "${patch_file}")
-  web_args+=(--no-open)
+  web_args+=(--no-open --host 127.0.0.1 --port "${port}")
   [ -n "${public_url}" ] && web_args+=(--public-url "${public_url}")
   [ -n "${trusted_host}" ] && web_args+=(--trusted-host "${trusted_host}")
   [ "${#web_args[@]}" -gt 0 ]
@@ -161,6 +168,10 @@ stop_server() {
 }
 
 cmd_run() {
+  if [ ! -f "${same_uid_opt_in}" ]; then
+    disabled_message
+    exit 0
+  fi
   load_conf
   local version
   version="$(kept_version)" || exit 3
@@ -179,7 +190,8 @@ cmd_run() {
   local log_offset
   log_offset="$(wc -c <"${log_file}")"
   log "starting dsh ${version}: dsh ${web_args[*]}"
-  DSH_VERSION="${version}" "${dsh_bin}" "${web_args[@]}" >>"${log_file}" 2>&1 &
+  NODE_OPTIONS='' DSH_DISABLE_SIGUSR1=1 DSH_VERSION="${version}" \
+    "${dsh_bin}" "${web_args[@]}" >>"${log_file}" 2>&1 &
   local pid=$!
   # shellcheck disable=SC2064
   trap "stop_server ${pid} ${version}" TERM INT
@@ -193,6 +205,8 @@ cmd_run() {
     wait "${pid}"
     local code=$?
     log "$(describe_exit "${version}" "${code}")"
+    # launchd leaves a disabled service stopped, but restarts an unexpected exit.
+    [ "${code}" -eq 0 ] && exit 1
     exit "${code}"
   fi
   kill "${pid}" 2>/dev/null || true
@@ -215,6 +229,10 @@ cmd_run() {
 }
 
 cmd_status() {
+  if [ ! -f "${same_uid_opt_in}" ]; then
+    disabled_message
+    return 0
+  fi
   load_conf
   local version last_good pid code
   version="$("${dsh_bin}" --resolved-version 2>/dev/null || printf unknown)"
@@ -274,6 +292,10 @@ report_after_start() {
 }
 
 cmd_takeover() {
+  if [ ! -f "${same_uid_opt_in}" ]; then
+    disabled_message
+    exit 1
+  fi
   load_conf
   local pid version log_offset requested="${DSH_VERSION:-}"
   version="$(resolved_version)" || exit 3

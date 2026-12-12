@@ -53,10 +53,10 @@ print(str(value).lower() if isinstance(value, bool) else value)
   [ "$(plist_value ProgramArguments.1)" = "${HOME}/.local/bin/dsh-web-login" ]
 }
 
-@test "the agent starts at load and restarts after any exit" {
+@test "the agent starts at load and restarts after a failure" {
   render
   [ "$(plist_value RunAtLoad)" = true ]
-  [ "$(plist_value KeepAlive)" = true ]
+  [ "$(plist_value KeepAlive.SuccessfulExit)" = false ]
 }
 
 @test "a crash loop is slowed down" {
@@ -73,4 +73,9 @@ print(str(value).lower() if isinstance(value, bool) else value)
 @test "the agent resolves node through mise, not a hard-coded path" {
   render
   plist_value EnvironmentVariables.PATH | grep -q '/.local/share/mise/shims'
+}
+
+@test "the agent disables the Node inspector signal" {
+  render
+  [ "$(plist_value EnvironmentVariables.NODE_OPTIONS)" = --disable-sigusr1 ]
 }

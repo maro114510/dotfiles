@@ -329,6 +329,24 @@ install_mise_node() {
   [ ! -e "${stub_dir}/npx.log" ]
 }
 
+@test "the dsh wrapper passes the managed inspector flag to the host's Node command" {
+  wrapper_env
+  install_mise_node
+  DSH_DISABLE_SIGUSR1=1 run_wrapper web --no-open
+  [ "$status" -eq 0 ]
+  grep -qx -- '--disable-sigusr1 /cache/node_modules/.bin/dsh web --no-open' "${stub_dir}/node.log"
+}
+
+@test "the managed inspector flag is passed when the wrapper falls back to system Node" {
+  wrapper_env
+  printf '#!/bin/sh\necho /cache/node_modules/.bin/dsh\n' > "${stub_dir}/npx"
+  printf '#!/bin/sh\nprintf "%%s\\n" "$*" > "%s/node.log"\n' "${stub_dir}" > "${stub_dir}/node"
+  chmod +x "${stub_dir}/node"
+  DSH_DISABLE_SIGUSR1=1 run_wrapper web --no-open
+  [ "$status" -eq 0 ]
+  grep -qx -- '--disable-sigusr1 /cache/node_modules/.bin/dsh web --no-open' "${stub_dir}/node.log"
+}
+
 @test "the dsh wrapper leaves PATH as it was for the server" {
   wrapper_env
   install_mise_node
@@ -389,7 +407,7 @@ run_supervisor() {
   [ -f "${agent}" ]
   grep -q '<string>local.dsh-web</string>' "${agent}"
   grep -q 'dsh-web-supervisor' "${agent}"
-  grep -A1 '<key>KeepAlive</key>' "${agent}" | grep -q '<true/>'
+  grep -A1 '<key>SuccessfulExit</key>' "${agent}" | grep -q '<false/>'
   grep -A1 '<key>RunAtLoad</key>' "${agent}" | grep -q '<true/>'
 }
 
@@ -422,10 +440,12 @@ run_supervisor() {
 # answers health checks, nothing listens on the port, and launchctl only logs.
 supervisor_run_env() {
   supervisor_env
+  : > "${dsh_dir}/web-allow-same-uid"
   cat > "${home_dir}/.local/bin/dsh" <<'SH'
 #!/bin/sh
 if [ "${1:-}" = "--resolved-version" ]; then echo "${DSH_VERSION:-0.2.2-rc.3}"; exit 0; fi
 printf '%s|%s\n' "${DSH_VERSION:-}" "$*" >> "${STUB_DIR}/dsh.log"
+printf '%s|%s\n' "${DSH_DISABLE_SIGUSR1:-}" "${NODE_OPTIONS:-}" > "${STUB_DIR}/node-options"
 SH
   chmod +x "${home_dir}/.local/bin/dsh"
   printf '#!/bin/sh\nprintf 200\n' > "${stub_dir}/curl"
@@ -434,6 +454,19 @@ SH
   printf '#!/bin/sh\nprintf "%%s\\n" "$*" >> "%s/launchctl.log"\n' "${stub_dir}" > "${stub_dir}/launchctl"
   chmod +x "${stub_dir}/curl" "${stub_dir}/lsof" "${stub_dir}/osascript" "${stub_dir}/launchctl"
   export STUB_DIR="${stub_dir}"
+}
+
+@test "supervised start and takeover leave the host stopped without an opt-in" {
+  supervisor_run_env
+  rm "${dsh_dir}/web-allow-same-uid"
+  run_supervisor run
+  [ "$status" -eq 0 ]
+  [[ "$output" == *'DSH web is disabled'* ]]
+  run_supervisor takeover
+  [ "$status" -eq 1 ]
+  [ ! -e "${stub_dir}/dsh.log" ]
+  [ ! -e "${stub_dir}/launchctl.log" ]
+  [ ! -e "$(kept_version_file)" ]
 }
 
 @test "the supervisor reports its status without the machine-local config" {
@@ -448,16 +481,17 @@ SH
   supervisor_run_env
   rm "${dsh_dir}/web-launch.conf"
   run_supervisor run
-  [ "$status" -eq 0 ]
-  [ "$(cut -d'|' -f2 "${stub_dir}/dsh.log")" = 'web --no-open' ]
+  [ "$status" -eq 1 ]
+  [ "$(cut -d'|' -f2 "${stub_dir}/dsh.log")" = 'web --no-open --host 127.0.0.1 --port 3080' ]
 }
 
-@test "the supervisor starts a local-only server when the config names no public URL" {
+@test "the supervisor binds the configured loopback port and disables the Node inspector signal" {
   supervisor_run_env
-  printf 'PORT=3080\n' > "${dsh_dir}/web-launch.conf"
+  printf 'PORT=4100\nPUBLIC_URL=https://example.invalid/\nTRUSTED_HOST=example.invalid\n' > "${dsh_dir}/web-launch.conf"
   run_supervisor run
-  [ "$status" -eq 0 ]
-  [ "$(cut -d'|' -f2 "${stub_dir}/dsh.log")" = 'web --no-open' ]
+  [ "$status" -eq 1 ]
+  [ "$(cut -d'|' -f2 "${stub_dir}/dsh.log")" = 'web --no-open --host 127.0.0.1 --port 4100 --public-url https://example.invalid/ --trusted-host example.invalid' ]
+  [ "$(cat "${stub_dir}/node-options")" = '1|' ]
 }
 
 @test "stopping the supervisor passes the stop request to the server" {
@@ -490,16 +524,29 @@ SH
   : > "${state}/server.log"
   chmod 644 "${state}/server.log"
   run_supervisor run
-  [ "$status" -eq 0 ]
+  [ "$status" -eq 1 ]
   [ "$(mode_of "${state}")" = 700 ]
   [ "$(mode_of "${state}/server.log")" = 600 ]
   [ "$(mode_of "${state}/launchd.log")" = 600 ]
 }
 
 @test "the state script creates the supervisor state directory owner-only" {
-  HOME="${home_dir}" run bash "${repo_root}/run_after_dsh-web-supervisor-state.sh"
+  printf '#!/bin/sh\nexit 1\n' > "${stub_dir}/launchctl"
+  chmod +x "${stub_dir}/launchctl"
+  HOME="${home_dir}" DSH_HOME="${dsh_dir}" PATH="${stub_dir}:/usr/bin:/bin" \
+    run bash "${repo_root}/run_after_dsh-web-supervisor-state.sh"
   [ "$status" -eq 0 ]
   [ "$(mode_of "${home_dir}/.local/state/dsh-web")" = 700 ]
+}
+
+@test "the state script unloads both old web jobs on a Mac without an opt-in" {
+  supervisor_run_env
+  rm "${dsh_dir}/web-allow-same-uid"
+  HOME="${home_dir}" DSH_HOME="${dsh_dir}" PATH="${stub_dir}:/usr/bin:/bin" \
+    run bash "${repo_root}/run_after_dsh-web-supervisor-state.sh"
+  [ "$status" -eq 0 ]
+  grep -qx "bootout gui/$(id -u)/local.dsh-web-login" "${stub_dir}/launchctl.log"
+  grep -qx "bootout gui/$(id -u)/local.dsh-web" "${stub_dir}/launchctl.log"
 }
 
 @test "the supervisor records the status a server exits with" {
@@ -551,9 +598,9 @@ kept_version_file() {
   supervisor_run_env
   rm "${dsh_dir}/web-launch.conf"
   run_supervisor run
-  [ "$status" -eq 0 ]
+  [ "$status" -eq 1 ]
   [ "$(cat "$(kept_version_file)")" = 0.2.2-rc.3 ]
-  [ "$(cat "${stub_dir}/dsh.log")" = '0.2.2-rc.3|web --no-open' ]
+  [ "$(cat "${stub_dir}/dsh.log")" = '0.2.2-rc.3|web --no-open --host 127.0.0.1 --port 3080' ]
 }
 
 @test "a restart keeps the recorded release even when a newer one is published" {
@@ -561,8 +608,8 @@ kept_version_file() {
   rm "${dsh_dir}/web-launch.conf"
   printf '0.2.2-rc.1\n' > "$(kept_version_file)"
   run_supervisor run
-  [ "$status" -eq 0 ]
-  [ "$(cat "${stub_dir}/dsh.log")" = '0.2.2-rc.1|web --no-open' ]
+  [ "$status" -eq 1 ]
+  [ "$(cat "${stub_dir}/dsh.log")" = '0.2.2-rc.1|web --no-open --host 127.0.0.1 --port 3080' ]
   [ "$(cat "$(kept_version_file)")" = 0.2.2-rc.1 ]
 }
 
@@ -584,7 +631,7 @@ dsh_server_prints() {
   printf '0.2.2-rc.3\n' > "$(kept_version_file)"
   dsh_server_prints "${incompatible_row_line}"
   run_supervisor run
-  [ "$status" -eq 0 ]
+  [ "$status" -eq 1 ]
   [[ "$output" == *'warning: dsh 0.2.2-rc.3 disabled installed plugins'* ]]
   [[ "$output" == *'subagent-model-selection-settings'* ]]
   [[ "$output" == *'"@deepseek-ai/dsh-agent":"0.2.2-rc.1"'* ]]
@@ -596,7 +643,7 @@ dsh_server_prints() {
   rm "${dsh_dir}/web-launch.conf"
   printf '%s\n' "${incompatible_row_line}" > "$(server_log)"
   run_supervisor run
-  [ "$status" -eq 0 ]
+  [ "$status" -eq 1 ]
   [[ "$output" != *'disabled installed plugins'* ]]
   [[ "$output" != *'subagent-model-selection-settings'* ]]
 }
@@ -605,7 +652,7 @@ dsh_server_prints() {
   supervisor_run_env
   rm "${dsh_dir}/web-launch.conf"
   run_supervisor run
-  [ "$status" -eq 0 ]
+  [ "$status" -eq 1 ]
   [[ "$output" != *'warning'* ]]
 }
 

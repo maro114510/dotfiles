@@ -15,9 +15,20 @@ const os = require('node:os')
 const path = require('node:path')
 
 const home = os.homedir()
+const dshHome = process.env.DSH_HOME || path.join(home, '.dsh')
 const stateHome = process.env.XDG_STATE_HOME || path.join(home, '.local', 'state')
 const urlFile = path.join(stateHome, 'dsh-web', 'url')
-const confFile = process.env.DSH_WEB_CONF || path.join(process.env.DSH_HOME || path.join(home, '.dsh'), 'web-launch.conf')
+const confFile = process.env.DSH_WEB_CONF || path.join(dshHome, 'web-launch.conf')
+const sameUidOptIn = path.join(dshHome, 'web-allow-same-uid')
+
+function webEnabled() {
+  try { return fs.statSync(sameUidOptIn).isFile() } catch { return false }
+}
+
+if (!webEnabled()) {
+  console.error('dsh-web-login: DSH web is disabled for shared-account execution; see docs/dsh.md')
+  process.exit(0)
+}
 
 function readConf(file) {
   const values = {}
@@ -58,6 +69,7 @@ function reply(res, status, extra) {
 }
 
 const server = http.createServer((req, res) => {
+  if (!webEnabled()) return reply(res, 503)
   if (req.method !== 'GET' && req.method !== 'HEAD') return reply(res, 405, { allow: 'GET, HEAD' })
   const login = req.headers['tailscale-user-login']
   if (typeof login !== 'string' || login !== allowed) return reply(res, 403)
