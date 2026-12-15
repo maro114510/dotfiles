@@ -398,14 +398,30 @@ seed_sync_branch() {
   [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${branch_tip_before}" ]
 }
 
-# A merge hides nothing: the commits it brings in are still on the branch.
-@test "refuses to overwrite a sync branch that merged in a person's side branch" {
+@test "refuses to overwrite a sync branch that merged in an outside commit with an autosync subject" {
   seed_sync_branch
   git -C "${sandbox}/other" switch --quiet -c person/work main
   printf 'person edit\n' >> "${sandbox}/other/README.md"
-  git -C "${sandbox}/other" commit --quiet --no-verify --all --message "docs: a person's edit"
+  git -C "${sandbox}/other" commit --quiet --no-verify --all --message "chore(autosync): sync mise global config and lock"
   git -C "${sandbox}/other" switch --quiet chore/autosync
-  git -C "${sandbox}/other" merge --quiet --no-ff --no-verify --message "merge: sync main into chore/autosync" person/work
+  git -C "${sandbox}/other" merge --quiet --no-ff --no-verify --message "merge: bring in person/work" person/work
+  git -C "${sandbox}/other" push --quiet origin chore/autosync
+  branch_tip_before="$(git -C "${remote_dir}" rev-parse chore/autosync)"
+
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+
+  [ "${status}" -ne 0 ]
+  [[ "${output}" == *"has commits autosync did not create"* ]]
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${branch_tip_before}" ]
+}
+
+@test "refuses to overwrite a sync branch when only a commit body quotes an autosync subject" {
+  seed_sync_branch
+  printf 'person edit\n' >> "${sandbox}/other/README.md"
+  git -C "${sandbox}/other" commit --quiet --no-verify --all \
+    --message "docs: explain a sync" --message "chore(autosync): sync mise global config and lock"
   git -C "${sandbox}/other" push --quiet origin chore/autosync
   branch_tip_before="$(git -C "${remote_dir}" rev-parse chore/autosync)"
 
