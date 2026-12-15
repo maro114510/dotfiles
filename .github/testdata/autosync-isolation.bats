@@ -102,7 +102,7 @@ run_autosync() {
     NOTIFY_LOG="${NOTIFY_LOG}" \
     DOTFILES_AUTOSYNC_NO_NOTIFY=1 \
     PATH="${bin_dir}:${PATH}" \
-    bash "${repo_root}/dot_local/bin/executable_dotfiles-autosync.sh" nvim 3>&-
+    bash "${repo_root}/dot_local/bin/executable_dotfiles-autosync.sh" "${AUTOSYNC_SCOPE:-nvim}" 3>&-
 }
 
 temporary_worktree_count() {
@@ -345,4 +345,108 @@ EOF
 
   [ "${status}" -eq 0 ]
   [[ "${output}" != *"dotfiles-autosync: warning:"* ]]
+}
+
+# Source files for the apm and mise scopes, committed to origin so that the
+# script's worktree of origin/main holds them. Each file starts with the old
+# content that the live copy then differs from. A fake mise stands in for the
+# one `mise lock --global` runs.
+add_scope_sources() {
+  mkdir -p \
+    "${source_dir}/dot_apm" \
+    "${source_dir}/dot_claude" \
+    "${source_dir}/dot_codex" \
+    "${source_dir}/dot_config/opencode" \
+    "${source_dir}/dot_config/mise"
+  printf 'lock: old\n' > "${source_dir}/dot_apm/apm.lock.yaml"
+  printf '{"old": true}\n' > "${source_dir}/dot_claude/settings.json"
+  printf 'old = true\n' > "${source_dir}/dot_codex/config.toml"
+  printf '{}\n' > "${source_dir}/dot_config/opencode/opencode.jsonc"
+  printf 'tools = "old"\n' > "${source_dir}/dot_config/mise/config.toml"
+  printf 'lock = "old"\n' > "${source_dir}/dot_config/mise/private_mise.lock"
+  git -C "${source_dir}" add -A
+  git -C "${source_dir}" commit --quiet --no-verify --message "scope sources"
+  git -C "${source_dir}" push --quiet origin main
+  env -u XDG_CONFIG_HOME -u XDG_DATA_HOME HOME="${home_dir}" "${chezmoi_bin}" apply
+  printf '#!/bin/bash\nexit 0\n' > "${bin_dir}/mise"
+  chmod +x "${bin_dir}/mise"
+}
+
+@test "enables squash auto-merge when only the nvim lock changed" {
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+
+  [ "${status}" -eq 0 ]
+  grep -qx 'pr merge 1 --auto --squash' "${GH_LOG}"
+  ! grep -q -- '--disable-auto' "${GH_LOG}"
+}
+
+@test "enables squash auto-merge when only the apm lock changed" {
+  add_scope_sources
+  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+
+  AUTOSYNC_SCOPE=apm run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [ "$(git -C "${remote_dir}" show "chore/autosync:dot_apm/apm.lock.yaml")" = 'lock: new' ]
+  grep -qx 'pr merge 1 --auto --squash' "${GH_LOG}"
+}
+
+@test "disables auto-merge when the apm scope changed an agent setting beside the lock" {
+  add_scope_sources
+  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
+
+  AUTOSYNC_SCOPE=apm run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [ "$(git -C "${remote_dir}" show "chore/autosync:dot_claude/settings.json")" = '{"new": true}' ]
+  grep -qx 'pr merge 1 --disable-auto' "${GH_LOG}"
+  ! grep -q -- '--auto' "${GH_LOG}"
+}
+
+# The mise lock is private_mise.lock in the source, so the allowed path has to
+# come from chezmoi and not from a name written into the script.
+@test "enables squash auto-merge when only the mise lock changed" {
+  add_scope_sources
+  printf 'lock = "new"\n' > "${home_dir}/.config/mise/mise.lock"
+
+  AUTOSYNC_SCOPE=mise run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [ "$(git -C "${remote_dir}" show "chore/autosync:dot_config/mise/private_mise.lock")" = 'lock = "new"' ]
+  grep -qx 'pr merge 1 --auto --squash' "${GH_LOG}"
+}
+
+@test "disables auto-merge when the mise config changed" {
+  add_scope_sources
+  printf 'tools = "new"\n' > "${home_dir}/.config/mise/config.toml"
+
+  AUTOSYNC_SCOPE=mise run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [ "$(git -C "${remote_dir}" show "chore/autosync:dot_config/mise/config.toml")" = 'tools = "new"' ]
+  grep -qx 'pr merge 1 --disable-auto' "${GH_LOG}"
+  ! grep -q -- '--auto' "${GH_LOG}"
+}
+
+@test "warns and still succeeds when gh pr merge fails" {
+  cat > "${bin_dir}/gh" <<'EOF'
+#!/bin/bash
+printf '%s\n' "$*" >> "${GH_LOG}"
+case "${1:-} ${2:-}" in
+  "pr list") exit 0 ;;
+  "pr create") printf 'https://example.invalid/pull/1\n'; exit 0 ;;
+  "pr view") printf '1\n'; exit 0 ;;
+  "pr merge") exit 1 ;;
+esac
+exit 0
+EOF
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"could not enable auto-merge"* ]]
 }
