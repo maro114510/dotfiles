@@ -2,7 +2,7 @@
 
 dotfiles exists so that the owner's Macs and the agents the owner runs on them work from the smallest set of configuration files and rules that makes the owner's real work better, kept secure and simple to follow.
 
-Only the owner decides the mission and the goals. An agent proposes a change, and it takes effect when the owner merges it.
+Only the owner decides the mission and the goals. An agent proposes a change, and it takes effect when the owner merges it. The one exception is a sync pull request from autosync that changes only lock files: it merges once its required checks pass.
 
 ## Goals
 
