@@ -438,7 +438,11 @@ fake_gh_with_failing_merge() {
 #!/bin/bash
 printf '%s\n' "$*" >> "${GH_LOG}"
 case "$*" in
-  *autoMergeRequest*) printf '%s\n' "${AUTO_MERGE_STATE:-false}"; exit 0 ;;
+  *autoMergeRequest*)
+    [ "${AUTO_MERGE_STATE:-false}" = error ] && exit 1
+    printf '%s\n' "${AUTO_MERGE_STATE:-false}"
+    exit 0
+    ;;
 esac
 case "${1:-} ${2:-}" in
   "pr list") exit 0 ;;
@@ -461,9 +465,10 @@ EOF
   [[ "${output}" == *"could not enable auto-merge"* ]]
 }
 
-# gh pr merge --disable-auto also fails when auto-merge was never on, so the
-# warning depends on what the pull request reports.
-@test "warns when turning auto-merge off fails and it is still on" {
+# gh pr merge --disable-auto also fails when auto-merge was never on, so what
+# the run does depends on what the pull request reports. A pull request that
+# changes agent settings must never be left able to merge by itself.
+@test "fails when turning auto-merge off fails and it is still on" {
   AUTO_MERGE_STATE=true
   export AUTO_MERGE_STATE
   fake_gh_with_failing_merge
@@ -473,11 +478,25 @@ EOF
 
   AUTOSYNC_SCOPE=apm run run_autosync
 
-  [ "${status}" -eq 0 ]
-  [[ "${output}" == *"could not turn off auto-merge"* ]]
+  [ "${status}" -ne 0 ]
+  [[ "${output}" == *"could not confirm auto-merge is off"* ]]
 }
 
-@test "stays quiet when turning auto-merge off fails because it was never on" {
+@test "fails when turning auto-merge off fails and its state cannot be read" {
+  AUTO_MERGE_STATE=error
+  export AUTO_MERGE_STATE
+  fake_gh_with_failing_merge
+  add_scope_sources
+  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
+
+  AUTOSYNC_SCOPE=apm run run_autosync
+
+  [ "${status}" -ne 0 ]
+  [[ "${output}" == *"could not confirm auto-merge is off"* ]]
+}
+
+@test "succeeds when turning auto-merge off fails because it was never on" {
   AUTO_MERGE_STATE=false
   export AUTO_MERGE_STATE
   fake_gh_with_failing_merge
@@ -488,5 +507,16 @@ EOF
   AUTOSYNC_SCOPE=apm run run_autosync
 
   [ "${status}" -eq 0 ]
-  [[ "${output}" != *"could not turn off auto-merge"* ]]
+  [[ "${output}" != *"could not confirm auto-merge is off"* ]]
+}
+
+@test "logs the paths that keep auto-merge off" {
+  add_scope_sources
+  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
+
+  AUTOSYNC_SCOPE=apm run run_autosync
+
+  [ "${status}" -eq 0 ]
+  grep -q 'auto-merge stays off on PR #1: changes outside lock files: .*dot_claude/settings.json' "${sandbox}/state/dotfiles-autosync.log"
 }
