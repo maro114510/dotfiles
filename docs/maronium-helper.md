@@ -13,8 +13,10 @@ a token never appear in a process argument, in a file, or in a log.
 ## Setup
 
 The App is created once, by hand, on GitHub. It needs Contents, Pull requests,
-Issues, and Commit statuses as read and write, and Checks and Actions as read. It
-never needs Workflows or Administration.
+Issues, Workflows, and Commit statuses as read and write, and Checks and Actions
+as read. It never needs Administration. Workflows lets the Bot push
+`.github/workflows` files; without it the token omits that permission and such a
+push is rejected.
 
 1. Store the App's private key in 1Password and note its `op://` reference.
 2. Create the uncommitted local file `~/.config/maronium/helper.json`, readable

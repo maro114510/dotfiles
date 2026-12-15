@@ -64,8 +64,8 @@ http
       if (req.method === 'POST' && req.url === '/app/installations/67890/access_tokens') {
         const name = body.repositories[0]
         if (name === 'missing') return send(res, 422, { message: 'Repository not accessible' })
-        // An App that grants no Discussions permission refuses the whole request.
-        if (name === 'narrow' && body.permissions && body.permissions.discussions) {
+        // An App that grants no Discussions or Workflows permission refuses the whole request.
+        if (name === 'narrow' && body.permissions && (body.permissions.discussions || body.permissions.workflows)) {
           return send(res, 422, { message: 'The permissions requested are not granted to this installation.' })
         }
         minted += 1
@@ -119,14 +119,14 @@ api_requests() {
   [ "${output}" = "ghs_test_1" ]
   [ "$(api_requests 'select(.method == "POST") | .url')" = "/app/installations/67890/access_tokens" ]
   [ "$(api_requests 'select(.method == "POST") | .body.repositories | join(",")')" = "widgets" ]
-  [ "$(api_requests 'select(.method == "POST") | .body.permissions | to_entries | sort_by(.key) | map("\(.key)=\(.value)") | join(" ")')" = "actions=read checks=read contents=write discussions=read issues=write metadata=read pull_requests=write statuses=write" ]
+  [ "$(api_requests 'select(.method == "POST") | .body.permissions | to_entries | sort_by(.key) | map("\(.key)=\(.value)") | join(" ")')" = "actions=read checks=read contents=write discussions=read issues=write metadata=read pull_requests=write statuses=write workflows=write" ]
 }
 
-@test "drops discussions and retries when the App does not grant it" {
+@test "drops discussions and workflows and retries when the App does not grant them" {
   run bash -c "\"${helper}\" token acme/narrow 2>\"${sandbox}/warn\""
   [ "${status}" -eq 0 ]
   [ "${output}" = "ghs_test_1" ]
-  [ "$(api_requests 'select(.method == "POST") | .body.permissions | has("discussions")' | tr '\n' ' ')" = "true false " ]
+  [ "$(api_requests 'select(.method == "POST") | .body.permissions | has("discussions") or has("workflows")' | tr '\n' ' ')" = "true false " ]
 }
 
 @test "reuses a cached token while it has more than ten minutes left" {
