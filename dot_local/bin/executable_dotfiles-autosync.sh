@@ -2,7 +2,8 @@
 # dotfiles-autosync.sh: one scope, apm | mise | nvim
 # Do:   chezmoi re-add scope targets into a temporary worktree of origin/main, commit only on change
 # Stop: origin/main changed a file the sync would write since the local base; a person pulls and applies
-# Ship: push chore/autosync, then open or update its PR; a person merges it
+# Ship: push chore/autosync, then open or update its PR; it merges by itself once
+#       its checks pass when only lock files changed, and a person merges any other
 # Need: nothing from the source checkout; it may be on any branch and dirty
 # Mute: DOTFILES_AUTOSYNC_NO_NOTIFY=1 skips the desktop notification
 
@@ -365,6 +366,51 @@ refuse_upstream_changes() {
   fi
 }
 
+warn() {
+  log "warning: ${*}"
+  printf '%s: warning: %s\n' "${PROG}" "${*}" >&2
+}
+
+# A sync PR merges by itself only when it changes lock files and nothing else.
+# The diff decides, not the scope: the apm and mise scopes also write agent
+# settings and the tool list. GitHub keeps auto-merge on through a later
+# force-push, so every other PR has it turned off again on each run.
+set_auto_merge() {
+  local live source_path changed other
+  local excludes=()
+  for live in \
+    "${HOME}/.apm/apm.lock.yaml" \
+    "${HOME}/.config/mise/mise.lock" \
+    "${HOME}/.config/nvim/lazy-lock.json"; do
+    source_path="$(chezmoi --source "${WORKTREE_DIR}" source-path "${live}" 2>/dev/null || true)"
+    if [ -n "${source_path}" ]; then
+      excludes+=(":(exclude)${source_path}")
+    fi
+  done
+
+  if ! changed="$(git diff --name-only --no-renames "origin/${BASE_BRANCH}" HEAD)" ||
+    ! other="$(git diff --name-only --no-renames "origin/${BASE_BRANCH}" HEAD -- . ${excludes[@]+"${excludes[@]}"})"; then
+    changed=""
+    other="unknown"
+  fi
+
+  if [ -n "${changed}" ] && [ -z "${other}" ]; then
+    if with_timeout "${TIMEOUT_GH}" gh pr merge "${PR_NUMBER}" --auto --squash >/dev/null 2>&1; then
+      log "auto-merge enabled on PR #${PR_NUMBER}: only lock files changed"
+    else
+      warn "could not enable auto-merge on PR #${PR_NUMBER}; merge it by hand"
+    fi
+    return 0
+  fi
+
+  if ! with_timeout "${TIMEOUT_GH}" gh pr merge "${PR_NUMBER}" --disable-auto >/dev/null 2>&1; then
+    # The command also fails when auto-merge was never on, which is fine.
+    if [ "$(with_timeout "${TIMEOUT_GH}" gh pr view "${PR_NUMBER}" --json autoMergeRequest --jq '.autoMergeRequest != null' 2>/dev/null || true)" = "true" ]; then
+      warn "could not turn off auto-merge on PR #${PR_NUMBER}, which changes more than lock files; turn it off by hand"
+    fi
+  fi
+}
+
 deliver() {
   cd "${WORKTREE_DIR}" || fail "cannot enter the temporary worktree"
 
@@ -432,8 +478,9 @@ deliver() {
 
   PR_NUMBER="$(current_autosync_pr)"
   ensure_pull_request
+  set_auto_merge
 
-  log "opened or updated PR #${PR_NUMBER}; waiting for a person to merge it"
+  log "opened or updated PR #${PR_NUMBER}"
   return 0
 }
 

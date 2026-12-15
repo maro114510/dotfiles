@@ -431,10 +431,15 @@ add_scope_sources() {
   ! grep -q -- '--auto' "${GH_LOG}"
 }
 
-@test "warns and still succeeds when gh pr merge fails" {
+# A fake gh whose pr merge always fails. A pr view that asks for the auto-merge
+# request answers with AUTO_MERGE_STATE, the state a test sets for the PR.
+fake_gh_with_failing_merge() {
   cat > "${bin_dir}/gh" <<'EOF'
 #!/bin/bash
 printf '%s\n' "$*" >> "${GH_LOG}"
+case "$*" in
+  *autoMergeRequest*) printf '%s\n' "${AUTO_MERGE_STATE:-false}"; exit 0 ;;
+esac
 case "${1:-} ${2:-}" in
   "pr list") exit 0 ;;
   "pr create") printf 'https://example.invalid/pull/1\n'; exit 0 ;;
@@ -443,10 +448,45 @@ case "${1:-} ${2:-}" in
 esac
 exit 0
 EOF
+  chmod +x "${bin_dir}/gh"
+}
+
+@test "warns and still succeeds when gh pr merge fails" {
+  fake_gh_with_failing_merge
   printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
 
   run run_autosync
 
   [ "${status}" -eq 0 ]
   [[ "${output}" == *"could not enable auto-merge"* ]]
+}
+
+# gh pr merge --disable-auto also fails when auto-merge was never on, so the
+# warning depends on what the pull request reports.
+@test "warns when turning auto-merge off fails and it is still on" {
+  AUTO_MERGE_STATE=true
+  export AUTO_MERGE_STATE
+  fake_gh_with_failing_merge
+  add_scope_sources
+  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
+
+  AUTOSYNC_SCOPE=apm run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"could not turn off auto-merge"* ]]
+}
+
+@test "stays quiet when turning auto-merge off fails because it was never on" {
+  AUTO_MERGE_STATE=false
+  export AUTO_MERGE_STATE
+  fake_gh_with_failing_merge
+  add_scope_sources
+  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
+
+  AUTOSYNC_SCOPE=apm run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [[ "${output}" != *"could not turn off auto-merge"* ]]
 }
