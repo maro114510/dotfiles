@@ -347,6 +347,93 @@ EOF
   [[ "${output}" != *"dotfiles-autosync: warning:"* ]]
 }
 
+# The remote sync branch as a second clone leaves it: one commit autosync made,
+# on top of the main the sandbox was created from. The clone stays on that
+# branch so a test can add what a person or an agent would add next.
+seed_sync_branch() {
+  git clone --quiet "${remote_dir}" "${sandbox}/other"
+  git -C "${sandbox}/other" config user.email "autosync-test@example.com"
+  git -C "${sandbox}/other" config user.name "autosync test"
+  git -C "${sandbox}/other" switch --quiet -c chore/autosync
+  printf '{"stale": true}\n' > "${sandbox}/other/dot_config/nvim/lazy-lock.json"
+  git -C "${sandbox}/other" commit --quiet --no-verify --all --message "chore(autosync): sync nvim lazy-lock.json"
+  git -C "${sandbox}/other" push --quiet origin chore/autosync
+}
+
+# An agent that merges main into the sync branch leaves a commit with no work
+# of its own, and the next run rebuilds the branch from the live files anyway.
+@test "force-pushes over a sync branch whose extra commit only merges main" {
+  seed_sync_branch
+  git -C "${sandbox}/other" switch --quiet main
+  printf 'remote edit\n' >> "${sandbox}/other/README.md"
+  git -C "${sandbox}/other" commit --quiet --no-verify --all --message "remote edit"
+  git -C "${sandbox}/other" push --quiet origin main
+  git -C "${sandbox}/other" switch --quiet chore/autosync
+  git -C "${sandbox}/other" merge --quiet --no-ff --no-verify --message "merge: sync main into chore/autosync" main
+  git -C "${sandbox}/other" push --quiet origin chore/autosync
+  [ "$(git -C "${remote_dir}" rev-list --count --merges main..chore/autosync)" -eq 1 ]
+
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+
+  [ "${status}" -eq 0 ]
+  [ "$(git -C "${remote_dir}" show "chore/autosync:dot_config/nvim/lazy-lock.json")" = '{"new": true}' ]
+  [ "$(git -C "${remote_dir}" rev-parse 'chore/autosync^')" = "$(git -C "${remote_dir}" rev-parse main)" ]
+}
+
+@test "refuses to overwrite a sync branch that holds a commit a person made" {
+  seed_sync_branch
+  printf 'person edit\n' >> "${sandbox}/other/README.md"
+  git -C "${sandbox}/other" commit --quiet --no-verify --all --message "docs: a person's edit"
+  git -C "${sandbox}/other" push --quiet origin chore/autosync
+  branch_tip_before="$(git -C "${remote_dir}" rev-parse chore/autosync)"
+
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+
+  [ "${status}" -ne 0 ]
+  [[ "${output}" == *"has commits autosync did not create"* ]]
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${branch_tip_before}" ]
+}
+
+@test "refuses to overwrite a sync branch that merged in an outside commit with an autosync subject" {
+  seed_sync_branch
+  git -C "${sandbox}/other" switch --quiet -c person/work main
+  printf 'person edit\n' >> "${sandbox}/other/README.md"
+  git -C "${sandbox}/other" commit --quiet --no-verify --all --message "chore(autosync): sync mise global config and lock"
+  git -C "${sandbox}/other" switch --quiet chore/autosync
+  git -C "${sandbox}/other" merge --quiet --no-ff --no-verify --message "merge: bring in person/work" person/work
+  git -C "${sandbox}/other" push --quiet origin chore/autosync
+  branch_tip_before="$(git -C "${remote_dir}" rev-parse chore/autosync)"
+
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+
+  [ "${status}" -ne 0 ]
+  [[ "${output}" == *"has commits autosync did not create"* ]]
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${branch_tip_before}" ]
+}
+
+@test "refuses to overwrite a sync branch when only a commit body quotes an autosync subject" {
+  seed_sync_branch
+  printf 'person edit\n' >> "${sandbox}/other/README.md"
+  git -C "${sandbox}/other" commit --quiet --no-verify --all \
+    --message "docs: explain a sync" --message "chore(autosync): sync mise global config and lock"
+  git -C "${sandbox}/other" push --quiet origin chore/autosync
+  branch_tip_before="$(git -C "${remote_dir}" rev-parse chore/autosync)"
+
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+
+  [ "${status}" -ne 0 ]
+  [[ "${output}" == *"has commits autosync did not create"* ]]
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${branch_tip_before}" ]
+}
+
 # Source files for the apm and mise scopes, committed to origin so that the
 # script's worktree of origin/main holds them. Each file starts with the old
 # content that the live copy then differs from. A fake mise stands in for the

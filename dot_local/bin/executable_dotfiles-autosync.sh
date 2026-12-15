@@ -332,19 +332,29 @@ run_dry_run() {
 
 # Serves as a last check before force-pushing: anything on the sync branch that
 # autosync did not create is a person's work, and overwriting it loses it.
+# Merge ancestry is checked so a conflict-resolved merge of main can be
+# replaced. Any hand edits in an accepted merge commit are lost on replacement.
 autosync_branch_tip() {
-  local total autosync
-  if ! git rev-parse --verify --quiet "refs/remotes/origin/${AUTOSYNC_BRANCH}" >/dev/null; then
-    return 0
-  fi
-  total="$(git rev-list --count "origin/${BASE_BRANCH}..origin/${AUTOSYNC_BRANCH}")" ||
+  local tip base range total first_parent commits commit
+  local refusal="origin/${AUTOSYNC_BRANCH} has commits autosync did not create; refusing to overwrite it"
+  tip="$(git rev-parse --verify --quiet "refs/remotes/origin/${AUTOSYNC_BRANCH}")" || return 0
+  base="$(git rev-parse --verify "refs/remotes/origin/${BASE_BRANCH}")" ||
     fail "cannot compare ${AUTOSYNC_BRANCH} with ${BASE_BRANCH}"
-  autosync="$(git rev-list --count --grep='^chore(autosync): ' "origin/${BASE_BRANCH}..origin/${AUTOSYNC_BRANCH}")" ||
-    fail "cannot inspect ${AUTOSYNC_BRANCH}"
-  if [ "${total}" -ne "${autosync}" ]; then
-    fail "origin/${AUTOSYNC_BRANCH} has commits autosync did not create; refusing to overwrite it"
-  fi
-  git rev-parse "refs/remotes/origin/${AUTOSYNC_BRANCH}"
+  range="${base}..${tip}"
+
+  # Both walks exclude main's history. A larger full count means a merge
+  # brought in commits outside the sync branch's first-parent chain.
+  total="$(git rev-list --count "${range}")" || fail "cannot compare ${AUTOSYNC_BRANCH} with ${BASE_BRANCH}"
+  first_parent="$(git rev-list --count --first-parent "${range}")" || fail "cannot inspect ${AUTOSYNC_BRANCH}"
+  [ "${total}" -eq "${first_parent}" ] || fail "${refusal}"
+
+  commits="$(git log --no-merges --format='%H %s' "${range}")" || fail "cannot inspect ${AUTOSYNC_BRANCH}"
+  while IFS= read -r commit; do
+    if [[ -n "${commit}" && "${commit#* }" != 'chore(autosync): '* ]]; then
+      fail "${refusal}"
+    fi
+  done <<< "${commits}"
+  printf '%s\n' "${tip}"
 }
 
 # re-add copies the live file over the source, so syncing a file that origin
