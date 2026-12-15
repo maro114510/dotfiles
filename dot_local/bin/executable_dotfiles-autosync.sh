@@ -3,9 +3,9 @@
 # Do:   chezmoi re-add scope targets into a temporary worktree of origin/main, commit only on change
 # Stop: origin/main changed a file the sync would write since the local base; a person pulls and applies
 # Ship: push chore/autosync, then open or update its PR; it merges by itself once
-#       its checks pass when only lock files changed, and a person merges any other
+#       its required checks pass when only lock files changed, and a person merges
+#       any other. main must require a status check, or --auto merges at once
 # Need: nothing from the source checkout; it may be on any branch and dirty
-#       a required status check on main, or --auto merges the PR at once
 # Mute: DOTFILES_AUTOSYNC_NO_NOTIFY=1 skips the desktop notification
 
 set -euo pipefail
@@ -409,7 +409,6 @@ set_auto_merge() {
     # The command also fails when auto-merge was never on. Only a PR that
     # reports it is off is safe; one that is on, or unknown, could merge agent
     # settings with no review, so the run fails and says so.
-    log "gh pr merge --disable-auto failed on PR #${PR_NUMBER}"
     if [ "$(with_timeout "${TIMEOUT_GH}" gh pr view "${PR_NUMBER}" --json autoMergeRequest --jq '.autoMergeRequest != null' 2>/dev/null || true)" != "false" ]; then
       fail "could not confirm auto-merge is off on PR #${PR_NUMBER}, which changes more than lock files; turn it off by hand"
     fi
