@@ -31,7 +31,7 @@ TIMEOUT_MISE=600
 
 LOCK_HELD=0
 NOTIFIED=0
-PR_NUMBER=""
+PR_URL=""
 
 TARGETS=()
 
@@ -283,29 +283,33 @@ prepare_worktree() {
 }
 
 current_autosync_pr() {
-  local number
-  number="$(with_timeout "${TIMEOUT_GH}" gh pr list --head "${AUTOSYNC_BRANCH}" --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)"
-  if [ "${number}" = "null" ]; then
-    number=""
-  fi
-  printf '%s' "${number}"
+  # Qualify the head owner on the server so fork PRs cannot hide our PR.
+  with_timeout "${TIMEOUT_GH}" gh api 'repos/{owner}/{repo}/pulls' --method GET --paginate \
+    -f state=open -f "base=${BASE_BRANCH}" -F "head={owner}:${AUTOSYNC_BRANCH}" \
+    --jq '.[] | select(.head.repo.id != null and .head.repo.id == .base.repo.id) | .html_url' 2>/dev/null
 }
 
 ensure_pull_request() {
-  if [ -n "${PR_NUMBER}" ]; then
+  local created verified
+  if [ -n "${PR_URL}" ]; then
     return 0
   fi
-  if with_timeout "${TIMEOUT_GH}" gh pr create \
+  if created="$(with_timeout "${TIMEOUT_GH}" gh pr create \
     --base "${BASE_BRANCH}" \
     --head "${AUTOSYNC_BRANCH}" \
     --title "$(commit_subject)" \
-    --body "$(pr_body)" >/dev/null 2>&1; then
-    PR_NUMBER="$(with_timeout "${TIMEOUT_GH}" gh pr view "${AUTOSYNC_BRANCH}" --json number --jq '.number' 2>/dev/null || true)"
+    --body "$(pr_body)" 2>/dev/null)" && [ -n "${created}" ]; then
+    if verified="$(with_timeout "${TIMEOUT_GH}" gh pr view "${created}" \
+      --json state,isCrossRepository,baseRefName,headRefName \
+      --jq ".state == \"OPEN\" and .isCrossRepository == false and .baseRefName == \"${BASE_BRANCH}\" and .headRefName == \"${AUTOSYNC_BRANCH}\"" 2>/dev/null)" &&
+      [ "${verified}" = true ]; then
+      PR_URL="${created}"
+    fi
   else
-    # another run may have created it first
-    PR_NUMBER="$(current_autosync_pr)"
+    # Another run may have created it first.
+    PR_URL="$(current_autosync_pr)" || PR_URL=""
   fi
-  if [ -z "${PR_NUMBER}" ]; then
+  if [ -z "${PR_URL}" ]; then
     fail "could not create or find the ${AUTOSYNC_BRANCH} pull request"
   fi
 }
@@ -382,12 +386,10 @@ warn() {
   printf '%s: warning: %s\n' "${PROG}" "${*}" >&2
 }
 
-# A sync PR merges by itself only when it changes lock files and nothing else.
-# The diff decides, not the scope: the apm and mise scopes also write agent
-# settings and the tool list. GitHub keeps auto-merge on through a later
-# force-push, so every other PR has it turned off again on each run.
-set_auto_merge() {
-  local live source_path changed other
+# The apm and mise scopes also write agent settings and the tool list, so
+# inspect the diff before publishing the commit.
+changes_outside_locks() {
+  local base="${1}" head="${2}" live source_path
   local excludes=()
   for live in \
     "${HOME}/.apm/apm.lock.yaml" \
@@ -395,38 +397,28 @@ set_auto_merge() {
     "${HOME}/.config/nvim/lazy-lock.json"; do
     source_path="$(chezmoi --source "${WORKTREE_DIR}" source-path "${live}" 2>/dev/null || true)"
     if [ -n "${source_path}" ]; then
-      excludes+=(":(exclude)${source_path}")
+      excludes+=(":(exclude,literal)${source_path}")
     fi
   done
 
-  if ! changed="$(git diff --name-only --no-renames "origin/${BASE_BRANCH}" HEAD)" ||
-    ! other="$(git diff --name-only --no-renames "origin/${BASE_BRANCH}" HEAD -- . ${excludes[@]+"${excludes[@]}"})"; then
-    changed=""
-    other="unknown"
-  fi
+  git diff --name-only --no-renames "${base}" "${head}" -- . ${excludes[@]+"${excludes[@]}"}
+}
 
-  if [ -n "${changed}" ] && [ -z "${other}" ]; then
-    if with_timeout "${TIMEOUT_GH}" gh pr merge "${PR_NUMBER}" --auto --squash >/dev/null 2>&1; then
-      log "auto-merge enabled on PR #${PR_NUMBER}: only lock files changed"
-    else
-      warn "could not enable auto-merge on PR #${PR_NUMBER}; merge it by hand"
-    fi
+auto_merge_is_off() {
+  local state
+  # GitHub can retain auto-merge after a push. A failed disable is safe only
+  # when GitHub confirms there is no auto-merge request.
+  if with_timeout "${TIMEOUT_GH}" gh pr merge "${PR_URL}" --disable-auto >/dev/null 2>&1; then
     return 0
   fi
-
-  log "auto-merge stays off on PR #${PR_NUMBER}: changes outside lock files: $(printf '%s' "${other}" | tr '\n' ' ')"
-  if ! with_timeout "${TIMEOUT_GH}" gh pr merge "${PR_NUMBER}" --disable-auto >/dev/null 2>&1; then
-    # The command also fails when auto-merge was never on. Only a PR that
-    # reports it is off is safe; one that is on, or unknown, could merge agent
-    # settings with no review, so the run fails and says so.
-    if [ "$(with_timeout "${TIMEOUT_GH}" gh pr view "${PR_NUMBER}" --json autoMergeRequest --jq '.autoMergeRequest != null' 2>/dev/null || true)" != "false" ]; then
-      fail "could not confirm auto-merge is off on PR #${PR_NUMBER}, which changes more than lock files; turn it off by hand"
-    fi
-  fi
+  state="$(with_timeout "${TIMEOUT_GH}" gh pr view "${PR_URL}" --json autoMergeRequest --jq '.autoMergeRequest == null' 2>/dev/null)" &&
+    [ "${state}" = true ]
 }
 
 deliver() {
   cd "${WORKTREE_DIR}" || fail "cannot enter the temporary worktree"
+  local base
+  base="$(git rev-parse HEAD)" || fail "cannot identify the sync base"
 
   # apm writes its lockfile owner-only, and re-add would then rename the source
   # to private_apm.lock.yaml, a name Dependabot does not read.
@@ -469,32 +461,50 @@ deliver() {
     fi
   fi
 
-  if [ "$(git rev-list --count "origin/${BASE_BRANCH}..HEAD")" -eq 0 ]; then
+  local head expected changed other="" auto_merge=0
+  head="$(git rev-parse HEAD)" || fail "cannot identify the sync commit"
+  if [ "${head}" = "${base}" ]; then
     log "no changes for scope ${SCOPE}; nothing to deliver"
     return 0
   fi
 
-  local expected=""
   expected="$(autosync_branch_tip)"
-
-  if [ -n "${expected}" ]; then
-    if ! with_timeout "${TIMEOUT_NETWORK}" git push --quiet \
-      --force-with-lease="refs/heads/${AUTOSYNC_BRANCH}:${expected}" \
-      origin "HEAD:refs/heads/${AUTOSYNC_BRANCH}" >/dev/null 2>&1; then
-      fail "git push to ${AUTOSYNC_BRANCH} failed"
-    fi
+  if changed="$(git diff --name-only --no-renames "${base}" "${head}")" && [ -n "${changed}" ] &&
+    other="$(changes_outside_locks "${base}" "${head}")" && [ -z "${other}" ]; then
+    auto_merge=1
   else
-    if ! with_timeout "${TIMEOUT_NETWORK}" git push --quiet \
-      origin "HEAD:refs/heads/${AUTOSYNC_BRANCH}" >/dev/null 2>&1; then
-      fail "git push to ${AUTOSYNC_BRANCH} failed"
+    other="${other:-unknown}"
+    if ! PR_URL="$(current_autosync_pr)"; then
+      warn "could not look up the ${AUTOSYNC_BRANCH} pull request; skipping the push"
+      return 0
+    fi
+    if [ -n "${PR_URL}" ] && ! auto_merge_is_off; then
+      warn "could not confirm auto-merge is off on PR #${PR_URL##*/}; skipping the push"
+      return 0
     fi
   fi
 
-  PR_NUMBER="$(current_autosync_pr)"
-  ensure_pull_request
-  set_auto_merge
+  if ! with_timeout "${TIMEOUT_NETWORK}" git push --quiet \
+    --force-with-lease="refs/heads/${AUTOSYNC_BRANCH}:${expected}" \
+    origin "${head}:refs/heads/${AUTOSYNC_BRANCH}" >/dev/null 2>&1; then
+    fail "git push to ${AUTOSYNC_BRANCH} failed"
+  fi
 
-  log "opened or updated PR #${PR_NUMBER}"
+  if [ "${auto_merge}" = 1 ]; then
+    PR_URL="$(current_autosync_pr)" || fail "could not look up the ${AUTOSYNC_BRANCH} pull request"
+  fi
+  ensure_pull_request
+  if [ "${auto_merge}" = 1 ]; then
+    if with_timeout "${TIMEOUT_GH}" gh pr merge "${PR_URL}" --auto --squash --match-head-commit "${head}" >/dev/null 2>&1; then
+      log "auto-merge enabled on PR #${PR_URL##*/}: only lock files changed"
+    else
+      warn "could not enable auto-merge on PR #${PR_URL##*/}; merge it by hand"
+    fi
+  else
+    log "auto-merge stays off on PR #${PR_URL##*/}: changes outside lock files: $(printf '%s' "${other}" | tr '\n' ' ')"
+  fi
+
+  log "opened or updated PR #${PR_URL##*/}"
   return 0
 }
 

@@ -34,15 +34,42 @@ setup() {
     "${bin_dir}"
 
   GH_LOG="${sandbox}/gh.log"
+  GH_PR_URL='https://example.invalid/dotfiles/pull/1'
   cat > "${bin_dir}/gh" <<'EOF'
 #!/bin/bash
 printf '%s\n' "$*" >> "${GH_LOG}"
 case "${1:-} ${2:-}" in
-  "pr list") exit 0 ;;
-  "pr create") printf 'https://example.invalid/pull/1\n'; exit 0 ;;
-  "pr view") printf '1\n'; exit 0 ;;
+  'api repos/{owner}/{repo}/pulls')
+    [[ "$*" == *'-f state=open -f base=main -F head={owner}:chore/autosync'* ]] || exit 1
+    [ "${GH_LOOKUP_FAIL:-0}" = 0 ] || exit 1
+    jq -r "${!#}" <<< "${GH_PRS:-[]}"
+    ;;
+  "pr create") printf '%s\n' "${GH_PR_URL}" ;;
+  "pr view")
+    [ "${3}" = "${GH_PR_URL}" ] || exit 1
+    if [[ "$*" == *autoMergeRequest* ]]; then
+      case "${AUTO_MERGE_STATE:-off}" in
+        error) exit 1 ;;
+        on) jq -r "${!#}" <<< '{"autoMergeRequest":{}}' ;;
+        off) jq -r "${!#}" <<< '{"autoMergeRequest":null}' ;;
+      esac
+    else
+      created='{"state":"OPEN","isCrossRepository":false,"baseRefName":"main","headRefName":"chore/autosync"}'
+      jq -r "${!#}" <<< "${GH_CREATED_PR:-${created}}"
+    fi
+    ;;
+  "pr merge")
+    [ "${3}" = "${GH_PR_URL}" ] || exit 1
+    [ "${GH_MERGE_FAIL:-0}" = 0 ] || exit 1
+    if [ "${4}" = '--auto' ]; then
+      [ "${6}" = '--match-head-commit' ] || exit 1
+      if [ "${GH_MOVE_HEAD:-0}" = 1 ]; then
+        git --git-dir="${TEST_REMOTE}" update-ref refs/heads/chore/autosync refs/heads/main || exit 1
+      fi
+      [ "$(git --git-dir="${TEST_REMOTE}" rev-parse chore/autosync)" = "${7}" ] || exit 1
+    fi
+    ;;
 esac
-exit 0
 EOF
   chmod +x "${bin_dir}/gh"
 
@@ -99,6 +126,8 @@ run_autosync() {
     XDG_CACHE_HOME="${sandbox}/cache" \
     TMPDIR="${tmp_dir}" \
     GH_LOG="${GH_LOG}" \
+    GH_PR_URL="${GH_PR_URL}" \
+    TEST_REMOTE="${remote_dir}" \
     NOTIFY_LOG="${NOTIFY_LOG}" \
     DOTFILES_AUTOSYNC_NO_NOTIFY=1 \
     PATH="${bin_dir}:${PATH}" \
@@ -245,8 +274,8 @@ temporary_worktree_dirs() {
 #!/bin/bash
 printf '%s\n' "$*" >> "${GH_LOG}"
 case "${1:-} ${2:-}" in
-  "pr list")
-    if [ -e "${GH_STATE}" ]; then printf '1\n'; fi
+  'api repos/{owner}/{repo}/pulls')
+    if [ -e "${GH_STATE}" ]; then printf '%s\n' "${GH_PR_URL}"; fi
     exit 0
     ;;
   "pr create")
@@ -258,10 +287,10 @@ case "${1:-} ${2:-}" in
     fi
     : > "${GH_STATE}"
     printf 'end pr-create\n' >> "${PHASE_LOG}"
-    printf 'https://example.invalid/pull/1\n'
+    printf '%s\n' "${GH_PR_URL}"
     exit 0
     ;;
-  "pr view") printf '1\n'; exit 0 ;;
+  "pr view") printf 'true\n'; exit 0 ;;
 esac
 exit 0
 EOF
@@ -459,14 +488,71 @@ add_scope_sources() {
   chmod +x "${bin_dir}/mise"
 }
 
+assert_auto_enabled() {
+  local head
+  head="$(git -C "${remote_dir}" rev-parse chore/autosync)"
+  grep -Fxq "pr merge ${GH_PR_URL} --auto --squash --match-head-commit ${head}" "${GH_LOG}"
+  [[ "${output}" != *'could not enable auto-merge'* ]]
+}
+
+seed_enabled_sync_pr() {
+  seed_sync_branch
+  old_head="$(git -C "${remote_dir}" rev-parse chore/autosync)"
+  export GH_PRS='[{"html_url":"https://example.invalid/dotfiles/pull/1","head":{"repo":{"id":1}},"base":{"repo":{"id":1}}}]'
+  export AUTO_MERGE_STATE=on
+}
+
 @test "enables squash auto-merge when only the nvim lock changed" {
   printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
 
   run run_autosync
 
   [ "${status}" -eq 0 ]
-  grep -qx 'pr merge 1 --auto --squash' "${GH_LOG}"
+  assert_auto_enabled
   ! grep -q -- '--disable-auto' "${GH_LOG}"
+}
+
+@test "selects the same-repo PR when a fork is listed first" {
+  seed_enabled_sync_pr
+  fork='{"html_url":"https://example.invalid/dotfiles/pull/99","head":{"repo":{"id":99}},"base":{"repo":{"id":1}}}'
+  GH_PRS="$(jq -c --argjson fork "${fork}" '[ $fork ] + .' <<< "${GH_PRS}")"
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+  [ "${status}" -eq 0 ]
+  assert_auto_enabled
+  ! grep -Eq '^pr (create|merge .*/99)' "${GH_LOG}"
+}
+
+@test "creates and verifies a same-repo PR when only a fork is listed" {
+  export GH_PRS='[{"html_url":"https://example.invalid/dotfiles/pull/99","head":{"repo":{"id":99}},"base":{"repo":{"id":1}}}]'
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+  [ "${status}" -eq 0 ]
+  grep -q '^pr create --base main --head chore/autosync' "${GH_LOG}"
+  grep -Fq "pr view ${GH_PR_URL} --json" "${GH_LOG}"
+  assert_auto_enabled
+  ! grep -Eq '^pr merge .*/99' "${GH_LOG}"
+}
+
+@test "leaves a newly returned PR with another base out of auto-merge" {
+  export GH_CREATED_PR='{"state":"OPEN","isCrossRepository":false,"baseRefName":"other","headRefName":"chore/autosync"}'
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  run run_autosync
+  [ "${status}" -ne 0 ]
+  ! grep -q '^pr merge' "${GH_LOG}"
+}
+
+@test "warns when the PR head changes before enabling auto-merge" {
+  seed_enabled_sync_pr
+  printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
+
+  GH_MOVE_HEAD=1 run run_autosync
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"could not enable auto-merge"* ]]
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "$(git -C "${remote_dir}" rev-parse main)" ]
 }
 
 @test "enables squash auto-merge when only the apm lock changed" {
@@ -477,11 +563,17 @@ add_scope_sources() {
 
   [ "${status}" -eq 0 ]
   [ "$(git -C "${remote_dir}" show "chore/autosync:dot_apm/apm.lock.yaml")" = 'lock: new' ]
-  grep -qx 'pr merge 1 --auto --squash' "${GH_LOG}"
+  assert_auto_enabled
 }
 
-@test "disables auto-merge when the apm scope changed an agent setting beside the lock" {
+@test "disables auto-merge before pushing an agent settings change beside the lock" {
   add_scope_sources
+  seed_enabled_sync_pr
+  cat > "${remote_dir}/hooks/pre-receive" <<EOF
+#!/bin/bash
+grep -Fxq 'pr merge ${GH_PR_URL} --disable-auto' '${GH_LOG}'
+EOF
+  chmod +x "${remote_dir}/hooks/pre-receive"
   printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
   printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
 
@@ -489,7 +581,7 @@ add_scope_sources() {
 
   [ "${status}" -eq 0 ]
   [ "$(git -C "${remote_dir}" show "chore/autosync:dot_claude/settings.json")" = '{"new": true}' ]
-  grep -qx 'pr merge 1 --disable-auto' "${GH_LOG}"
+  grep -Fxq "pr merge ${GH_PR_URL} --disable-auto" "${GH_LOG}"
   ! grep -q -- '--auto' "${GH_LOG}"
 }
 
@@ -503,10 +595,10 @@ add_scope_sources() {
 
   [ "${status}" -eq 0 ]
   [ "$(git -C "${remote_dir}" show "chore/autosync:dot_config/mise/private_mise.lock")" = 'lock = "new"' ]
-  grep -qx 'pr merge 1 --auto --squash' "${GH_LOG}"
+  assert_auto_enabled
 }
 
-@test "disables auto-merge when the mise config changed" {
+@test "opens a manual PR when a new sync changes the mise config" {
   add_scope_sources
   printf 'tools = "new"\n' > "${home_dir}/.config/mise/config.toml"
 
@@ -514,87 +606,62 @@ add_scope_sources() {
 
   [ "${status}" -eq 0 ]
   [ "$(git -C "${remote_dir}" show "chore/autosync:dot_config/mise/config.toml")" = 'tools = "new"' ]
-  grep -qx 'pr merge 1 --disable-auto' "${GH_LOG}"
-  ! grep -q -- '--auto' "${GH_LOG}"
-}
-
-# A fake gh whose pr merge always fails. A pr view that asks for the auto-merge
-# request answers with AUTO_MERGE_STATE, the state a test sets for the PR.
-fake_gh_with_failing_merge() {
-  cat > "${bin_dir}/gh" <<'EOF'
-#!/bin/bash
-printf '%s\n' "$*" >> "${GH_LOG}"
-case "$*" in
-  *autoMergeRequest*)
-    [ "${AUTO_MERGE_STATE:-false}" = error ] && exit 1
-    printf '%s\n' "${AUTO_MERGE_STATE:-false}"
-    exit 0
-    ;;
-esac
-case "${1:-} ${2:-}" in
-  "pr list") exit 0 ;;
-  "pr create") printf 'https://example.invalid/pull/1\n'; exit 0 ;;
-  "pr view") printf '1\n'; exit 0 ;;
-  "pr merge") exit 1 ;;
-esac
-exit 0
-EOF
-  chmod +x "${bin_dir}/gh"
+  grep -q '^pr create ' "${GH_LOG}"
+  ! grep -q '^pr merge ' "${GH_LOG}"
 }
 
 @test "warns and still succeeds when gh pr merge fails" {
-  fake_gh_with_failing_merge
   printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
 
-  run run_autosync
-
+  GH_MERGE_FAIL=1 run run_autosync
   [ "${status}" -eq 0 ]
   [[ "${output}" == *"could not enable auto-merge"* ]]
 }
 
-# gh pr merge --disable-auto also fails when auto-merge was never on, so what
-# the run does depends on what the pull request reports. A pull request that
-# changes agent settings must never be left able to merge by itself.
-@test "fails when turning auto-merge off fails and it is still on" {
-  AUTO_MERGE_STATE=true
-  export AUTO_MERGE_STATE
-  fake_gh_with_failing_merge
+@test "skips the settings push and warns when PR lookup fails" {
   add_scope_sources
-  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  seed_enabled_sync_pr
   printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
 
-  AUTOSYNC_SCOPE=apm run run_autosync
-
-  [ "${status}" -ne 0 ]
-  [[ "${output}" == *"could not confirm auto-merge is off"* ]]
+  GH_LOOKUP_FAIL=1 AUTOSYNC_SCOPE=apm run run_autosync
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"could not look up the chore/autosync pull request; skipping the push"* ]]
+  grep -q 'warning: could not look up' "${sandbox}/state/dotfiles-autosync.log"
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${old_head}" ]
 }
 
-@test "fails when turning auto-merge off fails and its state cannot be read" {
-  AUTO_MERGE_STATE=error
-  export AUTO_MERGE_STATE
-  fake_gh_with_failing_merge
+@test "skips the settings push and warns when a failed disable leaves auto-merge on" {
   add_scope_sources
-  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  seed_enabled_sync_pr
   printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
 
-  AUTOSYNC_SCOPE=apm run run_autosync
-
-  [ "${status}" -ne 0 ]
+  GH_MERGE_FAIL=1 AUTOSYNC_SCOPE=apm run run_autosync
+  [ "${status}" -eq 0 ]
   [[ "${output}" == *"could not confirm auto-merge is off"* ]]
+  grep -q 'warning: could not confirm auto-merge is off' "${sandbox}/state/dotfiles-autosync.log"
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${old_head}" ]
 }
 
-@test "succeeds when turning auto-merge off fails because it was never on" {
-  AUTO_MERGE_STATE=false
-  export AUTO_MERGE_STATE
-  fake_gh_with_failing_merge
+@test "skips the settings push when the auto-merge state cannot be read" {
   add_scope_sources
-  printf 'lock: new\n' > "${home_dir}/.apm/apm.lock.yaml"
+  seed_enabled_sync_pr
   printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
 
-  AUTOSYNC_SCOPE=apm run run_autosync
+  AUTO_MERGE_STATE=error GH_MERGE_FAIL=1 AUTOSYNC_SCOPE=apm run run_autosync
+  [ "${status}" -eq 0 ]
+  [[ "${output}" == *"could not confirm auto-merge is off"* ]]
+  [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${old_head}" ]
+}
 
+@test "pushes settings when a failed disable is followed by confirmation auto-merge is off" {
+  add_scope_sources
+  seed_enabled_sync_pr
+  printf '{"new": true}\n' > "${home_dir}/.claude/settings.json"
+
+  AUTO_MERGE_STATE=off GH_MERGE_FAIL=1 AUTOSYNC_SCOPE=apm run run_autosync
   [ "${status}" -eq 0 ]
   [[ "${output}" != *"could not confirm auto-merge is off"* ]]
+  [ "$(git -C "${remote_dir}" show 'chore/autosync:dot_claude/settings.json')" = '{"new": true}' ]
 }
 
 @test "logs the paths that keep auto-merge off" {
