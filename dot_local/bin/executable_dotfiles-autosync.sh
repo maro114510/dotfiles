@@ -5,6 +5,7 @@
 # Ship: push chore/autosync, then open or update its PR; it merges by itself once
 #       its checks pass when only lock files changed, and a person merges any other
 # Need: nothing from the source checkout; it may be on any branch and dirty
+#       a required status check on main, or --auto merges the PR at once
 # Mute: DOTFILES_AUTOSYNC_NO_NOTIFY=1 skips the desktop notification
 
 set -euo pipefail
@@ -403,10 +404,14 @@ set_auto_merge() {
     return 0
   fi
 
+  log "auto-merge stays off on PR #${PR_NUMBER}: changes outside lock files: $(printf '%s' "${other}" | tr '\n' ' ')"
   if ! with_timeout "${TIMEOUT_GH}" gh pr merge "${PR_NUMBER}" --disable-auto >/dev/null 2>&1; then
-    # The command also fails when auto-merge was never on, which is fine.
-    if [ "$(with_timeout "${TIMEOUT_GH}" gh pr view "${PR_NUMBER}" --json autoMergeRequest --jq '.autoMergeRequest != null' 2>/dev/null || true)" = "true" ]; then
-      warn "could not turn off auto-merge on PR #${PR_NUMBER}, which changes more than lock files; turn it off by hand"
+    # The command also fails when auto-merge was never on. Only a PR that
+    # reports it is off is safe; one that is on, or unknown, could merge agent
+    # settings with no review, so the run fails and says so.
+    log "gh pr merge --disable-auto failed on PR #${PR_NUMBER}"
+    if [ "$(with_timeout "${TIMEOUT_GH}" gh pr view "${PR_NUMBER}" --json autoMergeRequest --jq '.autoMergeRequest != null' 2>/dev/null || true)" != "false" ]; then
+      fail "could not confirm auto-merge is off on PR #${PR_NUMBER}, which changes more than lock files; turn it off by hand"
     fi
   fi
 }
