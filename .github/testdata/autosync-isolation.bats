@@ -397,7 +397,7 @@ seed_sync_branch() {
   [ "$(git -C "${remote_dir}" rev-parse chore/autosync)" = "${branch_tip_before}" ]
 }
 
-# A merge only hides nothing: the commits it brings in are still on the branch.
+# A merge hides nothing: the commits it brings in are still on the branch.
 @test "refuses to overwrite a sync branch that merged in a person's side branch" {
   seed_sync_branch
   git -C "${sandbox}/other" switch --quiet -c person/work main
