@@ -371,6 +371,7 @@ seed_sync_branch() {
   git -C "${sandbox}/other" switch --quiet chore/autosync
   git -C "${sandbox}/other" merge --quiet --no-ff --no-verify --message "merge: sync main into chore/autosync" main
   git -C "${sandbox}/other" push --quiet origin chore/autosync
+  [ "$(git -C "${remote_dir}" rev-list --count --merges main..chore/autosync)" -eq 1 ]
 
   printf '{"new": true}\n' > "${home_dir}/.config/nvim/lazy-lock.json"
 

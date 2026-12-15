@@ -330,9 +330,9 @@ run_dry_run() {
 
 # Serves as a last check before force-pushing: anything on the sync branch that
 # autosync did not create is a person's work, and overwriting it loses it.
-# A merge commit holds no work of its own, because every commit it brings in
-# is itself in the range and is counted, so only non-merge commits are checked:
-# an agent that merges main into the branch must not block the next sync.
+# Merge commits are skipped: every commit one brings in is in the range and is
+# counted, and refusing a conflict-resolved merge of main would block the next
+# sync again. A hand edit made inside a merge commit is lost; it is not checked.
 autosync_branch_tip() {
   local total autosync
   if ! git rev-parse --verify --quiet "refs/remotes/origin/${AUTOSYNC_BRANCH}" >/dev/null; then
