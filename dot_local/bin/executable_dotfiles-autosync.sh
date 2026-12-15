@@ -330,14 +330,17 @@ run_dry_run() {
 
 # Serves as a last check before force-pushing: anything on the sync branch that
 # autosync did not create is a person's work, and overwriting it loses it.
+# A merge commit holds no work of its own, because every commit it brings in
+# is itself in the range and is counted, so only non-merge commits are checked:
+# an agent that merges main into the branch must not block the next sync.
 autosync_branch_tip() {
   local total autosync
   if ! git rev-parse --verify --quiet "refs/remotes/origin/${AUTOSYNC_BRANCH}" >/dev/null; then
     return 0
   fi
-  total="$(git rev-list --count "origin/${BASE_BRANCH}..origin/${AUTOSYNC_BRANCH}")" ||
+  total="$(git rev-list --count --no-merges "origin/${BASE_BRANCH}..origin/${AUTOSYNC_BRANCH}")" ||
     fail "cannot compare ${AUTOSYNC_BRANCH} with ${BASE_BRANCH}"
-  autosync="$(git rev-list --count --grep='^chore(autosync): ' "origin/${BASE_BRANCH}..origin/${AUTOSYNC_BRANCH}")" ||
+  autosync="$(git rev-list --count --no-merges --grep='^chore(autosync): ' "origin/${BASE_BRANCH}..origin/${AUTOSYNC_BRANCH}")" ||
     fail "cannot inspect ${AUTOSYNC_BRANCH}"
   if [ "${total}" -ne "${autosync}" ]; then
     fail "origin/${AUTOSYNC_BRANCH} has commits autosync did not create; refusing to overwrite it"
