@@ -1,6 +1,6 @@
 {
   "private": true,
   "dependencies": {
-    "@deepseek-ai/dsh": "0.3.0-rc.2"
+    "@deepseek-ai/dsh": "0.3.0-rc.3"
   }
 }
