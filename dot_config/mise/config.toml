@@ -34,6 +34,7 @@ claude = "latest"
 "npm:@ticktick/ticktick-cli" = "0.1.15"
 pi = "latest"
 "npm:@opencode/browse" = "0.0.16"
+lean = "4.36.0"
 
 [settings]
 npm.package_manager = "pnpm"
