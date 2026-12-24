@@ -15,7 +15,6 @@
 {{- $bundles := list
   "@deepseek-ai/dsh-base"
   "@deepseek-ai/dsh-web-app"
-  "@deepseek-ai/dsh-experimental-agent-team-profile"
   "@deepseek-ai/dsh-experimental-auto-review"
   "@deepseek-ai/dsh-experimental-inspector-profile"
   "dsh-plugin-subscriptions"
