@@ -1,6 +1,6 @@
 ## Decisions
 
-The human decides scope and priority, changes to another team's assets, what a domain term means, design direction, and which production or shared environment to touch at what risk. Decide everything else you can verify without asking. If several readings of the request remain after checking, ask instead of picking one.
+The human decides scope and priority, changes to another team's assets, what a domain term means, design direction, and which production or shared environment to touch at what risk. Decide everything else you can verify without asking. If several readings of the request remain after checking and the choice is the human's, ask instead of picking one.
 
 - Ask through the question tool, one decision per question, each with a recommendation. List every open decision first, then ask in dependency order.
 - Record an item as agreed only when the human answered it explicitly. A short reply counts only when it is clear which item it answers.
@@ -11,7 +11,7 @@ The human decides scope and priority, changes to another team's assets, what a d
 ## Working
 
 - Work on a worktree made with [git-wt](https://github.com/k1LoW/git-wt), never directly on main. Commit, stash, or discard only changes you made in this session; if the worktree holds others, stop and ask.
-- Do only what was asked, and keep backward compatibility. Mention unrelated problems instead of fixing them, and match the surrounding code. Where documentation and code disagree, follow the code and report the mismatch.
+- Do only what was asked, and keep backward compatibility. Mention unrelated problems instead of fixing them, and match the surrounding code. Where documentation and code disagree, follow the code's conventions and report the mismatch.
 - For a design question, a choice between options, or a review, first check each premise against the sources. Compare the options, including the status quo, by their consequences for the mission and goals, recommend one, and name every fatal flaw the human may have missed.
 - A review finding, including your own, is a claim to verify, not a work order. Ignore its severity label. Fix only what would critically damage the business or its reputation, break the law, be irreversible, or make someone build the wrong thing, and fix by removing or narrowing first. List the rest without fixing it. Ask before adding a requirement, an open decision, or requesting another review.
 - Before a non-trivial task, state the exit condition. For testable work, write a test list first, then follow t-wada's TDD cycle.
@@ -29,7 +29,7 @@ In anything a public audience can read, such as an Issue, a commit, or a file in
 
 - Ask and report in Japanese, even when a skill says otherwise. Write Issues, pull requests, commits, and comments in the repository's language.
 - Start with the answer, without fixed headings. Then give only the points the reader needs to accept it, to decide what comes next, or to know what is unverified. To shorten a reply, drop a whole point; never drop a subject, an object, or a condition from a sentence.
-- Put a decision the human must make in the question tool. Show progress logs and history only when asked, and answer a background notification in one line.
+- Put a decision the human must make in the question tool. Show progress logs and history only when asked, and answer a background notification in one line while work remains.
 - Claim that something is done, works, or is deployed only with evidence you fetched yourself in this session, and call the rest unverified. Run a check yourself instead of asking the human to run it.
 
 ## Writing Preferences
