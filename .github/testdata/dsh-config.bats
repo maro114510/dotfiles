@@ -114,7 +114,7 @@ seed_manifest() {
   [ "$(mode_of "${manifest}")" = 600 ]
   [ "$(jq -r '.dependencies | has("@deepseek-ai/dsh-subagent-codex")' "${manifest}")" = false ]
   [ "$(jq -r '.dsh.profile.bundles | index("@deepseek-ai/dsh-subagent-codex") == null' "${manifest}")" = true ]
-  [ "$(jq -r '.dependencies["dsh-ops"]' "${manifest}")" = '^0.5.4' ]
+  [ "$(jq -r '.dependencies["dsh-ops"]' "${manifest}")" = '0.5.11' ]
   [ "$(jq -r '.dsh.profile.bundles[0]' "${manifest}")" = '@deepseek-ai/dsh-base' ]
   [ "$(jq -r '.dsh.profile.bundles | index("dsh-context") != null' "${manifest}")" = true ]
 }
@@ -142,7 +142,7 @@ seed_manifest() {
   seed_manifest '{"dependencies":{"dsh-ops":"^0.1.0"},"dsh":{"profile":{"bundles":["@deepseek-ai/dsh-base"]}}}'
   run apply
   [ "$status" -eq 0 ]
-  [ "$(jq -r '.dependencies["dsh-ops"]' "${manifest}")" = '^0.5.4' ]
+  [ "$(jq -r '.dependencies["dsh-ops"]' "${manifest}")" = '0.5.11' ]
 }
 
 @test "a managed bundle removed locally is restored without duplicating the others" {
@@ -186,7 +186,7 @@ seed_headless_manifest() {
   run apply
   [ "$status" -eq 0 ]
   [ "$(mode_of "${headless_manifest}")" = 600 ]
-  [ "$(jq -r '.dependencies["dsh-plugin-subscriptions"]' "${headless_manifest}")" = '^0.9.13' ]
+  [ "$(jq -r '.dependencies["dsh-plugin-subscriptions"]' "${headless_manifest}")" = '0.11.1' ]
   [ "$(jq -r '.dsh.profile.bundles | index("dsh-plugin-subscriptions") != null' "${headless_manifest}")" = true ]
   [ "$(jq -r '.dsh.profile.bundles[0]' "${headless_manifest}")" = '@deepseek-ai/dsh-base' ]
   [ "$(jq -r '.dsh.profile.bundles[1]' "${headless_manifest}")" = '@deepseek-ai/dsh-headless' ]
@@ -211,7 +211,7 @@ seed_headless_manifest() {
   seed_headless_manifest '{"dependencies":{"dsh-plugin-subscriptions":"^0.1.0"},"dsh":{"profile":{"bundles":["@deepseek-ai/dsh-base","@deepseek-ai/dsh-headless"]}}}'
   run apply
   [ "$status" -eq 0 ]
-  [ "$(jq -r '.dependencies["dsh-plugin-subscriptions"]' "${headless_manifest}")" = '^0.9.13' ]
+  [ "$(jq -r '.dependencies["dsh-plugin-subscriptions"]' "${headless_manifest}")" = '0.11.1' ]
 }
 
 @test "a headless manifest that already lists the subscriptions bundle is not given a second entry" {
