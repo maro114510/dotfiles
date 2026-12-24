@@ -171,6 +171,12 @@
     { "action": "shell", "resource": "gh api *--method*delete*", "effect": "ask" },
     { "action": "shell", "resource": "gh api *graphql*mutation*delete*", "effect": "ask" },
 
+    // AI review requests: each verdict invites another round of additions, so
+    // the human decides whether one more review is worth it.
+    { "action": "shell", "resource": "gh pr edit *--add-label*ai-review*", "effect": "ask" },
+    { "action": "shell", "resource": "gh api *labels*ai-review*", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr comment *@coderabbitai review*", "effect": "ask" },
+
     // new packages (supply chain). Restoring from a lockfile is allowed.
     { "action": "shell", "resource": "npm install ?*", "effect": "ask" },
     { "action": "shell", "resource": "npm i ?*", "effect": "ask" },

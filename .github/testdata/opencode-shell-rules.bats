@@ -67,6 +67,13 @@ assert_runs() {
   }
 }
 
+assert_asks() {
+  [ "$(shell_effect "$1")" = ask ] || {
+    echo "expected ask: $1 -> $(decide shell "$1")" >&2
+    return 1
+  }
+}
+
 assert_denied() {
   [ "$(shell_effect "$1")" = deny ] || {
     echo "expected deny: $1 -> $(decide shell "$1")" >&2
@@ -180,4 +187,18 @@ assert_denied() {
   [ "$(decide read "/Users/u/.aws/credentials" | cut -d' ' -f1)" = deny ]
   [ "$(decide read "cert/server.pem" | cut -d' ' -f1)" = deny ]
   [ "$(decide read "x/.env.example" | cut -d' ' -f1)" = allow ]
+}
+
+@test "requesting an AI review asks first" {
+  assert_asks "gh pr edit 1 --add-label ai-review"
+  assert_asks 'gh pr edit "1" --repo "o/r" --add-label "ai-review"'
+  assert_asks "cd /tmp && gh pr edit 1 --add-label ai-review | head -3"
+  assert_asks "gh api -X POST repos/o/r/issues/1/labels -f 'labels[]=ai-review'"
+  assert_asks 'gh pr comment 1 --body "@coderabbitai review"'
+}
+
+@test "other label and comment commands on a pull request run" {
+  assert_runs "gh pr edit 1 --add-label hold"
+  assert_runs "gh pr edit 1 --remove-label ai-review"
+  assert_runs 'gh pr comment 1 --body "Fixed the typo"'
 }
