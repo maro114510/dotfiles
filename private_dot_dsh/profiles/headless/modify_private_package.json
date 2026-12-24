@@ -3,7 +3,7 @@
 {{- /* Only the managed dependency and bundles are enforced; whatever DSH or the machine added stays. The version matches the web profile's manifest. */ -}}
 {{- $dependencies := fromJson `
 {
-  "dsh-plugin-subscriptions": "^0.9.13"
+  "dsh-plugin-subscriptions": "0.11.1"
 }
 ` -}}
 {{- /* The order is the precedence order of the layers: the plugin follows the headless bundle so its provider is mounted after the task runner. */ -}}
