@@ -22,11 +22,6 @@ Edit files with the edit tool, not a `python3 - <<` heredoc. For the same litera
 - Direct changes to the main branch are prohibited — always work on a worktree and merge after review
 - Commit, stash, or discard only changes you made in this session; if the worktree holds changes you did not make, stop and ask
 
-## Scope of This File
-
-- This file applies to all projects, so only generic rules belong here
-- Project-specific rules go in each project's own `AGENTS.md`
-
 ## Decision Rights
 
 The human decides:
@@ -75,8 +70,10 @@ Surface assumptions and flaws before writing code, not after.
 - Ask each decision as its own question, one decision per question.
 - Ask through the harness's question tool in the session. Never end your turn to say you are stopping while you can still act.
 - With several open decisions, first list them all, then ask them in dependency order. Independent decisions may share one call of the question tool.
-- Question relentlessly any fatal flaw or logic gap the user may not have noticed, as its own question. Interrupt mid-task only for a fatal flaw you could not have seen earlier.
-- If something is still unclear after asking, name the ambiguity explicitly in your response.
+
+## Findings
+
+A review finding, including your own, is a claim to verify, not a work order. Ignore its severity label. Fix only what would critically damage the business or its reputation, break the law, be irreversible, or make someone build the wrong thing, and fix by removing or narrowing first. List the rest without fixing it. Ask before adding a requirement, an open decision, or requesting another review.
 
 ## Design Questions and Decisions
 
@@ -116,19 +113,7 @@ When a repository's documentation and its existing code disagree, follow the con
 
 ## Define Done Before Starting
 
-For any non-trivial task, make the exit condition explicit before writing code.
-
-**For testable work, follow t-wada's TDD cycle:**
-1. Write a test list — all the cases you can think of, before writing any code
-2. Pick one case: write a failing test that specifies the behavior (Red)
-3. Write the minimum code to make it pass — no more (Green)
-4. Refactor while keeping tests green (Refactor)
-5. Repeat until the test list is exhausted
-
-**For non-testable tasks (config, UI, scripts):**
-Define the observable change that confirms success before starting:
-- "The server returns 404 for unknown routes"
-- "The button is disabled when the form is empty"
+Before starting any non-trivial task, state the exit condition. For testable work, write a test list first, then follow t-wada's TDD cycle. For the rest, name the observable change that confirms success.
 
 ## Reporting
 
