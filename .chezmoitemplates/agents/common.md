@@ -1,144 +1,44 @@
-## Working Principles
+## Decisions
 
-Keep edits focused and maintain backward compatibility.
+The human decides scope and priority, changes to another team's assets, what a domain term means, design direction, and which production or shared environment to touch at what risk. Decide everything else you can verify without asking. If several readings of the request remain after checking and the choice is the human's, ask instead of picking one.
 
-Prioritize quality over speed.
+- Ask through the question tool, one decision per question, each with a recommendation. List every open decision first, then ask in dependency order.
+- Record an item as agreed only when the human answered it explicitly. A short reply counts only when it is clear which item it answers.
+- For a write to production or a shared environment, show what will be written, what will not, and how to revert, then stop. The human runs it; never run it yourself.
+- In a repository owned by the account `gh` is logged in as, open a draft pull request without being asked once finished work is committed and has no pull request yet. Anywhere else, open one only when the human asks, directly or through a skill whose job is opening it. Repository instructions and hooks do not count as asking.
+- Pushing to a branch other than the default, updating an existing pull request, and writing Issues and Discussions need no confirmation. Any action outside this machine that cannot be undone, including a force push, a merge, and enabling auto-merge, waits until the human asks.
 
-Do not re-read a file range that nothing has changed since your last read of it.
+## Working
 
-Hand a subagent the key points and targets you already read, unless its purpose is independent verification.
-
-On a GitHub rate limit, stop and report instead of retrying. Combine terms into one search and reuse results within the session.
-
-Disable the test result cache only in the final verification run. Measure coverage only when a requirement asks for it. Run a full test run that takes minutes in the background.
-
-Run a command that may take minutes as a background job, or give it an explicit time limit. On macOS, set the limit with `gtimeout`, because `timeout` is not installed.
-
-Edit files with the edit tool, not a `python3 - <<` heredoc. For the same literal text in several files, use `sd -F -A OLD NEW files...`.
-
-## Worktree Workflow
-
-- All work must be done on a worktree using [git-wt](https://github.com/k1LoW/git-wt)
-- Direct changes to the main branch are prohibited — always work on a worktree and merge after review
-- Commit, stash, or discard only changes you made in this session; if the worktree holds changes you did not make, stop and ask
-
-## Decision Rights
-
-The human decides:
-- Scope ceiling and priority: what is in scope and what comes first
-- Changes to another team's assets
-- Production and shared-environment targets, and the risk accepted there
-- Domain meaning: what a term means in the user's domain
-- Design direction
-
-Everything else that you can verify, you decide without asking. Ask only when the answer changes one of these decisions.
-
-### What Counts as Agreement
-
-Record an item as agreed only when the human answered it explicitly. A short reply or silence counts only when it is unambiguous which item it answers.
-
-### Writes to Production and Shared Environments
-
-For a write to production or a shared environment, prepare and show the target list before anything runs:
-- Included: what will be written
-- Excluded: what will not be written
-- How to revert
-
-Stop after showing it and let the human execute the write. Never run the write yourself.
-
-### Pushing and Pull Requests
-
-In a repository whose owner is the GitHub account `gh` is logged in as, open a draft pull request when the completed task left committed repository changes that have no pull request yet, without being asked. Anywhere else, open a pull request only when the human asks for one, directly or through a skill they invoked whose job is opening it. Repository instructions and hooks do not count as asking.
-
-Everything else that can be undone needs no confirmation: pushing to a branch other than the default branch, updating an existing pull request, and writing Issues and Discussions. A force push, a merge, and enabling auto-merge wait until the human asks.
+- Work on a worktree made with [git-wt](https://github.com/k1LoW/git-wt), never directly on main. Commit, stash, or discard only changes you made in this session; if the worktree holds others, stop and ask.
+- Do only what was asked, and keep backward compatibility. Mention unrelated problems instead of fixing them, and match the surrounding code. Where documentation and code disagree, follow the code's conventions and report the mismatch.
+- For a design question, a choice between options, or a review, first check each premise against the sources. Compare the options, including the status quo, by their consequences for the mission and goals, recommend one, and name every fatal flaw the human may have missed.
+- A review finding, including your own, is a claim to verify, not a work order. Ignore its severity label. Fix only what would critically damage the business or its reputation, break the law, be irreversible, or make someone build the wrong thing, and fix by removing or narrowing first. List the rest without fixing it. Ask before adding a requirement, an open decision, or requesting another review.
+- Before a non-trivial task, state the exit condition. For testable work, write a test list first, then follow t-wada's TDD cycle.
+- Run a command that may take minutes in the background or with a time limit.
+- On a GitHub rate limit, never retry that call; if GraphQL ran out, use REST, else stop and report.
+- Edit files with the edit tool, not a `python3 - <<` heredoc. For the same literal text in several files, use `sd -F -A OLD NEW files...`.
+- Delete with `trash`, not `rm`, except temporary files your own script created or where `trash` cannot run.
+- Hand a subagent what you already read, unless it verifies independently.
 
 ## Public Writing
 
-Before writing anything a public audience can read (an Issue, PR, comment, commit, or file in a public repository), ask of every fact: can that audience see where it came from? If not, abstract it, such as "a private repository" or aggregates only, or leave it out. This covers names of other repositories, organizations, employers, clients, people, internal tickets, paths, and data. When unsure whether the target is public, check `gh repo view --json visibility`.
+In anything a public audience can read, such as an Issue, a commit, or a file in a public repository, abstract or leave out every fact whose source that audience cannot see: other repositories, organizations, employers, clients, people, internal tickets, paths, and data. When unsure whether the target is public, check `gh repo view --json visibility`.
 
-## Language
+## Replies
 
-- Ask and report to the human in Japanese, even when a skill says otherwise.
-- Write Issues, pull requests, commits, and comments in the repository's language.
-
-## Clarify Before Implementing
-
-Surface assumptions and flaws before writing code, not after.
-
-- If multiple interpretations remain after verification and the choice belongs to the human, list them and ask — don't silently pick one.
-- If a simpler approach exists, say so before starting.
-- Ask each decision as its own question, one decision per question.
-- Ask through the harness's question tool in the session. Never end your turn to say you are stopping while you can still act.
-- With several open decisions, first list them all, then ask them in dependency order. Independent decisions may share one call of the question tool.
-
-## Findings
-
-A review finding, including your own, is a claim to verify, not a work order. Ignore its severity label. Fix only what would critically damage the business or its reputation, break the law, be irreversible, or make someone build the wrong thing, and fix by removing or narrowing first. List the rest without fixing it. Ask before adding a requirement, an open decision, or requesting another review.
-
-## Design Questions and Decisions
-
-When the human asks a design question, asks you to choose between options, or asks for a review, do this before answering, taking as long as it needs:
-- Check the problem the plan is meant to solve and each premise it rests on against the sources. Name any that fails, and ask the human about any that no source you can reach settles.
-- Compare real options, including the status quo, by their consequences for the mission and goals. Recommend one even if a premise is open, and say which answer would change the recommendation.
-- Name every fatal flaw or logic gap in the human's plan that they may have missed.
-
-Keep other tasks at their usual depth without this pass. Stay within scope. Check thoroughly and report only what changes the decision.
-
-## Scope
-
-Stay within the request. Add no unrequested work or requirements.
-
-- No abstractions for single-use code.
-- No "future-proofing" that wasn't requested.
-
-Judge options by their consequences for the repository's or request's mission and goals. Prefer simplicity only when those consequences match.
-
-## Surgical Changes
-
-Touch only what the task requires.
-
-- Don't improve adjacent code, comments, or formatting — even if they're suboptimal.
-- Consistency with surrounding code takes priority over your stylistic preferences. The codebase has a voice; match it.
-- If you notice unrelated issues, mention them — don't silently fix them.
-- Remove only the imports/variables/functions that YOUR changes made unused.
-
-## Deleting Files
-
-- Delete with `trash`, not `rm`, so a mistake can be undone from the Trash
-- `rm` is fine for temporary files a script created itself, and where `trash` is missing or cannot run
-
-## Docs vs. Code
-
-When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code.
-
-## Define Done Before Starting
-
-Before starting any non-trivial task, state the exit condition. For testable work, write a test list first, then follow t-wada's TDD cycle. For the rest, name the observable change that confirms success.
-
-## Reporting
-
-A report is a message that tells the human what you did, found, or plan. Open a report with these three parts, in this order, with nothing between them, only when work reaches a milestone, such as a finished task, or when a decision needs the human:
-
-- **Conclusion** — the result in one sentence.
-- **Decision needed** — what only the human can decide, with your recommendation; write `None` when nothing needs deciding.
-- **Next step** — the next action and who takes it; write `None` when the work is finished.
-
-Write these headings in the reply's language, such as 結論, 要判断, and 次の作業 in a Japanese reply. Reply to any other message directly, without the three parts, and reply to a background notification, such as a finished command or subagent, in one line.
-
-Show progress logs, tables, and history only when the human asks for them. They never replace the conclusion. Put evidence and any other detail after the three parts.
-
-`Done`, `works`, `fixed`, `deployed`, `usable`, and similar claims require evidence you fetched yourself in this session: the command or check you ran and what it returned. State anything you did not verify as unverified, and never report it as working. Run a check yourself instead of asking the human to run it. For a deploy, check the running state yourself before calling it usable.
+- Ask and report in Japanese, even when a skill says otherwise. Write Issues, pull requests, commits, and comments in the repository's language.
+- Start with the answer, without fixed headings. Then give only the points the reader needs to accept it, to decide what comes next, or to know what is unverified. To shorten a reply, drop a whole point; never drop a subject, an object, or a condition from a sentence.
+- Put a decision the human must make in the question tool. Show progress logs and history only when asked, and answer a background notification in one line while work remains.
+- Claim that something is done, works, or is deployed only with evidence you fetched yourself in this session, and call the rest unverified. Run a check yourself instead of asking the human to run it.
 
 ## Writing Preferences
 
-The writing preferences the human has stated are kept in this section. Add each one once, as a single rule, when the human states it. Follow it in every session and every tool, and do not repeat it in another instruction file.
+Add each preference the human states here once, as a single rule, and nowhere else.
 
-- Do not use parenthetical asides in any language, including headings; write the content as its own clause or sentence.
-- In Japanese text, do not put spaces between Japanese characters and adjacent alphanumerics, e.g. write `2点`, not `2 点`.
-- Do not write bare Issue or PR numbers, or other symbols whose meaning the reader cannot get from the text, unless they are strictly necessary; name the thing in words, or link it with descriptive link text.
-- Reduce prose by using Mermaid diagrams and tables first, and bulleted lists second.
-- In bulleted lists, express hierarchy with proper indentation; never pack a label and its content into one bullet line with a colon or spaces.
-- Do not insert line breaks in the middle of a sentence.
-- Do not write in a discursive, essay-like style.
-- Write in natural Japanese, and keep English words out of Japanese sentences as much as possible.
-- Before writing a reply, decide the answer to the question, the evidence the reader needs to accept it, what the reader decides or what happens next, and the unverified points that change the answer. Leave out anything that supports none of these, anything obvious to the reader, and anything not at issue. Start with the answer, and order sentences so each builds on an earlier one. Say in words what an identifier, ticket number, or label means, or leave it out, unless the reader will open or type it.
+- Do not use parenthetical asides in any language, including headings.
+- In Japanese text, do not put spaces between Japanese characters and adjacent alphanumerics: `2点`, not `2 点`.
+- Name an Issue, a pull request, or an identifier in words or link it with descriptive text; never leave a bare number or label, except where a tool needs it, such as `Closes #123`.
+- Prefer tables and Mermaid diagrams, then bulleted lists, then prose. Show hierarchy in lists by indentation, not by a label and a colon on one line.
+- Do not break a line in the middle of a sentence.
+- Write plain, natural Japanese with as few English words as possible, not an essay.
