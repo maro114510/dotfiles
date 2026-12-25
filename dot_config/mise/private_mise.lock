@@ -3,13 +3,13 @@
 lockfile_version = 2
 
 [[tools."aqua:anomalyco/opencode"]]
-version = "2.6.0"
+version = "2.6.7"
 backend = "aqua:anomalyco/opencode"
 specifiers = ["latest"]
 
 [tools."aqua:anomalyco/opencode"."platforms.macos-arm64"]
-checksum = "blake3:3c3f9e8eb47c2d3bd4cd9783f4121b4c8356d3f07c5d53ed944a221637a3ce55"
-url = "https://opencode.ai/files/bin/2.6.0/opencode-darwin-arm64.zip"
+checksum = "blake3:84e20da95bbeb1d3fc58a67fceec9d1089eb501254bf0e2708f0c2278c9bdf24"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-darwin-arm64.zip"
 
 [[tools."aqua:neovim/neovim"]]
 version = "0.13.0"
@@ -22,32 +22,32 @@ url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-macos-arm
 url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/856500099"
 
 [[tools.bun]]
-version = "1.4.5"
+version = "1.5.0"
 backend = "core:bun"
 specifiers = ["latest"]
 
 [tools.bun."platforms.macos-arm64"]
-checksum = "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
+checksum = "sha256:f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64.zip"
 
 [[tools.claude]]
-version = "2.1.351"
+version = "2.1.358"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.macos-arm64"]
-checksum = "sha256:a0e59de7b696ce9a9c099c92a45aae9f7ba497fe3ffa83abd8d186a6d0a5b01c"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.351/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/892775495"
+checksum = "sha256:8e18217dee1a4890d9fac566072994e890bf50ce102fc1b87ed73d03b9b849e3"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.358/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/931987919"
 
 [[tools.deno]]
-version = "2.9.9"
+version = "2.9.10"
 backend = "core:deno"
 specifiers = ["latest"]
 
 [tools.deno."platforms.macos-arm64"]
-checksum = "sha256:f8ef0f6142abfdfed75eecd5fab7acc6a324ab3424a85c8b38dd4ad877dc7371"
-url = "https://dl.deno.land/release/v2.9.9/deno-aarch64-apple-darwin.zip"
+checksum = "sha256:f7fde3590b5f576a51e938fa02aa4dd84765f7056afe5dd525531715f048cd6f"
+url = "https://dl.deno.land/release/v2.9.10/deno-aarch64-apple-darwin.zip"
 
 [[tools.direnv]]
 version = "2.38.2"
@@ -168,13 +168,13 @@ url = "https://github.com/lsd-rs/lsd/releases/download/v1.2.0/lsd-v1.2.0-aarch64
 url_api = "https://api.github.com/repos/lsd-rs/lsd/releases/assets/303319340"
 
 [[tools.node]]
-version = "26.15.0"
+version = "26.15.1"
 backend = "core:node"
 specifiers = ["latest"]
 
 [tools.node."platforms.macos-arm64"]
-checksum = "sha256:6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406"
-url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz"
+checksum = "sha256:61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6515"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [[tools."npm:@opencode/browse"]]
 version = "0.0.16"
@@ -202,24 +202,24 @@ url = "https://github.com/peco/peco/releases/download/v0.6.0/peco_0.6.0_darwin_a
 url_api = "https://api.github.com/repos/peco/peco/releases/assets/361190181"
 
 [[tools.pi]]
-version = "1.10.0"
+version = "1.11.0"
 backend = "aqua:earendil-works/pi"
 specifiers = ["latest"]
 
 [tools.pi."platforms.macos-arm64"]
-checksum = "sha256:f62b267c3f5a47b5cf2c560f883b599f530be1729e5a33b4df4769e9b32b1f8f"
-url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/867551054"
+checksum = "sha256:44628583b354ea6ed3652befc8fbedffdea637086cd845d2e10e8347f2436621"
+url = "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/918081515"
 
 [[tools.pipx]]
-version = "1.21.5"
+version = "1.22.0"
 backend = "aqua:pypa/pipx"
 specifiers = ["latest"]
 
 [tools.pipx."platforms.macos-arm64"]
-checksum = "sha256:e9e7b6e179824caac1cc97210d357f1d65a4bb697d0c1d934bda3d0a418a1655"
-url = "https://github.com/pypa/pipx/releases/download/1.21.5/pipx.pyz"
-url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/882455222"
+checksum = "sha256:3a0c3e812db0ed91f220f5b668e53a7574a75f03291afb95ace48f473d1f15ff"
+url = "https://github.com/pypa/pipx/releases/download/1.22.0/pipx.pyz"
+url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/906592225"
 
 [[tools.pnpm]]
 version = "12.30.1"
@@ -258,14 +258,14 @@ backend = "core:rust"
 specifiers = ["latest"]
 
 [[tools.starship]]
-version = "1.28.0"
+version = "1.28.1"
 backend = "aqua:starship/starship"
 specifiers = ["latest"]
 
 [tools.starship."platforms.macos-arm64"]
-checksum = "sha256:216b41285a4e07ba8029ecc3e084f7c695186c274f4ae157d8787de25d93498e"
-url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245030"
+checksum = "sha256:96fa6d873e164a4a426bdf4189858c6b8ccf7d29375ca2f5b2e6f8082509c8e5"
+url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013563"
 
 [[tools.task]]
 version = "3.55.0"
@@ -308,14 +308,14 @@ url = "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0
 url_api = "https://api.github.com/repos/crate-ci/typos/releases/assets/815617361"
 
 [[tools.zellij]]
-version = "0.46.1"
+version = "0.46.2"
 backend = "aqua:zellij-org/zellij"
 specifiers = ["latest"]
 
 [tools.zellij."platforms.macos-arm64"]
-checksum = "sha256:97ace8e179b98576debd963870424cf208e1ef4fc9bd6180e3c73ff1d798087d"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786127642"
+checksum = "sha256:3131cbb3b616d1ff841b1c6da15dd567a5897e8a0650e1b26f64f792faaf607a"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.2/zellij-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/927068609"
 
 [[tools.zoxide]]
 version = "0.11.0"
