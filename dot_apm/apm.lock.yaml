@@ -1,11 +1,48 @@
 lockfile_version: '4'
-generated_at: '2026-12-03T00:13:13.521357+00:00'
-apm_version: 0.39.4
+apm_version: 1.0.1
 manifest_targets:
 - claude
 - codex
 - opencode
 dependencies:
+- repo_url: github/gh-stack
+  name: gh-stack
+  host: github.com
+  resolved_commit: 80b6d6e910cc1b7eaa26b961d7721ade21084fed
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/gh-stack
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/gh-stack
+  - .agents/skills/gh-stack/LICENSE
+  - .agents/skills/gh-stack/SKILL.md
+  - .agents/skills/gh-stack/references/commands.md
+  - .agents/skills/gh-stack/references/stack-design.md
+  - .agents/skills/gh-stack/references/troubleshooting.md
+  - .claude/skills/gh-stack
+  - .claude/skills/gh-stack/LICENSE
+  - .claude/skills/gh-stack/SKILL.md
+  - .claude/skills/gh-stack/references/commands.md
+  - .claude/skills/gh-stack/references/stack-design.md
+  - .claude/skills/gh-stack/references/troubleshooting.md
+  deployed_file_hashes:
+    .agents/skills/gh-stack/LICENSE: sha256:2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7
+    .agents/skills/gh-stack/SKILL.md: sha256:909ca0dc20d644f8ce2d1a5e0c266d71aa93d2ecac366e505d14d1e8e45795dd
+    .agents/skills/gh-stack/references/commands.md: sha256:f10d076868780913dc5f1ea26333dbdfc91c1a3c41e45fbc6a24fd6cba0b6929
+    .agents/skills/gh-stack/references/stack-design.md: sha256:4a61e3065ce61a5d129a30f5dcbebe73bfde250e34c382277facdc31d2c4e5ce
+    .agents/skills/gh-stack/references/troubleshooting.md: sha256:1a85094e2398f0d28b4e861f2af6e5a81e0553a0f44ddb51eb3dc6585b48e7f3
+    .claude/skills/gh-stack/LICENSE: sha256:2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7
+    .claude/skills/gh-stack/SKILL.md: sha256:909ca0dc20d644f8ce2d1a5e0c266d71aa93d2ecac366e505d14d1e8e45795dd
+    .claude/skills/gh-stack/references/commands.md: sha256:f10d076868780913dc5f1ea26333dbdfc91c1a3c41e45fbc6a24fd6cba0b6929
+    .claude/skills/gh-stack/references/stack-design.md: sha256:4a61e3065ce61a5d129a30f5dcbebe73bfde250e34c382277facdc31d2c4e5ce
+    .claude/skills/gh-stack/references/troubleshooting.md: sha256:1a85094e2398f0d28b4e861f2af6e5a81e0553a0f44ddb51eb3dc6585b48e7f3
+  content_hash: sha256:3918cf119d2ab4c7a8d5e2e7b8dcb8f7bcdc67d94eabb41677b32fa8f924ca49
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7
 - repo_url: herdrdev/herdr
   name: herdr
   host: github.com
@@ -17,20 +54,25 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/herdr
+  - .agents/skills/herdr/LICENSE
   - .agents/skills/herdr/SKILL.md
   - .claude/skills/herdr
+  - .claude/skills/herdr/LICENSE
   - .claude/skills/herdr/SKILL.md
-  - .config/opencode/skills/herdr
-  - .config/opencode/skills/herdr/SKILL.md
   deployed_file_hashes:
+    .agents/skills/herdr/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     .agents/skills/herdr/SKILL.md: sha256:fbd9d502767f7dff29c211505a0bd9ba34e980ed4cc456247e2adc1642883984
+    .claude/skills/herdr/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     .claude/skills/herdr/SKILL.md: sha256:fbd9d502767f7dff29c211505a0bd9ba34e980ed4cc456247e2adc1642883984
-    .config/opencode/skills/herdr/SKILL.md: sha256:fbd9d502767f7dff29c211505a0bd9ba34e980ed4cc456247e2adc1642883984
   content_hash: sha256:e1ffcc42d4bcf4792f8fb358850055a305a552427b834e74ef3d1dd646483b6d
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 - repo_url: maro114510/private-skills
   name: private-skills
   host: github.com
-  resolved_commit: e0967e176754fe11af4e5281805f7e3d8a57a4a5
+  resolved_commit: 71073b2feef57e4afad45e5e893f968e94bb18bd
   resolved_ref: main
   version: 0.1.0
   package_type: marketplace_plugin
@@ -39,12 +81,19 @@ dependencies:
   - .agents/skills/company-interview-prep/SKILL.md
   - .agents/skills/company-interview-prep/agents/openai.yaml
   - .agents/skills/company-interview-prep/evaluation/README.md
+  - .agents/skills/company-interview-prep/evaluation/career-decision.md
   - .agents/skills/company-interview-prep/evaluation/conversational-questions.md
   - .agents/skills/company-interview-prep/evaluation/inputs.md
+  - .agents/skills/company-interview-prep/evaluation/link-navigation.md
+  - .agents/skills/company-interview-prep/evaluation/mutual-fit.md
+  - .agents/skills/company-interview-prep/evaluation/pre-read-first-view.md
   - .agents/skills/company-interview-prep/evaluation/readability.md
+  - .agents/skills/company-interview-prep/evaluation/safety-fixtures.md
+  - .agents/skills/company-interview-prep/evaluation/speech-practice.md
   - .agents/skills/company-interview-prep/evaluation/tailor-baseline.md
   - .agents/skills/company-interview-prep/evaluation/verification.md
   - .agents/skills/company-interview-prep/references/business-understanding.md
+  - .agents/skills/company-interview-prep/references/career-decision.md
   - .agents/skills/company-interview-prep/references/casual-interview-template.md
   - .agents/skills/company-interview-prep/references/conversational-questions.md
   - .agents/skills/company-interview-prep/references/counterpart-understanding.md
@@ -53,6 +102,11 @@ dependencies:
   - .agents/skills/company-interview-prep/references/notion-save.md
   - .agents/skills/company-interview-prep/references/readability.md
   - .agents/skills/company-interview-prep/references/side-gig.md
+  - .agents/skills/interview-scheduling
+  - .agents/skills/interview-scheduling/SKILL.md
+  - .agents/skills/interview-scheduling/agents/openai.yaml
+  - .agents/skills/interview-scheduling/references/executor-brief.md
+  - .agents/skills/interview-scheduling/references/reply-conventions.md
   - .agents/skills/interview-transcript
   - .agents/skills/interview-transcript/SKILL.md
   - .agents/skills/interview-transcript/agents/openai.yaml
@@ -61,29 +115,40 @@ dependencies:
   - .agents/skills/rust-mentor/SKILL.md
   - .agents/skills/rust-mentor/agents/openai.yaml
   deployed_file_hashes:
-    .agents/skills/company-interview-prep/SKILL.md: sha256:e8d24f6952cdf2a0968006e858e594fb0717ca5921d45382aa662ae89fc24a25
-    .agents/skills/company-interview-prep/agents/openai.yaml: sha256:dca190567931a8c88cdafe43e58a6847476bbab3f570ba9e36d4ec0d583c6298
-    .agents/skills/company-interview-prep/evaluation/README.md: sha256:777cd1c1697fb33b8653b533c5289e561b42694615eefaee8cdb2c74418f0f97
-    .agents/skills/company-interview-prep/evaluation/conversational-questions.md: sha256:60fbdb012362687d2753727f176e2285b7f9540dd9865834acb70646a807ab9f
+    .agents/skills/company-interview-prep/SKILL.md: sha256:b91e3ab76f48efcc7c9b776e8c40cfa54118d8d95a03facd91da2af06cdf1670
+    .agents/skills/company-interview-prep/agents/openai.yaml: sha256:37ac1ddf37ecf637c03953dee75c2b73c953cdeacbc1e36068f4b8d5a442da8c
+    .agents/skills/company-interview-prep/evaluation/README.md: sha256:153644b7c703fa754f2baa500b1544ce23c3381b595c947141f089205ce02f5f
+    .agents/skills/company-interview-prep/evaluation/career-decision.md: sha256:478528720cda1e57d133976f84292bb554123ba96c591dcb1d436a59c195ad78
+    .agents/skills/company-interview-prep/evaluation/conversational-questions.md: sha256:95449f469977d9b6aa7f3f68e61963db187ba2d47aa6e4407c607453ffa00b21
     .agents/skills/company-interview-prep/evaluation/inputs.md: sha256:7967862a358a01f96466571d0c0a9abbecbf69a4ebed53cb26032da3a375eb96
-    .agents/skills/company-interview-prep/evaluation/readability.md: sha256:f5aa31ec7396b6e3d2a5f3d4c6e60b55d4f96087ddfb522198c4d64c78a4fdf3
+    .agents/skills/company-interview-prep/evaluation/link-navigation.md: sha256:28e88e027e44090727f73d01722f7f7c5816e51151a6343d7ba80e30e31359dc
+    .agents/skills/company-interview-prep/evaluation/mutual-fit.md: sha256:dea6e111e6641a73a038bd84e95c82250c1ffeb2ea87f3517cac9d5c3c45e2c3
+    .agents/skills/company-interview-prep/evaluation/pre-read-first-view.md: sha256:7cbaddb9baadbaa1b72d723a55d587ba3a8712b2442453b916cfdbda9770559e
+    .agents/skills/company-interview-prep/evaluation/readability.md: sha256:e68239f54b9eadba79aa1d956fb088f3dc1661da2e35ce70b17b8e0a1350b7a5
+    .agents/skills/company-interview-prep/evaluation/safety-fixtures.md: sha256:92440b0f13a69d333f48a8312ccf4305efff9b3a2acf120b048f851e92ee8125
+    .agents/skills/company-interview-prep/evaluation/speech-practice.md: sha256:c1d39216c8daa8c984eeef5de47aabd756624de688dd1a347a2ba024d0be82bc
     .agents/skills/company-interview-prep/evaluation/tailor-baseline.md: sha256:c000c9c410b44f315ea5176cf85445eb8b13ecaaba40f70716179ee4229ad5cd
-    .agents/skills/company-interview-prep/evaluation/verification.md: sha256:1f964ad4b7887eb31ec0245267f9aac04998ce3d23cbf357516ac0e15853fe3d
-    .agents/skills/company-interview-prep/references/business-understanding.md: sha256:df84641767ee0050b4e85b6712c3939ce8d8890eff87a3b4fd75473b33bbfdf4
-    .agents/skills/company-interview-prep/references/casual-interview-template.md: sha256:fe65b9c09b52871c913a0e7aa08e772c392e59f6579f7131f9018ecce08b237a
-    .agents/skills/company-interview-prep/references/conversational-questions.md: sha256:dffb3c75c0f816a25a409a9e2a14e8e52e0bc0043730a3f8df931be84d04edf4
-    .agents/skills/company-interview-prep/references/counterpart-understanding.md: sha256:67f298675f5d2be094f7b093a2fb980f966e28e39db3dd246442aed8f5cac767
-    .agents/skills/company-interview-prep/references/hiring-interview-prep.md: sha256:7b6d125aa49f176ac740ceec4ef03a8c9c87140a20fcc1e55149060eb0ad250e
-    .agents/skills/company-interview-prep/references/interview-review.md: sha256:b354fb3ae819fa4038ca4fa6697785ec3e8b8efe03a64fef9c3e59248d4c31a3
-    .agents/skills/company-interview-prep/references/notion-save.md: sha256:e6f4c7b900f926cf0aa5a52e00428e0a6620c716f1af350cd3634339a224ffd9
-    .agents/skills/company-interview-prep/references/readability.md: sha256:c9394ac263f8a59fea36890f9fb789e95eb20fc7415e13f891bf8a5808398884
+    .agents/skills/company-interview-prep/evaluation/verification.md: sha256:08fcf60dcfe243c006ac31a90c2727119412591ca70f8a28956c53aa2034786b
+    .agents/skills/company-interview-prep/references/business-understanding.md: sha256:147f305aafcdd8689106d84254bb5e1ae74c19c35ef545576163daae980e8d6a
+    .agents/skills/company-interview-prep/references/career-decision.md: sha256:d959da7fe3536b128131c85522db69da1b8a0ef27cfd04c3b2b0111c5f08d4fb
+    .agents/skills/company-interview-prep/references/casual-interview-template.md: sha256:0d0db6309d28fcc6ccaa2774bca38ff2bf5fb1bd1cb7a4316daba59d487240d2
+    .agents/skills/company-interview-prep/references/conversational-questions.md: sha256:a335369b212fdeff2940edcc7769df28dd634a85a1493c78ca06228177e740a2
+    .agents/skills/company-interview-prep/references/counterpart-understanding.md: sha256:a103c1fddab8dacf36eb61599ba0f557f2a48f3c1a9bc07506378af3bfbfdf52
+    .agents/skills/company-interview-prep/references/hiring-interview-prep.md: sha256:30e0a5fe69c01de038f10bbcc7c433fceccfb8e153195b5f58b6ae0ac94d8647
+    .agents/skills/company-interview-prep/references/interview-review.md: sha256:94ce8309dbad3e2a14bddf4c3e4bd51fd00651c0820105f3a649ed16750f6cc8
+    .agents/skills/company-interview-prep/references/notion-save.md: sha256:ef2c8e069c9fbff46e59a9619c95adfa7436db071b2700acb3a6ab144b32d340
+    .agents/skills/company-interview-prep/references/readability.md: sha256:019db838a884b6054f082d63d56be7d217c357f015825e76a0fc490d61dd6ceb
     .agents/skills/company-interview-prep/references/side-gig.md: sha256:7e9355a1697726a319ee773d55cdd1e985aea4a9a059c102a90ec5c0fdaee64a
-    .agents/skills/interview-transcript/SKILL.md: sha256:74d5d693dfb7f74055c889cf5b258fd5cda2e5c7492885e154f81f6c8d5ac8eb
+    .agents/skills/interview-scheduling/SKILL.md: sha256:53e8e59df8d6e8fee04aeca42fd4866fcc6cd04f03dabfa38bdda9e8112cc396
+    .agents/skills/interview-scheduling/agents/openai.yaml: sha256:45a5d277fe12342681a5c7d53ff117373f67ae6c1325ca293451aa81999a1bb8
+    .agents/skills/interview-scheduling/references/executor-brief.md: sha256:c93946ae9e6b47187356ad0cd083b32002e5c4d80a9dd85888ff6636eb033758
+    .agents/skills/interview-scheduling/references/reply-conventions.md: sha256:34f5c5b8f6538e1892e2f7bca8ba2238c133da4335ef58f56e20d78992d93c28
+    .agents/skills/interview-transcript/SKILL.md: sha256:0ee4b516f21a6b6ae8d075e6b72fe44fef16387f2adb5c09ec4205c34868693b
     .agents/skills/interview-transcript/agents/openai.yaml: sha256:b29fd858323b961970826b051493cfcd67e812b9641bf8175dd45c92fee2fb84
-    .agents/skills/interview-transcript/scripts/transcribe.sh: sha256:9d858979b1ebe37d929b616994e366b402485aa31c8e8f9ebd9843db2f84f8b8
+    .agents/skills/interview-transcript/scripts/transcribe.sh: sha256:a6b347911560344e741fad4b8457876ac3eacbe61aca5a8f080ce3ff1bb4d99b
     .agents/skills/rust-mentor/SKILL.md: sha256:9c6a2f1cb0e4304fa098482ce817ca0ee9af4af990870565dbfdf1bca43c2275
     .agents/skills/rust-mentor/agents/openai.yaml: sha256:a6860e1128c7917cdb561d83c5c859c89e84308aff734ba0681e78de50761f14
-  content_hash: sha256:d95ace49f4a053a33120edb7fed8d226d869ff205c2e35b91caec67829b8a6c2
+  content_hash: sha256:840457639bd64061e686545579b36baf1c099a6f75a91950ec9f9474e0160dc0
   package_targets:
   - claude
   - codex
@@ -91,7 +156,7 @@ dependencies:
   native_plugin:
     name: private-skills
     root: .agents/plugins/private-skills
-    fingerprint: sha256:c631980a89a34134b614da84454667a6abcb6a7360e0b9f04163d8fc688d7477
+    fingerprint: sha256:8806933b23dbfcd3f528b6b7bef80c00d8a5c77a62f6e3c028ca2723f4ad917a
     marketplace:
       name: apm-u-13f238b3
       path: /Users/nohira/.agents/plugins
@@ -100,7 +165,7 @@ dependencies:
 - repo_url: maro114510/skills
   name: skills
   host: github.com
-  resolved_commit: c7f95b563a48b4b11130979ad5f2a72eed64f163
+  resolved_commit: 59571a5aa4177eb1136307b4d9a4189e6c692a3d
   resolved_ref: main
   version: 1.2.0
   package_type: marketplace_plugin
@@ -116,8 +181,7 @@ dependencies:
   - .agents/skills/create-github-issues/references/commands.md
   - .agents/skills/create-github-issues/references/question.md
   - .agents/skills/create-github-issues/references/structure.md
-  - .agents/skills/create-github-issues/references/templates.en.md
-  - .agents/skills/create-github-issues/references/templates.ja.md
+  - .agents/skills/create-github-issues/references/templates.md
   - .agents/skills/create-pr
   - .agents/skills/create-pr/SKILL.md
   - .agents/skills/create-pr/references/description.md
@@ -127,11 +191,13 @@ dependencies:
   - .agents/skills/create-pr/scripts/issue-refs.sh
   - .agents/skills/create-pr/scripts/lang.sh
   - .agents/skills/create-pr/scripts/pr-context.sh
-  - .agents/skills/create-pr/scripts/test-create-linked-pr.sh
+  - .agents/skills/create-pr/scripts/test-create-linked-pr-review.bats
+  - .agents/skills/create-pr/scripts/test-create-linked-pr.bats
   - .agents/skills/create-pr/scripts/test-describe.bats
-  - .agents/skills/create-pr/scripts/test-issue-refs.sh
-  - .agents/skills/create-pr/scripts/test-lang.sh
-  - .agents/skills/create-pr/scripts/test-pr-context.sh
+  - .agents/skills/create-pr/scripts/test-issue-refs.bats
+  - .agents/skills/create-pr/scripts/test-lang.bats
+  - .agents/skills/create-pr/scripts/test-pr-context.bats
+  - .agents/skills/create-pr/scripts/test-title-quoting.bats
   - .agents/skills/diagram-conventions
   - .agents/skills/diagram-conventions/SKILL.md
   - .agents/skills/diagram-conventions/references/class.md
@@ -170,6 +236,17 @@ dependencies:
   - .agents/skills/locate/scripts/pr-state.sh
   - .agents/skills/locate/scripts/test-locate.bats
   - .agents/skills/locate/scripts/test-pr-state.bats
+  - .agents/skills/logistics-master
+  - .agents/skills/logistics-master/SKILL.md
+  - .agents/skills/logistics-master/references/carriers-delivery.md
+  - .agents/skills/logistics-master/references/contract-liability.md
+  - .agents/skills/logistics-master/references/goods-regulation.md
+  - .agents/skills/logistics-master/references/money-ownership.md
+  - .agents/skills/logistics-master/references/platforms-providers.md
+  - .agents/skills/logistics-master/references/questions.md
+  - .agents/skills/logistics-master/references/shipper-duties.md
+  - .agents/skills/logistics-master/references/standards-identification.md
+  - .agents/skills/logistics-master/references/warehouse-operations.md
   - .agents/skills/manage-design-documents
   - .agents/skills/manage-design-documents/SKILL.md
   - .agents/skills/manage-design-documents/references/adr.md
@@ -181,7 +258,9 @@ dependencies:
   - .agents/skills/orchestrate-epic/scripts/oe-bot.sh
   - .agents/skills/orchestrate-epic/scripts/oe-brief.sh
   - .agents/skills/orchestrate-epic/scripts/oe-config.sh
+  - .agents/skills/orchestrate-epic/scripts/oe-end.sh
   - .agents/skills/orchestrate-epic/scripts/oe-hold.sh
+  - .agents/skills/orchestrate-epic/scripts/oe-marker.jq
   - .agents/skills/orchestrate-epic/scripts/oe-question.jq
   - .agents/skills/orchestrate-epic/scripts/oe-question.sh
   - .agents/skills/orchestrate-epic/scripts/oe-ready-checks.graphql
@@ -195,21 +274,40 @@ dependencies:
   - .agents/skills/orchestrate-epic/scripts/oe-start.sh
   - .agents/skills/orchestrate-epic/scripts/oe-verdict.sh
   - .agents/skills/orchestrate-epic/scripts/oe-wait.sh
+  - .agents/skills/orchestrate-epic/scripts/oe-watch.sh
   - .agents/skills/orchestrate-epic/scripts/oe-worktree.sh
   - .agents/skills/orchestrate-epic/scripts/test-oe-answer.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-bot.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-brief.bats
+  - .agents/skills/orchestrate-epic/scripts/test-oe-end.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-hold.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-question.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-ready.bats
+  - .agents/skills/orchestrate-epic/scripts/test-oe-request.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-start.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-verdict.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-wait.bats
+  - .agents/skills/orchestrate-epic/scripts/test-oe-watch.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe-worktree.bats
   - .agents/skills/orchestrate-epic/scripts/test-oe.bats
+  - .agents/skills/orchestrate-epic/scripts/testdata/fake-agent.sh
   - .agents/skills/orchestrate-epic/scripts/testdata/fake-gh.sh
   - .agents/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq
   - .agents/skills/orchestrate-epic/scripts/testdata/fake-github.jq
+  - .agents/skills/orchestrate-epic/scripts/testdata/watch-helpers.bash
+  - .agents/skills/payments-master
+  - .agents/skills/payments-master/SKILL.md
+  - .agents/skills/payments-master/references/card-data-security.md
+  - .agents/skills/payments-master/references/consumer-terms.md
+  - .agents/skills/payments-master/references/disputes-fraud.md
+  - .agents/skills/payments-master/references/funds-regulation.md
+  - .agents/skills/payments-master/references/merchant-duties.md
+  - .agents/skills/payments-master/references/money-accounting.md
+  - .agents/skills/payments-master/references/payment-methods.md
+  - .agents/skills/payments-master/references/psp-providers.md
+  - .agents/skills/payments-master/references/questions.md
+  - .agents/skills/payments-master/references/scheme-rules.md
+  - .agents/skills/payments-master/references/watch.md
   - .agents/skills/pick-next
   - .agents/skills/pick-next/SKILL.md
   - .agents/skills/pick-next/scripts/pick-discussions.graphql
@@ -248,178 +346,32 @@ dependencies:
   - .agents/skills/tear-down/SKILL.md
   - .agents/skills/why-man
   - .agents/skills/why-man/SKILL.md
-  - .codex/agents/pr-owner.toml
-  - .codex/agents/pr-verify.toml
-  - .config/opencode/agents/pr-owner.md
-  - .config/opencode/agents/pr-verify.md
-  - .config/opencode/skills/commit
-  - .config/opencode/skills/commit/SKILL.md
-  - .config/opencode/skills/commit/references/issue-footer.md
-  - .config/opencode/skills/commit/references/message-examples.md
-  - .config/opencode/skills/create-github-issues
-  - .config/opencode/skills/create-github-issues/SKILL.md
-  - .config/opencode/skills/create-github-issues/references/bodies.md
-  - .config/opencode/skills/create-github-issues/references/change-units.md
-  - .config/opencode/skills/create-github-issues/references/commands.md
-  - .config/opencode/skills/create-github-issues/references/question.md
-  - .config/opencode/skills/create-github-issues/references/structure.md
-  - .config/opencode/skills/create-github-issues/references/templates.en.md
-  - .config/opencode/skills/create-github-issues/references/templates.ja.md
-  - .config/opencode/skills/create-pr
-  - .config/opencode/skills/create-pr/SKILL.md
-  - .config/opencode/skills/create-pr/references/description.md
-  - .config/opencode/skills/create-pr/references/result.md
-  - .config/opencode/skills/create-pr/scripts/create-linked-pr.sh
-  - .config/opencode/skills/create-pr/scripts/describe.sh
-  - .config/opencode/skills/create-pr/scripts/issue-refs.sh
-  - .config/opencode/skills/create-pr/scripts/lang.sh
-  - .config/opencode/skills/create-pr/scripts/pr-context.sh
-  - .config/opencode/skills/create-pr/scripts/test-create-linked-pr.sh
-  - .config/opencode/skills/create-pr/scripts/test-describe.bats
-  - .config/opencode/skills/create-pr/scripts/test-issue-refs.sh
-  - .config/opencode/skills/create-pr/scripts/test-lang.sh
-  - .config/opencode/skills/create-pr/scripts/test-pr-context.sh
-  - .config/opencode/skills/diagram-conventions
-  - .config/opencode/skills/diagram-conventions/SKILL.md
-  - .config/opencode/skills/diagram-conventions/references/class.md
-  - .config/opencode/skills/diagram-conventions/references/component.md
-  - .config/opencode/skills/diagram-conventions/references/er.md
-  - .config/opencode/skills/diagram-conventions/references/flowchart.md
-  - .config/opencode/skills/diagram-conventions/references/gantt.md
-  - .config/opencode/skills/diagram-conventions/references/sequence.md
-  - .config/opencode/skills/diagram-conventions/references/state.md
-  - .config/opencode/skills/domain-master
-  - .config/opencode/skills/domain-master/SKILL.md
-  - .config/opencode/skills/domain-master/references/semantic-review.md
-  - .config/opencode/skills/extreme-compact
-  - .config/opencode/skills/extreme-compact/SKILL.md
-  - .config/opencode/skills/frame-problem
-  - .config/opencode/skills/frame-problem/SKILL.md
-  - .config/opencode/skills/frame-problem/references/question-loop.md
-  - .config/opencode/skills/frame-problem/references/template.md
-  - .config/opencode/skills/implement
-  - .config/opencode/skills/implement/SKILL.md
-  - .config/opencode/skills/implement/references/evidence.md
-  - .config/opencode/skills/implement/references/playbooks/behavior-change.md
-  - .config/opencode/skills/implement/references/playbooks/bug-fix.md
-  - .config/opencode/skills/implement/references/playbooks/refactor.md
-  - .config/opencode/skills/implement/references/question.md
-  - .config/opencode/skills/implement/references/self-review.md
-  - .config/opencode/skills/implement/references/test-policy.md
-  - .config/opencode/skills/implement/references/worktree.md
-  - .config/opencode/skills/implement/scripts/lock.sh
-  - .config/opencode/skills/implement/scripts/self-review.sh
-  - .config/opencode/skills/implement/scripts/test-lock.bats
-  - .config/opencode/skills/implement/scripts/test-self-review.bats
-  - .config/opencode/skills/locate
-  - .config/opencode/skills/locate/SKILL.md
-  - .config/opencode/skills/locate/scripts/locate.sh
-  - .config/opencode/skills/locate/scripts/pr-state.sh
-  - .config/opencode/skills/locate/scripts/test-locate.bats
-  - .config/opencode/skills/locate/scripts/test-pr-state.bats
-  - .config/opencode/skills/manage-design-documents
-  - .config/opencode/skills/manage-design-documents/SKILL.md
-  - .config/opencode/skills/manage-design-documents/references/adr.md
-  - .config/opencode/skills/manage-design-documents/references/design-doc.md
-  - .config/opencode/skills/orchestrate-epic
-  - .config/opencode/skills/orchestrate-epic/SKILL.md
-  - .config/opencode/skills/orchestrate-epic/agents/openai.yaml
-  - .config/opencode/skills/orchestrate-epic/scripts/oe
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-bot.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-brief.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-config.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-hold.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-question.jq
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-question.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-ready-checks.graphql
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-ready-commits.graphql
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-ready-epic.graphql
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-ready-head.graphql
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-ready-issue.graphql
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-ready.jq
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-ready.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-records.jq
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-start.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-verdict.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-wait.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/oe-worktree.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-answer.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-bot.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-brief.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-hold.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-question.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-ready.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-start.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-verdict.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-wait.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe-worktree.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/test-oe.bats
-  - .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-gh.sh
-  - .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq
-  - .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github.jq
-  - .config/opencode/skills/pick-next
-  - .config/opencode/skills/pick-next/SKILL.md
-  - .config/opencode/skills/pick-next/scripts/pick-discussions.graphql
-  - .config/opencode/skills/pick-next/scripts/pick-issues.graphql
-  - .config/opencode/skills/pick-next/scripts/pick-prs.graphql
-  - .config/opencode/skills/pick-next/scripts/pick.jq
-  - .config/opencode/skills/pick-next/scripts/pick.sh
-  - .config/opencode/skills/pick-next/scripts/test-pick.bats
-  - .config/opencode/skills/pr-doc-review-pe
-  - .config/opencode/skills/pr-doc-review-pe/SKILL.md
-  - .config/opencode/skills/pr-doc-review-pe/scripts/pr-review-pe-identify-pr.sh
-  - .config/opencode/skills/pr-owner
-  - .config/opencode/skills/pr-owner/SKILL.md
-  - .config/opencode/skills/pr-owner/agents/openai.yaml
-  - .config/opencode/skills/pr-review-pe
-  - .config/opencode/skills/pr-review-pe/SKILL.md
-  - .config/opencode/skills/pr-review-pe/references/ai-specific-risks.md
-  - .config/opencode/skills/pr-review-pe/references/existing-pattern-matching.md
-  - .config/opencode/skills/pr-review-pe/references/observability-gap.md
-  - .config/opencode/skills/pr-review-pe/references/specialist-restart.md
-  - .config/opencode/skills/pr-review-pe/scripts/pr-review-pe-identify-pr.sh
-  - .config/opencode/skills/pr-verify
-  - .config/opencode/skills/pr-verify/SKILL.md
-  - .config/opencode/skills/pr-verify/agents/openai.yaml
-  - .config/opencode/skills/shakedown
-  - .config/opencode/skills/shakedown/SKILL.md
-  - .config/opencode/skills/shakedown/references/rebaseline.md
-  - .config/opencode/skills/shakedown/references/template.md
-  - .config/opencode/skills/shakedown/references/viewpoints.md
-  - .config/opencode/skills/skill-cleaner
-  - .config/opencode/skills/skill-cleaner/SKILL.md
-  - .config/opencode/skills/steering-audit
-  - .config/opencode/skills/steering-audit/SKILL.md
-  - .config/opencode/skills/steering-audit/agents/openai.yaml
-  - .config/opencode/skills/tear-down
-  - .config/opencode/skills/tear-down/SKILL.md
-  - .config/opencode/skills/why-man
-  - .config/opencode/skills/why-man/SKILL.md
   deployed_file_hashes:
     .agents/skills/commit/SKILL.md: sha256:fc3bae7a6c61acd90e36b00794901280a10dd757adfa604f17af4cf44b209970
-    .agents/skills/commit/references/issue-footer.md: sha256:d0de99850abd7e584461c3cd562a9d4dd41ebce8e1248a34160cde3d0f0589bb
+    .agents/skills/commit/references/issue-footer.md: sha256:f934a280ab125407040509cd2095401e6dcae66a1e7dca614d22ce45c6212496
     .agents/skills/commit/references/message-examples.md: sha256:798da812f9886b7208bebcef7c427cd1cf5ea1116c0b307cb98fb93eec4e1979
-    .agents/skills/create-github-issues/SKILL.md: sha256:4e5b1a51dd3c75c8b1e0cc6602a6adaa609d2c4112436b44b3b5df9bd3ba0fca
-    .agents/skills/create-github-issues/references/bodies.md: sha256:e3df77183278a9d1760dbe03e0f83cd3f2d90e7e1cb393e7a817c592ee483d0c
+    .agents/skills/create-github-issues/SKILL.md: sha256:8b177c8aa9b14f250a5c9c499590e5606a66af1c8a0784eb7b7d5d4d1f418c4f
+    .agents/skills/create-github-issues/references/bodies.md: sha256:43e7f08e5598210a1256835f2b588d61eddfdefc56c9efaccaf49b91dcd62e7e
     .agents/skills/create-github-issues/references/change-units.md: sha256:bf091076052add0ee3f864793a4b60a173ca26daa152745a8f59fa6d030301e9
-    .agents/skills/create-github-issues/references/commands.md: sha256:e23ee67625df91020cd2345b8b087de4bd425d4baba365a2ab8447811c71fe7c
+    .agents/skills/create-github-issues/references/commands.md: sha256:1004b23779c90f1f1e0e68b4c2831e527949213d211b3d052b1e0e8cf7eb7067
     .agents/skills/create-github-issues/references/question.md: sha256:f0d7abf6b12015327c35946e27f904af1c0cecd725455442ca85a80911842d3a
-    .agents/skills/create-github-issues/references/structure.md: sha256:804e62116a36c4fd92a6e126d68c0cbaf97d49c4b25144e7c2177b0410403fa4
-    .agents/skills/create-github-issues/references/templates.en.md: sha256:215162ef683eb9c6a4784c0c1c9e577b310e312d111c7eb2ae06b8c3752d3732
-    .agents/skills/create-github-issues/references/templates.ja.md: sha256:bb1b49b3b1be521d1709371158b3f96d6adf8e8e1f89d380eaf5e87dd2f72f8e
-    .agents/skills/create-pr/SKILL.md: sha256:af8df8eb40c20338a38bc6051569efaf0d3bfa62474a9ac8fd36d3febd511fe8
-    .agents/skills/create-pr/references/description.md: sha256:f732c996a18c8aa39622851dcf566a33c0392cb0ea3253b449f962d6ee745b3f
-    .agents/skills/create-pr/references/result.md: sha256:a9e52e969a9eee8745d5655c1b5714f3bd99c19f2535c4f40497176afd253eff
-    .agents/skills/create-pr/scripts/create-linked-pr.sh: sha256:11ec31a86e529766fe83134f7c25f0383223290636f88bcf09d364e028b04045
-    .agents/skills/create-pr/scripts/describe.sh: sha256:cc8ab388cf2c94302dccfec182dce31fc24c11a27781fafcb79cf74aaaccb8cf
+    .agents/skills/create-github-issues/references/structure.md: sha256:c2610f0b53fb38fe4c181f8454aa25d6516c6c6dbfed320db13bf903137b7c83
+    .agents/skills/create-github-issues/references/templates.md: sha256:a738ee58b1150ccb3fd36527394de117497b81b1fc4efb189c0dfb225f2f4e03
+    .agents/skills/create-pr/SKILL.md: sha256:1111cf182f2a2c86f97ce4bb3838b43747976fd2f4dec6a4d4c48f69bdbc59dd
+    .agents/skills/create-pr/references/description.md: sha256:a7a833bf79614602112bb55beeb2cfe2afd1d68bacf64cffe19d8a3d7bb2d94a
+    .agents/skills/create-pr/references/result.md: sha256:4a659fc8cc290e59faa8d4a806dd8de1f2f9b44beffd506377ac68268e9a5820
+    .agents/skills/create-pr/scripts/create-linked-pr.sh: sha256:d97daa37e426e9584aa574bdc491805f37e3f5342ee3517ffba434e966a209c3
+    .agents/skills/create-pr/scripts/describe.sh: sha256:fadb47c0d7e26565dd209a2b749b6eba42bb80116637fad3013e105b2642186c
     .agents/skills/create-pr/scripts/issue-refs.sh: sha256:18d32c12e45ac35f6cfe171b5a8ad74ed7e766b70ba7f92423bf8312aacd1aaa
     .agents/skills/create-pr/scripts/lang.sh: sha256:2bce3cda52901d4d50766aa17e347387ae6921005a705d1499a4cc051b5b1217
     .agents/skills/create-pr/scripts/pr-context.sh: sha256:42c2cf63ecfc176398a75f277b272bed10fa4d9ec570e4f7e24225674a1acc25
-    .agents/skills/create-pr/scripts/test-create-linked-pr.sh: sha256:95a7b59f3cd2a2295ea35554a1632eb1cb116d0907f5ce4420bdc3fe03ac134c
-    .agents/skills/create-pr/scripts/test-describe.bats: sha256:b1696ed1039d7f6ac5393afb3e3c044e4576c89de9ea5513de74c7ac2fd4121f
-    .agents/skills/create-pr/scripts/test-issue-refs.sh: sha256:4a0821c3eb2aef08e8184de14886bb006fabf88bdb533cc0050dfe11dc664a0d
-    .agents/skills/create-pr/scripts/test-lang.sh: sha256:02d29b598f4fe789c4e5cc1f3f3b1ca5cee47255641fe9ae1959900685cde92e
-    .agents/skills/create-pr/scripts/test-pr-context.sh: sha256:11a904bbe5a9d6c1ccb9e5931158fbdad8e3981238f8f28fe0efe85f0400d37b
+    .agents/skills/create-pr/scripts/test-create-linked-pr-review.bats: sha256:4a1127e46fc213d3e41e55a9222398dc4ffd9a5ce852aa01df51e2de5d4188f7
+    .agents/skills/create-pr/scripts/test-create-linked-pr.bats: sha256:8e31da24b5541603da3efe8cdffbb9aa6ab9398a188d1e4e30c216f059a7d36a
+    .agents/skills/create-pr/scripts/test-describe.bats: sha256:dfc526f1b8f7c7d6de917b28bb823ab08a8ad2de801d1cb107f9a5ee3109a435
+    .agents/skills/create-pr/scripts/test-issue-refs.bats: sha256:531a1b80a96b081561d0c8a941d1c62dad9ec13b7aa139f901f511eb934c4e7a
+    .agents/skills/create-pr/scripts/test-lang.bats: sha256:61017e28caf0011c6cbcb4947ee69688cf0108be6a87b0838deb553afc15c36c
+    .agents/skills/create-pr/scripts/test-pr-context.bats: sha256:8c77254ce327150fc2071916f06b977f36cd446b03e7fa31b9713515fa0acee6
+    .agents/skills/create-pr/scripts/test-title-quoting.bats: sha256:55c3ed682d9e1f13caf81aca93927427ea651efd71980efda6e79c0a1bee5919
     .agents/skills/diagram-conventions/SKILL.md: sha256:a8c193036621ce975d461ca339efd9e2e0cdb3537cfcdda948aed12c7c954713
     .agents/skills/diagram-conventions/references/class.md: sha256:b0329178fbdd21aaae1111569e649c2c4f6b367064a7ca1d43d3af4fa09cab1b
     .agents/skills/diagram-conventions/references/component.md: sha256:ce469dec6f5f0391b81fb1949f0b0be00a7a15b5e62b2d284e040adc0514b68e
@@ -435,7 +387,7 @@ dependencies:
     .agents/skills/frame-problem/references/question-loop.md: sha256:8e432ef20504effa9b92c83674110a3c793f3ddeb551afcf7635be740ce6d4ec
     .agents/skills/frame-problem/references/template.md: sha256:e7beb1dbc4f13862166550f429c0bbc6d05dbf59f69f80edc672a34c911000ee
     .agents/skills/implement/SKILL.md: sha256:ee92b359b7a2ea64926f55d5d896e2d88833f7d7acfd7fa4b2acf1de8aa56b3d
-    .agents/skills/implement/references/evidence.md: sha256:eb0ead1907d72fde66d5c25ed97a88f126ac315bca8e8a76926b1c1cb8a8b01f
+    .agents/skills/implement/references/evidence.md: sha256:376917b00031935a4dbea39ed93f955378f75271800e057599c690ad32e08821
     .agents/skills/implement/references/playbooks/behavior-change.md: sha256:d46cd7aca956fa25e7a11b2ff553dbc4f6c6b24c4ba8d53da11e6718070cc17e
     .agents/skills/implement/references/playbooks/bug-fix.md: sha256:dc76a41c3c08598a84deeff0418ae1c7cdc460f00cdaca2b023b1816369bd7cf
     .agents/skills/implement/references/playbooks/refactor.md: sha256:26f41e26844874d47f29e3732d9bf9d298fc5b443ccad250e95a71cc5703e63c
@@ -443,71 +395,101 @@ dependencies:
     .agents/skills/implement/references/self-review.md: sha256:d32140af67f6e16409a66f1ac3ab943844d29c87bc91db71f66af997bcb1f9a2
     .agents/skills/implement/references/test-policy.md: sha256:519f4e8bcd3da8660676cb72d5574ef1a9930c726eff99f81cfe764333e43982
     .agents/skills/implement/references/worktree.md: sha256:23a6cfb891e59337fd1dbf242c4bf02c96e4722c47ac0818d4b5278945cad317
-    .agents/skills/implement/scripts/lock.sh: sha256:874e6689c8bc2f91d4e39979d570c679a4f62e688a170a7a2e3041cb580c8510
+    .agents/skills/implement/scripts/lock.sh: sha256:3005b56041c0a1618a6b6119437c23830f1d16a646d3c1406fe142d81fe98d81
     .agents/skills/implement/scripts/self-review.sh: sha256:a1f3d92d0daace4c05e4cdd4783bf2bcec1296f7e091bd74c7b39a77b610325b
-    .agents/skills/implement/scripts/test-lock.bats: sha256:0c50119ff54b552cfa2950d4ee28df3c8bc3988bf804b3023b445ed379e38b5a
+    .agents/skills/implement/scripts/test-lock.bats: sha256:93d800c69949f9970bc4b18d44498cf88995e8feb32e56a0593b08caa488bdd6
     .agents/skills/implement/scripts/test-self-review.bats: sha256:2a0fd2b0085455f2b0449f58878780b80f3f353454cec9770ba06d82dc92abd2
     .agents/skills/locate/SKILL.md: sha256:868b3a5f9a3ce80deaa758367bbcd4529c14973f2317bff0da1aa4b53bdafd2c
     .agents/skills/locate/scripts/locate.sh: sha256:5d933b8bff970e1312f279eafaa1cbb213909ca7475d6f580e25543d76b6a107
     .agents/skills/locate/scripts/pr-state.sh: sha256:7a959f29beb6df4f0b5386f23b52203456b32dc5eafd39c89ff5231da407fe1a
     .agents/skills/locate/scripts/test-locate.bats: sha256:c4b6220214de3b88c3209f604128f8481d4f383ab9c172ba998cc0c8732a3a20
     .agents/skills/locate/scripts/test-pr-state.bats: sha256:3e04d454e06399de32e8f5af61043affebc2189a085abc8940efe3e9c0a8a0c4
+    .agents/skills/logistics-master/SKILL.md: sha256:06d9e9c0703a2fcf598bd1322ed5fd8759ac65ca022e8681b5f33e288dba8722
+    .agents/skills/logistics-master/references/carriers-delivery.md: sha256:ec11c0b7dc788900a84b658f38b33b8be93806a2e3bd1c8a3016140d165da572
+    .agents/skills/logistics-master/references/contract-liability.md: sha256:12ceec6206b84eb9562c4111d8c4c2a1bc140b37963535c171b6a1bdbf55e2a7
+    .agents/skills/logistics-master/references/goods-regulation.md: sha256:50be422f63c81ecbebf090e4d4f7996299517b5542522e729d381c6736e0d6bf
+    .agents/skills/logistics-master/references/money-ownership.md: sha256:6f700962e681d9272f3761e4cc03750892fb6e27c0dd50010ee770422ea53dff
+    .agents/skills/logistics-master/references/platforms-providers.md: sha256:a3d4a23ee7a4959cf66974ea817325050a2a4f1bd406b9381fec9f3c6faff5dc
+    .agents/skills/logistics-master/references/questions.md: sha256:0a0c1c6679c6c3d199f00321b201261e47b3752726cb3736db0092db87ca92e9
+    .agents/skills/logistics-master/references/shipper-duties.md: sha256:3a8297c0f2cf8fbb84eac5fd15406870c66434ebc11e6b2d0e3c047c9ca47c73
+    .agents/skills/logistics-master/references/standards-identification.md: sha256:342c0436ac606adf1b8a8b90b0fc6fe1723bb48fed84205bfe43b4af3ecd2602
+    .agents/skills/logistics-master/references/warehouse-operations.md: sha256:8be71b75a25b625c886776a99efc6ed96f5c471fd93dd6b2d1d8a8da967a3bb0
     .agents/skills/manage-design-documents/SKILL.md: sha256:1cbcc1e6038d595012ac4a3fcaee31a545ca1d85623ee34a23c36900084b7644
     .agents/skills/manage-design-documents/references/adr.md: sha256:d56595684fc701f848f8ad855b1b93e25f9327ae92f77e774474f48ebd1dfee5
     .agents/skills/manage-design-documents/references/design-doc.md: sha256:6b3ff3bedf5d083776f3ef8fe224b0bbbd04aca502ca989ca0ce4731c17a396f
-    .agents/skills/orchestrate-epic/SKILL.md: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
+    .agents/skills/orchestrate-epic/SKILL.md: sha256:2d361e781de98c85656a7cfd14c78f5b9427c7fd61da3e9f9993cbc7cebe3f54
     .agents/skills/orchestrate-epic/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-    .agents/skills/orchestrate-epic/scripts/oe: sha256:699ef679d5de0507ae53beaeb5bf30563fe55da4e368f46100fb2bcfbd3b3c23
-    .agents/skills/orchestrate-epic/scripts/oe-bot.sh: sha256:6189be68b4ec5325b77f896901e58ed5c49106ad518647dcdf470195391a6a9f
+    .agents/skills/orchestrate-epic/scripts/oe: sha256:caf0d406735ba3053cf1abce77a4f12bd86ea84c3e89c7e74689512672f2ccd3
+    .agents/skills/orchestrate-epic/scripts/oe-bot.sh: sha256:29a50db760934c3c62f42b6bc19ed5621e3090bc65a6161b62c8177a05f7c3d6
     .agents/skills/orchestrate-epic/scripts/oe-brief.sh: sha256:596a31e5ae2e2e6521847ff228408e630ccf9d1bade8765eac725134975a9d8c
-    .agents/skills/orchestrate-epic/scripts/oe-config.sh: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
-    .agents/skills/orchestrate-epic/scripts/oe-hold.sh: sha256:c8c8a30540aea8ae938eae6f123b25dcf25f0222a506d5c98487ebd3f6a53cec
-    .agents/skills/orchestrate-epic/scripts/oe-question.jq: sha256:d70086fdf21be8cccd70526b86fe788de5d98969aad91dfccc4b2e685b72ea19
-    .agents/skills/orchestrate-epic/scripts/oe-question.sh: sha256:12893fc3fe8ea7317d812a9fdd73e20889a07da656e0eefbc3069528541d9777
+    .agents/skills/orchestrate-epic/scripts/oe-config.sh: sha256:8e494c69e208e37bd61cc9a1966d06c790b9fdefd25f23074245cebdf4f7a9d1
+    .agents/skills/orchestrate-epic/scripts/oe-end.sh: sha256:f063d3ee46d4e73d418a3e1da3c3c0666fb27a356112aca2020c04165fb7ff3c
+    .agents/skills/orchestrate-epic/scripts/oe-hold.sh: sha256:90112bed46330c0795ec90d7003439ecc5d6c226c1eb5f4e06a357d1ae6210dc
+    .agents/skills/orchestrate-epic/scripts/oe-marker.jq: sha256:5b975842604d0bae238d9219fe903215f631dc9c54827d62a3cabefac33cd374
+    .agents/skills/orchestrate-epic/scripts/oe-question.jq: sha256:c1cee34b07ffcd2796934b270a6c2a99f4145a0d770f50f5ede81bc5cd8c2641
+    .agents/skills/orchestrate-epic/scripts/oe-question.sh: sha256:6af7f8221793374d21ff839c4513eb78c83de04c5c15b1c5622bb291628b4c08
     .agents/skills/orchestrate-epic/scripts/oe-ready-checks.graphql: sha256:e815c4a17fef50204047a4faef72614bbe88311e080872c8b24bdce736f4ca01
     .agents/skills/orchestrate-epic/scripts/oe-ready-commits.graphql: sha256:aec818f2120d69c7b8c61e8aef201e1e33156fcc6dddddf301babb4dfc5117b8
     .agents/skills/orchestrate-epic/scripts/oe-ready-epic.graphql: sha256:44429b81bfcb987ed7d62a1782c748528ce04e968048bb5e692e03276035c363
-    .agents/skills/orchestrate-epic/scripts/oe-ready-head.graphql: sha256:e471a0779b7617e6ad9460f4f9779e35976a86143a04e7511d399dafa58eb705
-    .agents/skills/orchestrate-epic/scripts/oe-ready-issue.graphql: sha256:ba6727303a9b3438cefcd677b201828e1157413074a96b6ec961cf958a9c512f
-    .agents/skills/orchestrate-epic/scripts/oe-ready.jq: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
-    .agents/skills/orchestrate-epic/scripts/oe-ready.sh: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
-    .agents/skills/orchestrate-epic/scripts/oe-records.jq: sha256:dbfd58f651d1b3eee90e944d62e60c7351a7ef6f64ce7642ce4b4c8d6ac411e8
-    .agents/skills/orchestrate-epic/scripts/oe-start.sh: sha256:0ec1629362c97067ed077e9495df0acf741d0722453c170e99c70d0910fae885
-    .agents/skills/orchestrate-epic/scripts/oe-verdict.sh: sha256:d9faa0de5f6b7ad7f1f7f7f7b1f7787a21c52ed2ed153fe3b29d65f85755c950
-    .agents/skills/orchestrate-epic/scripts/oe-wait.sh: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
-    .agents/skills/orchestrate-epic/scripts/oe-worktree.sh: sha256:931b788704c3a0d8f5f3ae22c1f9d1cc2bde6aa79460b47ebc79ae7007754ecd
-    .agents/skills/orchestrate-epic/scripts/test-oe-answer.bats: sha256:802c060ce9d6940ea64784765aa398a6cab3b5583a7cca8c69e7f32789a7ce23
-    .agents/skills/orchestrate-epic/scripts/test-oe-bot.bats: sha256:317c8417ed14ec310f3485fd010a7d37f0d1cde8669c6f915c4634f798c59c79
-    .agents/skills/orchestrate-epic/scripts/test-oe-brief.bats: sha256:24356bac18cb289d914ff9f483a57770bbeea50f431cdd3ae509d0bc8834be8a
-    .agents/skills/orchestrate-epic/scripts/test-oe-hold.bats: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
-    .agents/skills/orchestrate-epic/scripts/test-oe-question.bats: sha256:4f8194e90dc182f99d9878bfc6e246de73717ddc419bd9c0aac71344cc8a02ec
-    .agents/skills/orchestrate-epic/scripts/test-oe-ready.bats: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
-    .agents/skills/orchestrate-epic/scripts/test-oe-start.bats: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
-    .agents/skills/orchestrate-epic/scripts/test-oe-verdict.bats: sha256:6102006bd334129f82777d75a6156d5f968f9d4c3801e93e51540a1d65daa114
-    .agents/skills/orchestrate-epic/scripts/test-oe-wait.bats: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
-    .agents/skills/orchestrate-epic/scripts/test-oe-worktree.bats: sha256:59893c4415ac02f07e7a4ea37b3432925cfaad9d0efd914c93a0c81a7373351a
-    .agents/skills/orchestrate-epic/scripts/test-oe.bats: sha256:16e9af472f1793a4b229d3747cb68ff83daceef4414ce56fff07df64a3f90a59
-    .agents/skills/orchestrate-epic/scripts/testdata/fake-gh.sh: sha256:eb179296a4bc102a7b575fdfac70b197369e582bf895365f29ad4884b2c4c088
-    .agents/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq: sha256:a2e729e937cb3b5a23c3f09b8efc79343969790aedb05f33ab25837eb95190f8
-    .agents/skills/orchestrate-epic/scripts/testdata/fake-github.jq: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
+    .agents/skills/orchestrate-epic/scripts/oe-ready-head.graphql: sha256:8575a794cb73b1f16383d79d141d016d3a47251b80c892054422cbee3206cf9f
+    .agents/skills/orchestrate-epic/scripts/oe-ready-issue.graphql: sha256:45ef19baf5f29a0f30752d9c7f370e240b2c88b57fffe4f58d8d35f2311fc7b0
+    .agents/skills/orchestrate-epic/scripts/oe-ready.jq: sha256:ce01403ca7b034a94bc0ab74d216f7f26113be6dab3cb8e26c452f5253b8af9a
+    .agents/skills/orchestrate-epic/scripts/oe-ready.sh: sha256:f34848b9aecbdff9ea45d709a68d5d83618b3c7ffba19ccb797eeec119cdbcc2
+    .agents/skills/orchestrate-epic/scripts/oe-records.jq: sha256:a5d00a88e640db7d65dde275f8730a9f10715b026b8b3aa294531aa2cbc0a81f
+    .agents/skills/orchestrate-epic/scripts/oe-start.sh: sha256:22729743b23367403bc92afea06b333f4be92032e9e6d0f85542959a9d695c06
+    .agents/skills/orchestrate-epic/scripts/oe-verdict.sh: sha256:b01e2541b9a9a105176d4f7fc37f91f36127e77d55212ad5b3a54142304a955c
+    .agents/skills/orchestrate-epic/scripts/oe-wait.sh: sha256:dd3242ce571017b822f76f80d6d289bb174cefd3ad7f2163c7e0cefea5ef77ee
+    .agents/skills/orchestrate-epic/scripts/oe-watch.sh: sha256:c5e7c7965ebd8683cbed56ec999a0463d324723834426905c526df095e618386
+    .agents/skills/orchestrate-epic/scripts/oe-worktree.sh: sha256:cbc29eeaca1c17bc57059c8a9de1035cf9e90bc375aa620334c1f93e8f73be2a
+    .agents/skills/orchestrate-epic/scripts/test-oe-answer.bats: sha256:508895a7b4723eccd329506ebf09d14ec1894485d74a6f9fdb448c3df5219d03
+    .agents/skills/orchestrate-epic/scripts/test-oe-bot.bats: sha256:c20769819db0f191f538bca80b9aeac6a19b190e595560ef4043b771a4c52726
+    .agents/skills/orchestrate-epic/scripts/test-oe-brief.bats: sha256:d273558c847ef84f180cf13bbdacd73771dca233cbda8b48cee5e82782496a23
+    .agents/skills/orchestrate-epic/scripts/test-oe-end.bats: sha256:550f6860176e392b4efd6b834d82785b431e8285da0d66ef38b744065570bef7
+    .agents/skills/orchestrate-epic/scripts/test-oe-hold.bats: sha256:034d7f84c69acaa69c2ce569458147379c51109a3509b65e2b2603e8050ba9c1
+    .agents/skills/orchestrate-epic/scripts/test-oe-question.bats: sha256:46d632a9dcd3641ede9e9ee992937f085bad984ea4f6c539586b454f50be0f6e
+    .agents/skills/orchestrate-epic/scripts/test-oe-ready.bats: sha256:a10ead1e704407c2e107741f940489f1ffaee92927b5b5818f13482d2b1b60a0
+    .agents/skills/orchestrate-epic/scripts/test-oe-request.bats: sha256:d9139b713d66f7ad9e1211257d1321a0c8b282d46e214b04e32e943bb95b8e93
+    .agents/skills/orchestrate-epic/scripts/test-oe-start.bats: sha256:ed57f1ef69dafb03e6501d0ee66c2eac7e4a1f52e9c9511f6eb3a63c0cc8c58f
+    .agents/skills/orchestrate-epic/scripts/test-oe-verdict.bats: sha256:d439bf19253a5472f47f706e982e3f5c5fd75f6934ae8cc5989de8a819e4b8da
+    .agents/skills/orchestrate-epic/scripts/test-oe-wait.bats: sha256:03998e9c8897fc94900cd5f48396ef1c74d8d5017842353d103ee14a539c2840
+    .agents/skills/orchestrate-epic/scripts/test-oe-watch.bats: sha256:1c708706a7be5febc5efdf28dd48abfe5921b59dda72f4a91ad1824dc6752a8a
+    .agents/skills/orchestrate-epic/scripts/test-oe-worktree.bats: sha256:2b91feb713a45a8da78f73b6e68d54ea9ddec038df11436d18d1714a52a5a227
+    .agents/skills/orchestrate-epic/scripts/test-oe.bats: sha256:fbfd9daf8a70a3f19b66a4c9efd6db57922d60406aaafc4b8edd28f604ada171
+    .agents/skills/orchestrate-epic/scripts/testdata/fake-agent.sh: sha256:50e485727474cdc138d53f7e5522780eb26f8938c78c95086cf5531358246f6f
+    .agents/skills/orchestrate-epic/scripts/testdata/fake-gh.sh: sha256:e2549062fdb6d496c6d54ca9d0a806672e6323bb9fa8119c676cbba51f583441
+    .agents/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq: sha256:f95dce9eea26b7e7e0b89dec88d204b5f306ade735f58e0d3295de2ab65a8ab3
+    .agents/skills/orchestrate-epic/scripts/testdata/fake-github.jq: sha256:9cfa235ebbfb3a32d779289c640f69976e6d15009b0c49e101e4534c45c5b9c8
+    .agents/skills/orchestrate-epic/scripts/testdata/watch-helpers.bash: sha256:659a9e42b733de0d6dae7ae07257bf21ea9f0500518ab407c3588c37fafe0c0c
+    .agents/skills/payments-master/SKILL.md: sha256:51a5196353e3a7af816e387bfb47b44b27e75159dce1c61e81e142ee673015ee
+    .agents/skills/payments-master/references/card-data-security.md: sha256:5aa65db69e339fadf78d5d85ffb745f059fcbc09ca3573c4ca8ae00afe4824c2
+    .agents/skills/payments-master/references/consumer-terms.md: sha256:9492437aa9f6b55e08a7fd3ba04b5ad1bb35d26153902db200a1fac46a3c6e58
+    .agents/skills/payments-master/references/disputes-fraud.md: sha256:abae415041bcb484b715eb0ad18dd8f38f102a0431fc49fa8b632e7d70dab5c5
+    .agents/skills/payments-master/references/funds-regulation.md: sha256:42a6f87ee41bcae0d85e4ded88779a77efcd9979abbf3aa4a4c84ad7278e1073
+    .agents/skills/payments-master/references/merchant-duties.md: sha256:18850fed7ed7e8d6894f5f1df1eea969cd83bba5cdef0bfce7257beac96d7cf7
+    .agents/skills/payments-master/references/money-accounting.md: sha256:8d0acca67ff8b4be1f2e0dbe9fa9cce69252e2d08bb5095f7d4e9adf21288d10
+    .agents/skills/payments-master/references/payment-methods.md: sha256:8e39fdd8a3e71867c0a90b39e670089db358b09e5626e49c8826b1908385aa71
+    .agents/skills/payments-master/references/psp-providers.md: sha256:9f9a73abc11b85affdfa5640ad14591dfe9579084d058c038ab2f6016f3d088b
+    .agents/skills/payments-master/references/questions.md: sha256:27fc6e381966f1f945e5be99a9bad34a1b6c6d50e2b66e432934a29a1edd97dc
+    .agents/skills/payments-master/references/scheme-rules.md: sha256:5968104c36c7db6f9b19e0fbdd27f90051051a5a227f585bc00ee3aebfc5b362
+    .agents/skills/payments-master/references/watch.md: sha256:30fbcc281d7ec23814173df2157307e975d544df3f6301f9bf3e4e78897f20cb
     .agents/skills/pick-next/SKILL.md: sha256:10c7125b19a8e90d01da36ce02642624264f0d52f3f716fffd6f64843443eae5
     .agents/skills/pick-next/scripts/pick-discussions.graphql: sha256:181769731b55397814a7927b0c4f2f7d616721450515726fdde2cd7e4d627b73
     .agents/skills/pick-next/scripts/pick-issues.graphql: sha256:bf2a0acedde8438f5f9b58c5306fe20d2c43e929b399ef24288271593483121d
     .agents/skills/pick-next/scripts/pick-prs.graphql: sha256:f6cf46cc76175dd5a9bcbba5c56733ff26b23485d874ae789175dfc82e4b4f50
     .agents/skills/pick-next/scripts/pick.jq: sha256:bae6e39ec60e30d4b005c04696ec66bc7c192704dd83b6fa0e058ce6d1b8f54a
-    .agents/skills/pick-next/scripts/pick.sh: sha256:8b01ee58d01bc02f636eb447c56d4195abe54932677187d65c43a376e28a2aaf
-    .agents/skills/pick-next/scripts/test-pick.bats: sha256:f4d2019348643133a6d0af30727be47471a1319248185a3dffeddc9a59a4ffae
+    .agents/skills/pick-next/scripts/pick.sh: sha256:9a331014f6a6f56a568ec2d1c0f8c840ad312b2cc40d67323023667d4e1c1a5c
+    .agents/skills/pick-next/scripts/test-pick.bats: sha256:26df53cfb650071a3be99513df3fd5677a08b5a82fe7b5805c44448193c37486
     .agents/skills/pr-doc-review-pe/SKILL.md: sha256:ea654d4a90957c855a64cc9d23227a30c7ed7d1d5c4702c08967100a6d1d8478
     .agents/skills/pr-doc-review-pe/scripts/pr-review-pe-identify-pr.sh: sha256:845dc1c54f113ce9bf1ec1e6f1366398e54f40193965f6d5bf6986458fc3a63b
-    .agents/skills/pr-owner/SKILL.md: sha256:5648434a5e651082229a902df6b689a2aeed1929d3d46e3877d25e4008fe5299
+    .agents/skills/pr-owner/SKILL.md: sha256:3927b0fc6c45db2b410f201e0b05ca211124e658b92bccf09c32d1df6cccd128
     .agents/skills/pr-owner/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-    .agents/skills/pr-review-pe/SKILL.md: sha256:dce23e667df87f9aad362dec9c811c6c11998f43a5a6e95988f97951d04fd6bb
+    .agents/skills/pr-review-pe/SKILL.md: sha256:82a27ae59682a3fe621ea24bd458de234e8f972a0860466f225dbb50157f635b
     .agents/skills/pr-review-pe/references/ai-specific-risks.md: sha256:dc842fc0dce7d7636e93724f2e2d9d3fa37d2ff82f1470f9a0651fb7328f2fe2
-    .agents/skills/pr-review-pe/references/existing-pattern-matching.md: sha256:a07ef21da8d1fe50b9eb0116530ba45a184f7d36d2fa8b613c0a2df402b2c8c8
+    .agents/skills/pr-review-pe/references/existing-pattern-matching.md: sha256:61a548e62ba0bcee6f3aeae9652d8a9a8f71768099a5bcce155494473a93adec
     .agents/skills/pr-review-pe/references/observability-gap.md: sha256:14512c57e41ab0c1dc8336db2a8482ee34d8d01e3873cfb00c5f94e9481047dd
     .agents/skills/pr-review-pe/references/specialist-restart.md: sha256:00b59c07ca7fb76588dc2da230abc68fd9cb99b4cc75b266bb156c59198ac228
     .agents/skills/pr-review-pe/scripts/pr-review-pe-identify-pr.sh: sha256:845dc1c54f113ce9bf1ec1e6f1366398e54f40193965f6d5bf6986458fc3a63b
-    .agents/skills/pr-verify/SKILL.md: sha256:5f01da6c7be59cb108ad8099f7db362a5c62ddb15901b33fb5a7c59f0eef79be
+    .agents/skills/pr-verify/SKILL.md: sha256:1e136c4707766099c9f765a6eb2dea198013260d927eb0ea044d2ff993cb5d67
     .agents/skills/pr-verify/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
     .agents/skills/shakedown/SKILL.md: sha256:81a1a10ac6937d85d2cab78843fd8e62eaabad7af46d945776e787acd06c1d9a
     .agents/skills/shakedown/references/rebaseline.md: sha256:37fce2e094f91cc001f37c294ee9b51c51528ae631fb00b3bdbd9c3310bf7e3a
@@ -518,138 +500,12 @@ dependencies:
     .agents/skills/steering-audit/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
     .agents/skills/tear-down/SKILL.md: sha256:a9fe728d256eef32bcbb0b47c24a401cbb25b11d837ad80b9ae3b49f0983c293
     .agents/skills/why-man/SKILL.md: sha256:761ade2d3fd6d54bdd2b3a8cb702689f5f1b0855d93788f1c06b3a9baab3c41b
-    .codex/agents/pr-owner.toml: sha256:b80aad0a77e8385821dd09dbea47939a7879d4e6a4c2ee46ae963bdaec14529a
-    .codex/agents/pr-verify.toml: sha256:14a3708c123768e91db120b8735f97749e9cc9ec5642188b746c443f5189a4cf
-    .config/opencode/agents/pr-owner.md: sha256:aaccc50f4557632fc4a441bdd96b2a4855acdd2081444da3759e513461f56532
-    .config/opencode/agents/pr-verify.md: sha256:f8c0ee018b8a5dffc139746c7acd3665c533458f4fbf4cd5f105a6431086f496
-    .config/opencode/skills/commit/SKILL.md: sha256:fc3bae7a6c61acd90e36b00794901280a10dd757adfa604f17af4cf44b209970
-    .config/opencode/skills/commit/references/issue-footer.md: sha256:d0de99850abd7e584461c3cd562a9d4dd41ebce8e1248a34160cde3d0f0589bb
-    .config/opencode/skills/commit/references/message-examples.md: sha256:798da812f9886b7208bebcef7c427cd1cf5ea1116c0b307cb98fb93eec4e1979
-    .config/opencode/skills/create-github-issues/SKILL.md: sha256:4e5b1a51dd3c75c8b1e0cc6602a6adaa609d2c4112436b44b3b5df9bd3ba0fca
-    .config/opencode/skills/create-github-issues/references/bodies.md: sha256:e3df77183278a9d1760dbe03e0f83cd3f2d90e7e1cb393e7a817c592ee483d0c
-    .config/opencode/skills/create-github-issues/references/change-units.md: sha256:bf091076052add0ee3f864793a4b60a173ca26daa152745a8f59fa6d030301e9
-    .config/opencode/skills/create-github-issues/references/commands.md: sha256:e23ee67625df91020cd2345b8b087de4bd425d4baba365a2ab8447811c71fe7c
-    .config/opencode/skills/create-github-issues/references/question.md: sha256:f0d7abf6b12015327c35946e27f904af1c0cecd725455442ca85a80911842d3a
-    .config/opencode/skills/create-github-issues/references/structure.md: sha256:804e62116a36c4fd92a6e126d68c0cbaf97d49c4b25144e7c2177b0410403fa4
-    .config/opencode/skills/create-github-issues/references/templates.en.md: sha256:215162ef683eb9c6a4784c0c1c9e577b310e312d111c7eb2ae06b8c3752d3732
-    .config/opencode/skills/create-github-issues/references/templates.ja.md: sha256:bb1b49b3b1be521d1709371158b3f96d6adf8e8e1f89d380eaf5e87dd2f72f8e
-    .config/opencode/skills/create-pr/SKILL.md: sha256:af8df8eb40c20338a38bc6051569efaf0d3bfa62474a9ac8fd36d3febd511fe8
-    .config/opencode/skills/create-pr/references/description.md: sha256:f732c996a18c8aa39622851dcf566a33c0392cb0ea3253b449f962d6ee745b3f
-    .config/opencode/skills/create-pr/references/result.md: sha256:a9e52e969a9eee8745d5655c1b5714f3bd99c19f2535c4f40497176afd253eff
-    .config/opencode/skills/create-pr/scripts/create-linked-pr.sh: sha256:11ec31a86e529766fe83134f7c25f0383223290636f88bcf09d364e028b04045
-    .config/opencode/skills/create-pr/scripts/describe.sh: sha256:cc8ab388cf2c94302dccfec182dce31fc24c11a27781fafcb79cf74aaaccb8cf
-    .config/opencode/skills/create-pr/scripts/issue-refs.sh: sha256:18d32c12e45ac35f6cfe171b5a8ad74ed7e766b70ba7f92423bf8312aacd1aaa
-    .config/opencode/skills/create-pr/scripts/lang.sh: sha256:2bce3cda52901d4d50766aa17e347387ae6921005a705d1499a4cc051b5b1217
-    .config/opencode/skills/create-pr/scripts/pr-context.sh: sha256:42c2cf63ecfc176398a75f277b272bed10fa4d9ec570e4f7e24225674a1acc25
-    .config/opencode/skills/create-pr/scripts/test-create-linked-pr.sh: sha256:95a7b59f3cd2a2295ea35554a1632eb1cb116d0907f5ce4420bdc3fe03ac134c
-    .config/opencode/skills/create-pr/scripts/test-describe.bats: sha256:b1696ed1039d7f6ac5393afb3e3c044e4576c89de9ea5513de74c7ac2fd4121f
-    .config/opencode/skills/create-pr/scripts/test-issue-refs.sh: sha256:4a0821c3eb2aef08e8184de14886bb006fabf88bdb533cc0050dfe11dc664a0d
-    .config/opencode/skills/create-pr/scripts/test-lang.sh: sha256:02d29b598f4fe789c4e5cc1f3f3b1ca5cee47255641fe9ae1959900685cde92e
-    .config/opencode/skills/create-pr/scripts/test-pr-context.sh: sha256:11a904bbe5a9d6c1ccb9e5931158fbdad8e3981238f8f28fe0efe85f0400d37b
-    .config/opencode/skills/diagram-conventions/SKILL.md: sha256:a8c193036621ce975d461ca339efd9e2e0cdb3537cfcdda948aed12c7c954713
-    .config/opencode/skills/diagram-conventions/references/class.md: sha256:b0329178fbdd21aaae1111569e649c2c4f6b367064a7ca1d43d3af4fa09cab1b
-    .config/opencode/skills/diagram-conventions/references/component.md: sha256:ce469dec6f5f0391b81fb1949f0b0be00a7a15b5e62b2d284e040adc0514b68e
-    .config/opencode/skills/diagram-conventions/references/er.md: sha256:a1b3a555c8e3ced22573d685c4c949ace18e42566e9a3f2eba8488f8d49843d9
-    .config/opencode/skills/diagram-conventions/references/flowchart.md: sha256:53cf902d8ef0add127b32043d16c678d5c61fa97f959d2ff9f0753deef5699bb
-    .config/opencode/skills/diagram-conventions/references/gantt.md: sha256:2e99653b0ba1dafac288cf38598fc8a3b0c34bd374beaa361b47ef44e4477dab
-    .config/opencode/skills/diagram-conventions/references/sequence.md: sha256:35114d1c5890af13a22ee5cc2ffa77b37db2f2d99452fd1131f03a573613f851
-    .config/opencode/skills/diagram-conventions/references/state.md: sha256:7b257943ff1bc79f3c6170b63f696dfe60d3500d0a5baa4fe8ba5fa747bd9b4b
-    .config/opencode/skills/domain-master/SKILL.md: sha256:edb1d173c3dbe4c276345c5b51ecbc4ddbc092f2ab9bcbdbc018c7827eb38a14
-    .config/opencode/skills/domain-master/references/semantic-review.md: sha256:f8be0914e2c5ecc771dfa5013d400e282803a0940d0236905daed05894ae627c
-    .config/opencode/skills/extreme-compact/SKILL.md: sha256:5d92367fa0535efb8cf4e5e245afc8b141f04aa43c7e00f8dc2802e258dcaa1f
-    .config/opencode/skills/frame-problem/SKILL.md: sha256:7482f3b551d3f42bc3468fb8adcaaf5b17bcd71ca4109f5b12b8fb49a0c0b5f7
-    .config/opencode/skills/frame-problem/references/question-loop.md: sha256:8e432ef20504effa9b92c83674110a3c793f3ddeb551afcf7635be740ce6d4ec
-    .config/opencode/skills/frame-problem/references/template.md: sha256:e7beb1dbc4f13862166550f429c0bbc6d05dbf59f69f80edc672a34c911000ee
-    .config/opencode/skills/implement/SKILL.md: sha256:ee92b359b7a2ea64926f55d5d896e2d88833f7d7acfd7fa4b2acf1de8aa56b3d
-    .config/opencode/skills/implement/references/evidence.md: sha256:eb0ead1907d72fde66d5c25ed97a88f126ac315bca8e8a76926b1c1cb8a8b01f
-    .config/opencode/skills/implement/references/playbooks/behavior-change.md: sha256:d46cd7aca956fa25e7a11b2ff553dbc4f6c6b24c4ba8d53da11e6718070cc17e
-    .config/opencode/skills/implement/references/playbooks/bug-fix.md: sha256:dc76a41c3c08598a84deeff0418ae1c7cdc460f00cdaca2b023b1816369bd7cf
-    .config/opencode/skills/implement/references/playbooks/refactor.md: sha256:26f41e26844874d47f29e3732d9bf9d298fc5b443ccad250e95a71cc5703e63c
-    .config/opencode/skills/implement/references/question.md: sha256:f0d7abf6b12015327c35946e27f904af1c0cecd725455442ca85a80911842d3a
-    .config/opencode/skills/implement/references/self-review.md: sha256:d32140af67f6e16409a66f1ac3ab943844d29c87bc91db71f66af997bcb1f9a2
-    .config/opencode/skills/implement/references/test-policy.md: sha256:519f4e8bcd3da8660676cb72d5574ef1a9930c726eff99f81cfe764333e43982
-    .config/opencode/skills/implement/references/worktree.md: sha256:23a6cfb891e59337fd1dbf242c4bf02c96e4722c47ac0818d4b5278945cad317
-    .config/opencode/skills/implement/scripts/lock.sh: sha256:874e6689c8bc2f91d4e39979d570c679a4f62e688a170a7a2e3041cb580c8510
-    .config/opencode/skills/implement/scripts/self-review.sh: sha256:a1f3d92d0daace4c05e4cdd4783bf2bcec1296f7e091bd74c7b39a77b610325b
-    .config/opencode/skills/implement/scripts/test-lock.bats: sha256:0c50119ff54b552cfa2950d4ee28df3c8bc3988bf804b3023b445ed379e38b5a
-    .config/opencode/skills/implement/scripts/test-self-review.bats: sha256:2a0fd2b0085455f2b0449f58878780b80f3f353454cec9770ba06d82dc92abd2
-    .config/opencode/skills/locate/SKILL.md: sha256:868b3a5f9a3ce80deaa758367bbcd4529c14973f2317bff0da1aa4b53bdafd2c
-    .config/opencode/skills/locate/scripts/locate.sh: sha256:5d933b8bff970e1312f279eafaa1cbb213909ca7475d6f580e25543d76b6a107
-    .config/opencode/skills/locate/scripts/pr-state.sh: sha256:7a959f29beb6df4f0b5386f23b52203456b32dc5eafd39c89ff5231da407fe1a
-    .config/opencode/skills/locate/scripts/test-locate.bats: sha256:c4b6220214de3b88c3209f604128f8481d4f383ab9c172ba998cc0c8732a3a20
-    .config/opencode/skills/locate/scripts/test-pr-state.bats: sha256:3e04d454e06399de32e8f5af61043affebc2189a085abc8940efe3e9c0a8a0c4
-    .config/opencode/skills/manage-design-documents/SKILL.md: sha256:1cbcc1e6038d595012ac4a3fcaee31a545ca1d85623ee34a23c36900084b7644
-    .config/opencode/skills/manage-design-documents/references/adr.md: sha256:d56595684fc701f848f8ad855b1b93e25f9327ae92f77e774474f48ebd1dfee5
-    .config/opencode/skills/manage-design-documents/references/design-doc.md: sha256:6b3ff3bedf5d083776f3ef8fe224b0bbbd04aca502ca989ca0ce4731c17a396f
-    .config/opencode/skills/orchestrate-epic/SKILL.md: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
-    .config/opencode/skills/orchestrate-epic/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-    .config/opencode/skills/orchestrate-epic/scripts/oe: sha256:699ef679d5de0507ae53beaeb5bf30563fe55da4e368f46100fb2bcfbd3b3c23
-    .config/opencode/skills/orchestrate-epic/scripts/oe-bot.sh: sha256:6189be68b4ec5325b77f896901e58ed5c49106ad518647dcdf470195391a6a9f
-    .config/opencode/skills/orchestrate-epic/scripts/oe-brief.sh: sha256:596a31e5ae2e2e6521847ff228408e630ccf9d1bade8765eac725134975a9d8c
-    .config/opencode/skills/orchestrate-epic/scripts/oe-config.sh: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
-    .config/opencode/skills/orchestrate-epic/scripts/oe-hold.sh: sha256:c8c8a30540aea8ae938eae6f123b25dcf25f0222a506d5c98487ebd3f6a53cec
-    .config/opencode/skills/orchestrate-epic/scripts/oe-question.jq: sha256:d70086fdf21be8cccd70526b86fe788de5d98969aad91dfccc4b2e685b72ea19
-    .config/opencode/skills/orchestrate-epic/scripts/oe-question.sh: sha256:12893fc3fe8ea7317d812a9fdd73e20889a07da656e0eefbc3069528541d9777
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready-checks.graphql: sha256:e815c4a17fef50204047a4faef72614bbe88311e080872c8b24bdce736f4ca01
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready-commits.graphql: sha256:aec818f2120d69c7b8c61e8aef201e1e33156fcc6dddddf301babb4dfc5117b8
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready-epic.graphql: sha256:44429b81bfcb987ed7d62a1782c748528ce04e968048bb5e692e03276035c363
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready-head.graphql: sha256:e471a0779b7617e6ad9460f4f9779e35976a86143a04e7511d399dafa58eb705
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready-issue.graphql: sha256:ba6727303a9b3438cefcd677b201828e1157413074a96b6ec961cf958a9c512f
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready.jq: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
-    .config/opencode/skills/orchestrate-epic/scripts/oe-ready.sh: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
-    .config/opencode/skills/orchestrate-epic/scripts/oe-records.jq: sha256:dbfd58f651d1b3eee90e944d62e60c7351a7ef6f64ce7642ce4b4c8d6ac411e8
-    .config/opencode/skills/orchestrate-epic/scripts/oe-start.sh: sha256:0ec1629362c97067ed077e9495df0acf741d0722453c170e99c70d0910fae885
-    .config/opencode/skills/orchestrate-epic/scripts/oe-verdict.sh: sha256:d9faa0de5f6b7ad7f1f7f7f7b1f7787a21c52ed2ed153fe3b29d65f85755c950
-    .config/opencode/skills/orchestrate-epic/scripts/oe-wait.sh: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
-    .config/opencode/skills/orchestrate-epic/scripts/oe-worktree.sh: sha256:931b788704c3a0d8f5f3ae22c1f9d1cc2bde6aa79460b47ebc79ae7007754ecd
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-answer.bats: sha256:802c060ce9d6940ea64784765aa398a6cab3b5583a7cca8c69e7f32789a7ce23
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-bot.bats: sha256:317c8417ed14ec310f3485fd010a7d37f0d1cde8669c6f915c4634f798c59c79
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-brief.bats: sha256:24356bac18cb289d914ff9f483a57770bbeea50f431cdd3ae509d0bc8834be8a
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-hold.bats: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-question.bats: sha256:4f8194e90dc182f99d9878bfc6e246de73717ddc419bd9c0aac71344cc8a02ec
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-ready.bats: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-start.bats: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-verdict.bats: sha256:6102006bd334129f82777d75a6156d5f968f9d4c3801e93e51540a1d65daa114
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-wait.bats: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe-worktree.bats: sha256:59893c4415ac02f07e7a4ea37b3432925cfaad9d0efd914c93a0c81a7373351a
-    .config/opencode/skills/orchestrate-epic/scripts/test-oe.bats: sha256:16e9af472f1793a4b229d3747cb68ff83daceef4414ce56fff07df64a3f90a59
-    .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-gh.sh: sha256:eb179296a4bc102a7b575fdfac70b197369e582bf895365f29ad4884b2c4c088
-    .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq: sha256:a2e729e937cb3b5a23c3f09b8efc79343969790aedb05f33ab25837eb95190f8
-    .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github.jq: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
-    .config/opencode/skills/pick-next/SKILL.md: sha256:10c7125b19a8e90d01da36ce02642624264f0d52f3f716fffd6f64843443eae5
-    .config/opencode/skills/pick-next/scripts/pick-discussions.graphql: sha256:181769731b55397814a7927b0c4f2f7d616721450515726fdde2cd7e4d627b73
-    .config/opencode/skills/pick-next/scripts/pick-issues.graphql: sha256:bf2a0acedde8438f5f9b58c5306fe20d2c43e929b399ef24288271593483121d
-    .config/opencode/skills/pick-next/scripts/pick-prs.graphql: sha256:f6cf46cc76175dd5a9bcbba5c56733ff26b23485d874ae789175dfc82e4b4f50
-    .config/opencode/skills/pick-next/scripts/pick.jq: sha256:bae6e39ec60e30d4b005c04696ec66bc7c192704dd83b6fa0e058ce6d1b8f54a
-    .config/opencode/skills/pick-next/scripts/pick.sh: sha256:8b01ee58d01bc02f636eb447c56d4195abe54932677187d65c43a376e28a2aaf
-    .config/opencode/skills/pick-next/scripts/test-pick.bats: sha256:f4d2019348643133a6d0af30727be47471a1319248185a3dffeddc9a59a4ffae
-    .config/opencode/skills/pr-doc-review-pe/SKILL.md: sha256:ea654d4a90957c855a64cc9d23227a30c7ed7d1d5c4702c08967100a6d1d8478
-    .config/opencode/skills/pr-doc-review-pe/scripts/pr-review-pe-identify-pr.sh: sha256:845dc1c54f113ce9bf1ec1e6f1366398e54f40193965f6d5bf6986458fc3a63b
-    .config/opencode/skills/pr-owner/SKILL.md: sha256:5648434a5e651082229a902df6b689a2aeed1929d3d46e3877d25e4008fe5299
-    .config/opencode/skills/pr-owner/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-    .config/opencode/skills/pr-review-pe/SKILL.md: sha256:dce23e667df87f9aad362dec9c811c6c11998f43a5a6e95988f97951d04fd6bb
-    .config/opencode/skills/pr-review-pe/references/ai-specific-risks.md: sha256:dc842fc0dce7d7636e93724f2e2d9d3fa37d2ff82f1470f9a0651fb7328f2fe2
-    .config/opencode/skills/pr-review-pe/references/existing-pattern-matching.md: sha256:a07ef21da8d1fe50b9eb0116530ba45a184f7d36d2fa8b613c0a2df402b2c8c8
-    .config/opencode/skills/pr-review-pe/references/observability-gap.md: sha256:14512c57e41ab0c1dc8336db2a8482ee34d8d01e3873cfb00c5f94e9481047dd
-    .config/opencode/skills/pr-review-pe/references/specialist-restart.md: sha256:00b59c07ca7fb76588dc2da230abc68fd9cb99b4cc75b266bb156c59198ac228
-    .config/opencode/skills/pr-review-pe/scripts/pr-review-pe-identify-pr.sh: sha256:845dc1c54f113ce9bf1ec1e6f1366398e54f40193965f6d5bf6986458fc3a63b
-    .config/opencode/skills/pr-verify/SKILL.md: sha256:5f01da6c7be59cb108ad8099f7db362a5c62ddb15901b33fb5a7c59f0eef79be
-    .config/opencode/skills/pr-verify/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-    .config/opencode/skills/shakedown/SKILL.md: sha256:81a1a10ac6937d85d2cab78843fd8e62eaabad7af46d945776e787acd06c1d9a
-    .config/opencode/skills/shakedown/references/rebaseline.md: sha256:37fce2e094f91cc001f37c294ee9b51c51528ae631fb00b3bdbd9c3310bf7e3a
-    .config/opencode/skills/shakedown/references/template.md: sha256:e7511e302b1a5913575be280eaba943ccfd3acd73e8835079a1a0afabac264e5
-    .config/opencode/skills/shakedown/references/viewpoints.md: sha256:1076b156e4ee0a4d0b84637b45ff80506ed40e3026d671e92d7a198eeb97a141
-    .config/opencode/skills/skill-cleaner/SKILL.md: sha256:3028fa526dbb5769c8f81dcf2b223a7c0a5d3badddacd551d73604d6afd8161f
-    .config/opencode/skills/steering-audit/SKILL.md: sha256:c5e3cca53cc0fb89ea5412868c2fda1918704a7f885856c448858b34d216d629
-    .config/opencode/skills/steering-audit/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-    .config/opencode/skills/tear-down/SKILL.md: sha256:a9fe728d256eef32bcbb0b47c24a401cbb25b11d837ad80b9ae3b49f0983c293
-    .config/opencode/skills/why-man/SKILL.md: sha256:761ade2d3fd6d54bdd2b3a8cb702689f5f1b0855d93788f1c06b3a9baab3c41b
-  content_hash: sha256:d4b9ebeadc6e61969e532b365338e973b640aa8e0a7e612bfb5d35eb9de6853b
+  content_hash: sha256:b1880038c2efdbd7d0ef7e7bd78a3860fd680107d1ff910c2850f20094cee246
   declared_license: MIT
   native_plugin:
     name: skills
     root: .agents/plugins/skills
-    fingerprint: sha256:7a1adccf3a511552d2ef0c24b55c9b356f1fe917d12eca32b1252e354d9ce9a6
+    fingerprint: sha256:50e64e70c839efcd9b8c4742e9df1b3591e2bb1c7cabbbb3568b6f2b7dbc10af
     marketplace:
       name: apm-u-13f238b3
       path: /Users/nohira/.agents/plugins
@@ -658,7 +514,7 @@ dependencies:
 - repo_url: mizchi/skills
   name: empirical-prompt-tuning
   host: github.com
-  resolved_commit: f9a3069b86a7813c9f39a878667fc811c65b93f1
+  resolved_commit: 333f64154b9466d3f91cc5676c1f63e2d170f4a4
   resolved_ref: main
   version: unknown
   virtual_path: empirical-prompt-tuning
@@ -673,10 +529,6 @@ dependencies:
   - .claude/skills/empirical-prompt-tuning/README.md
   - .claude/skills/empirical-prompt-tuning/SKILL-ja.md
   - .claude/skills/empirical-prompt-tuning/SKILL.md
-  - .config/opencode/skills/empirical-prompt-tuning
-  - .config/opencode/skills/empirical-prompt-tuning/README.md
-  - .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md
-  - .config/opencode/skills/empirical-prompt-tuning/SKILL.md
   deployed_file_hashes:
     .agents/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
     .agents/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
@@ -684,9 +536,6 @@ dependencies:
     .claude/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
     .claude/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
     .claude/skills/empirical-prompt-tuning/SKILL.md: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
-    .config/opencode/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
-    .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
-    .config/opencode/skills/empirical-prompt-tuning/SKILL.md: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
   content_hash: sha256:99e533fa41a7c1e65552a1e66226fccd9e47f029858e6aa604933090fbd7eb3e
 - repo_url: yoshiko-pg/difit
   name: difit
@@ -699,22 +548,25 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/difit
+  - .agents/skills/difit/LICENSE
   - .agents/skills/difit/SKILL.md
   - .agents/skills/difit/agents/openai.yaml
   - .claude/skills/difit
+  - .claude/skills/difit/LICENSE
   - .claude/skills/difit/SKILL.md
   - .claude/skills/difit/agents/openai.yaml
-  - .config/opencode/skills/difit
-  - .config/opencode/skills/difit/SKILL.md
-  - .config/opencode/skills/difit/agents/openai.yaml
   deployed_file_hashes:
+    .agents/skills/difit/LICENSE: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
     .agents/skills/difit/SKILL.md: sha256:1383364baebfc69da8bd3da95356f25eb926de99ec2d9b357c5bdced452a3f93
     .agents/skills/difit/agents/openai.yaml: sha256:305d35f2ee4dda20d4c7fbe1eb18fda366f3e84d9ff84b2111d4faa3a608007f
+    .claude/skills/difit/LICENSE: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
     .claude/skills/difit/SKILL.md: sha256:1383364baebfc69da8bd3da95356f25eb926de99ec2d9b357c5bdced452a3f93
     .claude/skills/difit/agents/openai.yaml: sha256:305d35f2ee4dda20d4c7fbe1eb18fda366f3e84d9ff84b2111d4faa3a608007f
-    .config/opencode/skills/difit/SKILL.md: sha256:1383364baebfc69da8bd3da95356f25eb926de99ec2d9b357c5bdced452a3f93
-    .config/opencode/skills/difit/agents/openai.yaml: sha256:305d35f2ee4dda20d4c7fbe1eb18fda366f3e84d9ff84b2111d4faa3a608007f
   content_hash: sha256:91cbb5401cb00a6a0a0133a1d1fbc6157b634795fac5a92fc0b7aa399e020655
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
 - repo_url: yoshiko-pg/difit
   name: difit-review
   host: github.com
@@ -726,22 +578,25 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/difit-review
+  - .agents/skills/difit-review/LICENSE
   - .agents/skills/difit-review/SKILL.md
   - .agents/skills/difit-review/agents/openai.yaml
   - .claude/skills/difit-review
+  - .claude/skills/difit-review/LICENSE
   - .claude/skills/difit-review/SKILL.md
   - .claude/skills/difit-review/agents/openai.yaml
-  - .config/opencode/skills/difit-review
-  - .config/opencode/skills/difit-review/SKILL.md
-  - .config/opencode/skills/difit-review/agents/openai.yaml
   deployed_file_hashes:
+    .agents/skills/difit-review/LICENSE: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
     .agents/skills/difit-review/SKILL.md: sha256:0b82f030f95046d1df85fa87c16afb6789b85870263732d384bcee489050e876
     .agents/skills/difit-review/agents/openai.yaml: sha256:8436c3a9d6f88c3c2852856f4a1cf4be19ca2f3f44bc5d629d43612ba57ab70b
+    .claude/skills/difit-review/LICENSE: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
     .claude/skills/difit-review/SKILL.md: sha256:0b82f030f95046d1df85fa87c16afb6789b85870263732d384bcee489050e876
     .claude/skills/difit-review/agents/openai.yaml: sha256:8436c3a9d6f88c3c2852856f4a1cf4be19ca2f3f44bc5d629d43612ba57ab70b
-    .config/opencode/skills/difit-review/SKILL.md: sha256:0b82f030f95046d1df85fa87c16afb6789b85870263732d384bcee489050e876
-    .config/opencode/skills/difit-review/agents/openai.yaml: sha256:8436c3a9d6f88c3c2852856f4a1cf4be19ca2f3f44bc5d629d43612ba57ab70b
   content_hash: sha256:74a828a94ba379b38344a9123a58c77e9afb0dafcbcf31e8adc6ac6f0cb12875
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
 deployments:
 - kind: project-relative
   target: claude
@@ -763,6 +618,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/difit-review/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - yoshiko-pg/difit/skills/difit-review
+  active_owner: yoshiko-pg/difit/skills/difit-review
+  content_hash: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
+- kind: project-relative
+  target: claude
   value: .claude/skills/difit-review/SKILL.md
   runtime: null
   scope: user
@@ -779,6 +643,15 @@ deployments:
   - yoshiko-pg/difit/skills/difit-review
   active_owner: yoshiko-pg/difit/skills/difit-review
   content_hash: sha256:8436c3a9d6f88c3c2852856f4a1cf4be19ca2f3f44bc5d629d43612ba57ab70b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/difit/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - yoshiko-pg/difit/skills/difit
+  active_owner: yoshiko-pg/difit/skills/difit
+  content_hash: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
 - kind: project-relative
   target: claude
   value: .claude/skills/difit/SKILL.md
@@ -835,6 +708,60 @@ deployments:
   content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
 - kind: project-relative
   target: claude
+  value: .claude/skills/gh-stack
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gh-stack/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gh-stack/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:909ca0dc20d644f8ce2d1a5e0c266d71aa93d2ecac366e505d14d1e8e45795dd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gh-stack/references/commands.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:f10d076868780913dc5f1ea26333dbdfc91c1a3c41e45fbc6a24fd6cba0b6929
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gh-stack/references/stack-design.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:4a61e3065ce61a5d129a30f5dcbebe73bfde250e34c382277facdc31d2c4e5ce
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gh-stack/references/troubleshooting.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:1a85094e2398f0d28b4e861f2af6e5a81e0553a0f44ddb51eb3dc6585b48e7f3
+- kind: project-relative
+  target: claude
   value: .claude/skills/herdr
   runtime: null
   scope: user
@@ -842,6 +769,15 @@ deployments:
   - herdrdev/herdr/skills/herdr
   active_owner: herdrdev/herdr/skills/herdr
   content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/herdr/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - herdrdev/herdr/skills/herdr
+  active_owner: herdrdev/herdr/skills/herdr
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 - kind: project-relative
   target: claude
   value: .claude/skills/herdr/SKILL.md
@@ -877,7 +813,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:d0de99850abd7e584461c3cd562a9d4dd41ebce8e1248a34160cde3d0f0589bb
+  content_hash: sha256:f934a280ab125407040509cd2095401e6dcae66a1e7dca614d22ce45c6212496
 - kind: project-relative
   target: codex
   value: .agents/skills/commit/references/message-examples.md
@@ -904,7 +840,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:e8d24f6952cdf2a0968006e858e594fb0717ca5921d45382aa662ae89fc24a25
+  content_hash: sha256:b91e3ab76f48efcc7c9b776e8c40cfa54118d8d95a03facd91da2af06cdf1670
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/agents/openai.yaml
@@ -913,7 +849,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:dca190567931a8c88cdafe43e58a6847476bbab3f570ba9e36d4ec0d583c6298
+  content_hash: sha256:37ac1ddf37ecf637c03953dee75c2b73c953cdeacbc1e36068f4b8d5a442da8c
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/evaluation/README.md
@@ -922,7 +858,16 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:777cd1c1697fb33b8653b533c5289e561b42694615eefaee8cdb2c74418f0f97
+  content_hash: sha256:153644b7c703fa754f2baa500b1544ce23c3381b595c947141f089205ce02f5f
+- kind: project-relative
+  target: codex
+  value: .agents/skills/company-interview-prep/evaluation/career-decision.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:478528720cda1e57d133976f84292bb554123ba96c591dcb1d436a59c195ad78
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/evaluation/conversational-questions.md
@@ -931,7 +876,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:60fbdb012362687d2753727f176e2285b7f9540dd9865834acb70646a807ab9f
+  content_hash: sha256:95449f469977d9b6aa7f3f68e61963db187ba2d47aa6e4407c607453ffa00b21
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/evaluation/inputs.md
@@ -943,13 +888,58 @@ deployments:
   content_hash: sha256:7967862a358a01f96466571d0c0a9abbecbf69a4ebed53cb26032da3a375eb96
 - kind: project-relative
   target: codex
+  value: .agents/skills/company-interview-prep/evaluation/link-navigation.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:28e88e027e44090727f73d01722f7f7c5816e51151a6343d7ba80e30e31359dc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/company-interview-prep/evaluation/mutual-fit.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:dea6e111e6641a73a038bd84e95c82250c1ffeb2ea87f3517cac9d5c3c45e2c3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/company-interview-prep/evaluation/pre-read-first-view.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:7cbaddb9baadbaa1b72d723a55d587ba3a8712b2442453b916cfdbda9770559e
+- kind: project-relative
+  target: codex
   value: .agents/skills/company-interview-prep/evaluation/readability.md
   runtime: null
   scope: user
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:f5aa31ec7396b6e3d2a5f3d4c6e60b55d4f96087ddfb522198c4d64c78a4fdf3
+  content_hash: sha256:e68239f54b9eadba79aa1d956fb088f3dc1661da2e35ce70b17b8e0a1350b7a5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/company-interview-prep/evaluation/safety-fixtures.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:92440b0f13a69d333f48a8312ccf4305efff9b3a2acf120b048f851e92ee8125
+- kind: project-relative
+  target: codex
+  value: .agents/skills/company-interview-prep/evaluation/speech-practice.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:c1d39216c8daa8c984eeef5de47aabd756624de688dd1a347a2ba024d0be82bc
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/evaluation/tailor-baseline.md
@@ -967,7 +957,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:1f964ad4b7887eb31ec0245267f9aac04998ce3d23cbf357516ac0e15853fe3d
+  content_hash: sha256:08fcf60dcfe243c006ac31a90c2727119412591ca70f8a28956c53aa2034786b
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/business-understanding.md
@@ -976,7 +966,16 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:df84641767ee0050b4e85b6712c3939ce8d8890eff87a3b4fd75473b33bbfdf4
+  content_hash: sha256:147f305aafcdd8689106d84254bb5e1ae74c19c35ef545576163daae980e8d6a
+- kind: project-relative
+  target: codex
+  value: .agents/skills/company-interview-prep/references/career-decision.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:d959da7fe3536b128131c85522db69da1b8a0ef27cfd04c3b2b0111c5f08d4fb
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/casual-interview-template.md
@@ -985,7 +984,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:fe65b9c09b52871c913a0e7aa08e772c392e59f6579f7131f9018ecce08b237a
+  content_hash: sha256:0d0db6309d28fcc6ccaa2774bca38ff2bf5fb1bd1cb7a4316daba59d487240d2
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/conversational-questions.md
@@ -994,7 +993,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:dffb3c75c0f816a25a409a9e2a14e8e52e0bc0043730a3f8df931be84d04edf4
+  content_hash: sha256:a335369b212fdeff2940edcc7769df28dd634a85a1493c78ca06228177e740a2
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/counterpart-understanding.md
@@ -1003,7 +1002,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:67f298675f5d2be094f7b093a2fb980f966e28e39db3dd246442aed8f5cac767
+  content_hash: sha256:a103c1fddab8dacf36eb61599ba0f557f2a48f3c1a9bc07506378af3bfbfdf52
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/hiring-interview-prep.md
@@ -1012,7 +1011,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:7b6d125aa49f176ac740ceec4ef03a8c9c87140a20fcc1e55149060eb0ad250e
+  content_hash: sha256:30e0a5fe69c01de038f10bbcc7c433fceccfb8e153195b5f58b6ae0ac94d8647
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/interview-review.md
@@ -1021,7 +1020,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:b354fb3ae819fa4038ca4fa6697785ec3e8b8efe03a64fef9c3e59248d4c31a3
+  content_hash: sha256:94ce8309dbad3e2a14bddf4c3e4bd51fd00651c0820105f3a649ed16750f6cc8
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/notion-save.md
@@ -1030,7 +1029,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:e6f4c7b900f926cf0aa5a52e00428e0a6620c716f1af350cd3634339a224ffd9
+  content_hash: sha256:ef2c8e069c9fbff46e59a9619c95adfa7436db071b2700acb3a6ab144b32d340
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/readability.md
@@ -1039,7 +1038,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:c9394ac263f8a59fea36890f9fb789e95eb20fc7415e13f891bf8a5808398884
+  content_hash: sha256:019db838a884b6054f082d63d56be7d217c357f015825e76a0fc490d61dd6ceb
 - kind: project-relative
   target: codex
   value: .agents/skills/company-interview-prep/references/side-gig.md
@@ -1066,7 +1065,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:4e5b1a51dd3c75c8b1e0cc6602a6adaa609d2c4112436b44b3b5df9bd3ba0fca
+  content_hash: sha256:8b177c8aa9b14f250a5c9c499590e5606a66af1c8a0784eb7b7d5d4d1f418c4f
 - kind: project-relative
   target: codex
   value: .agents/skills/create-github-issues/references/bodies.md
@@ -1075,7 +1074,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:e3df77183278a9d1760dbe03e0f83cd3f2d90e7e1cb393e7a817c592ee483d0c
+  content_hash: sha256:43e7f08e5598210a1256835f2b588d61eddfdefc56c9efaccaf49b91dcd62e7e
 - kind: project-relative
   target: codex
   value: .agents/skills/create-github-issues/references/change-units.md
@@ -1093,7 +1092,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:e23ee67625df91020cd2345b8b087de4bd425d4baba365a2ab8447811c71fe7c
+  content_hash: sha256:1004b23779c90f1f1e0e68b4c2831e527949213d211b3d052b1e0e8cf7eb7067
 - kind: project-relative
   target: codex
   value: .agents/skills/create-github-issues/references/question.md
@@ -1111,25 +1110,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:804e62116a36c4fd92a6e126d68c0cbaf97d49c4b25144e7c2177b0410403fa4
+  content_hash: sha256:c2610f0b53fb38fe4c181f8454aa25d6516c6c6dbfed320db13bf903137b7c83
 - kind: project-relative
   target: codex
-  value: .agents/skills/create-github-issues/references/templates.en.md
+  value: .agents/skills/create-github-issues/references/templates.md
   runtime: null
   scope: user
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:215162ef683eb9c6a4784c0c1c9e577b310e312d111c7eb2ae06b8c3752d3732
-- kind: project-relative
-  target: codex
-  value: .agents/skills/create-github-issues/references/templates.ja.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:bb1b49b3b1be521d1709371158b3f96d6adf8e8e1f89d380eaf5e87dd2f72f8e
+  content_hash: sha256:a738ee58b1150ccb3fd36527394de117497b81b1fc4efb189c0dfb225f2f4e03
 - kind: project-relative
   target: codex
   value: .agents/skills/create-pr
@@ -1147,7 +1137,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:af8df8eb40c20338a38bc6051569efaf0d3bfa62474a9ac8fd36d3febd511fe8
+  content_hash: sha256:1111cf182f2a2c86f97ce4bb3838b43747976fd2f4dec6a4d4c48f69bdbc59dd
 - kind: project-relative
   target: codex
   value: .agents/skills/create-pr/references/description.md
@@ -1156,7 +1146,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:f732c996a18c8aa39622851dcf566a33c0392cb0ea3253b449f962d6ee745b3f
+  content_hash: sha256:a7a833bf79614602112bb55beeb2cfe2afd1d68bacf64cffe19d8a3d7bb2d94a
 - kind: project-relative
   target: codex
   value: .agents/skills/create-pr/references/result.md
@@ -1165,7 +1155,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:a9e52e969a9eee8745d5655c1b5714f3bd99c19f2535c4f40497176afd253eff
+  content_hash: sha256:4a659fc8cc290e59faa8d4a806dd8de1f2f9b44beffd506377ac68268e9a5820
 - kind: project-relative
   target: codex
   value: .agents/skills/create-pr/scripts/create-linked-pr.sh
@@ -1174,7 +1164,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:11ec31a86e529766fe83134f7c25f0383223290636f88bcf09d364e028b04045
+  content_hash: sha256:d97daa37e426e9584aa574bdc491805f37e3f5342ee3517ffba434e966a209c3
 - kind: project-relative
   target: codex
   value: .agents/skills/create-pr/scripts/describe.sh
@@ -1183,7 +1173,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:cc8ab388cf2c94302dccfec182dce31fc24c11a27781fafcb79cf74aaaccb8cf
+  content_hash: sha256:fadb47c0d7e26565dd209a2b749b6eba42bb80116637fad3013e105b2642186c
 - kind: project-relative
   target: codex
   value: .agents/skills/create-pr/scripts/issue-refs.sh
@@ -1213,13 +1203,22 @@ deployments:
   content_hash: sha256:42c2cf63ecfc176398a75f277b272bed10fa4d9ec570e4f7e24225674a1acc25
 - kind: project-relative
   target: codex
-  value: .agents/skills/create-pr/scripts/test-create-linked-pr.sh
+  value: .agents/skills/create-pr/scripts/test-create-linked-pr-review.bats
   runtime: null
   scope: user
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:95a7b59f3cd2a2295ea35554a1632eb1cb116d0907f5ce4420bdc3fe03ac134c
+  content_hash: sha256:4a1127e46fc213d3e41e55a9222398dc4ffd9a5ce852aa01df51e2de5d4188f7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/create-pr/scripts/test-create-linked-pr.bats
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:8e31da24b5541603da3efe8cdffbb9aa6ab9398a188d1e4e30c216f059a7d36a
 - kind: project-relative
   target: codex
   value: .agents/skills/create-pr/scripts/test-describe.bats
@@ -1228,34 +1227,43 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:b1696ed1039d7f6ac5393afb3e3c044e4576c89de9ea5513de74c7ac2fd4121f
+  content_hash: sha256:dfc526f1b8f7c7d6de917b28bb823ab08a8ad2de801d1cb107f9a5ee3109a435
 - kind: project-relative
   target: codex
-  value: .agents/skills/create-pr/scripts/test-issue-refs.sh
+  value: .agents/skills/create-pr/scripts/test-issue-refs.bats
   runtime: null
   scope: user
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:4a0821c3eb2aef08e8184de14886bb006fabf88bdb533cc0050dfe11dc664a0d
+  content_hash: sha256:531a1b80a96b081561d0c8a941d1c62dad9ec13b7aa139f901f511eb934c4e7a
 - kind: project-relative
   target: codex
-  value: .agents/skills/create-pr/scripts/test-lang.sh
+  value: .agents/skills/create-pr/scripts/test-lang.bats
   runtime: null
   scope: user
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:02d29b598f4fe789c4e5cc1f3f3b1ca5cee47255641fe9ae1959900685cde92e
+  content_hash: sha256:61017e28caf0011c6cbcb4947ee69688cf0108be6a87b0838deb553afc15c36c
 - kind: project-relative
   target: codex
-  value: .agents/skills/create-pr/scripts/test-pr-context.sh
+  value: .agents/skills/create-pr/scripts/test-pr-context.bats
   runtime: null
   scope: user
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:11a904bbe5a9d6c1ccb9e5931158fbdad8e3981238f8f28fe0efe85f0400d37b
+  content_hash: sha256:8c77254ce327150fc2071916f06b977f36cd446b03e7fa31b9713515fa0acee6
+- kind: project-relative
+  target: codex
+  value: .agents/skills/create-pr/scripts/test-title-quoting.bats
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:55c3ed682d9e1f13caf81aca93927427ea651efd71980efda6e79c0a1bee5919
 - kind: project-relative
   target: codex
   value: .agents/skills/diagram-conventions
@@ -1357,6 +1365,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/difit-review/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - yoshiko-pg/difit/skills/difit-review
+  active_owner: yoshiko-pg/difit/skills/difit-review
+  content_hash: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
+- kind: project-relative
+  target: codex
   value: .agents/skills/difit-review/SKILL.md
   runtime: null
   scope: user
@@ -1373,6 +1390,15 @@ deployments:
   - yoshiko-pg/difit/skills/difit-review
   active_owner: yoshiko-pg/difit/skills/difit-review
   content_hash: sha256:8436c3a9d6f88c3c2852856f4a1cf4be19ca2f3f44bc5d629d43612ba57ab70b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/difit/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - yoshiko-pg/difit/skills/difit
+  active_owner: yoshiko-pg/difit/skills/difit
+  content_hash: sha256:87efa07e66b988e031aac0639b84340a7c49f3753f7fcdec8cdda12cdd56400c
 - kind: project-relative
   target: codex
   value: .agents/skills/difit/SKILL.md
@@ -1510,6 +1536,60 @@ deployments:
   content_hash: sha256:e7beb1dbc4f13862166550f429c0bbc6d05dbf59f69f80edc672a34c911000ee
 - kind: project-relative
   target: codex
+  value: .agents/skills/gh-stack
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gh-stack/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gh-stack/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:909ca0dc20d644f8ce2d1a5e0c266d71aa93d2ecac366e505d14d1e8e45795dd
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gh-stack/references/commands.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:f10d076868780913dc5f1ea26333dbdfc91c1a3c41e45fbc6a24fd6cba0b6929
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gh-stack/references/stack-design.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:4a61e3065ce61a5d129a30f5dcbebe73bfde250e34c382277facdc31d2c4e5ce
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gh-stack/references/troubleshooting.md
+  runtime: null
+  scope: user
+  owners:
+  - github/gh-stack/skills/gh-stack
+  active_owner: github/gh-stack/skills/gh-stack
+  content_hash: sha256:1a85094e2398f0d28b4e861f2af6e5a81e0553a0f44ddb51eb3dc6585b48e7f3
+- kind: project-relative
+  target: codex
   value: .agents/skills/herdr
   runtime: null
   scope: user
@@ -1517,6 +1597,15 @@ deployments:
   - herdrdev/herdr/skills/herdr
   active_owner: herdrdev/herdr/skills/herdr
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/herdr/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - herdrdev/herdr/skills/herdr
+  active_owner: herdrdev/herdr/skills/herdr
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 - kind: project-relative
   target: codex
   value: .agents/skills/herdr/SKILL.md
@@ -1552,7 +1641,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:eb0ead1907d72fde66d5c25ed97a88f126ac315bca8e8a76926b1c1cb8a8b01f
+  content_hash: sha256:376917b00031935a4dbea39ed93f955378f75271800e057599c690ad32e08821
 - kind: project-relative
   target: codex
   value: .agents/skills/implement/references/playbooks/behavior-change.md
@@ -1624,7 +1713,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:874e6689c8bc2f91d4e39979d570c679a4f62e688a170a7a2e3041cb580c8510
+  content_hash: sha256:3005b56041c0a1618a6b6119437c23830f1d16a646d3c1406fe142d81fe98d81
 - kind: project-relative
   target: codex
   value: .agents/skills/implement/scripts/self-review.sh
@@ -1642,7 +1731,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0c50119ff54b552cfa2950d4ee28df3c8bc3988bf804b3023b445ed379e38b5a
+  content_hash: sha256:93d800c69949f9970bc4b18d44498cf88995e8feb32e56a0593b08caa488bdd6
 - kind: project-relative
   target: codex
   value: .agents/skills/implement/scripts/test-self-review.bats
@@ -1652,6 +1741,51 @@ deployments:
   - maro114510/skills
   active_owner: maro114510/skills
   content_hash: sha256:2a0fd2b0085455f2b0449f58878780b80f3f353454cec9770ba06d82dc92abd2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-scheduling
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-scheduling/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:53e8e59df8d6e8fee04aeca42fd4866fcc6cd04f03dabfa38bdda9e8112cc396
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-scheduling/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:45a5d277fe12342681a5c7d53ff117373f67ae6c1325ca293451aa81999a1bb8
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-scheduling/references/executor-brief.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:c93946ae9e6b47187356ad0cd083b32002e5c4d80a9dd85888ff6636eb033758
+- kind: project-relative
+  target: codex
+  value: .agents/skills/interview-scheduling/references/reply-conventions.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/private-skills
+  active_owner: maro114510/private-skills
+  content_hash: sha256:34f5c5b8f6538e1892e2f7bca8ba2238c133da4335ef58f56e20d78992d93c28
 - kind: project-relative
   target: codex
   value: .agents/skills/interview-transcript
@@ -1669,7 +1803,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:74d5d693dfb7f74055c889cf5b258fd5cda2e5c7492885e154f81f6c8d5ac8eb
+  content_hash: sha256:0ee4b516f21a6b6ae8d075e6b72fe44fef16387f2adb5c09ec4205c34868693b
 - kind: project-relative
   target: codex
   value: .agents/skills/interview-transcript/agents/openai.yaml
@@ -1687,7 +1821,7 @@ deployments:
   owners:
   - maro114510/private-skills
   active_owner: maro114510/private-skills
-  content_hash: sha256:9d858979b1ebe37d929b616994e366b402485aa31c8e8f9ebd9843db2f84f8b8
+  content_hash: sha256:a6b347911560344e741fad4b8457876ac3eacbe61aca5a8f080ce3ff1bb4d99b
 - kind: project-relative
   target: codex
   value: .agents/skills/locate
@@ -1744,6 +1878,105 @@ deployments:
   content_hash: sha256:3e04d454e06399de32e8f5af61043affebc2189a085abc8940efe3e9c0a8a0c4
 - kind: project-relative
   target: codex
+  value: .agents/skills/logistics-master
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:06d9e9c0703a2fcf598bd1322ed5fd8759ac65ca022e8681b5f33e288dba8722
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/carriers-delivery.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:ec11c0b7dc788900a84b658f38b33b8be93806a2e3bd1c8a3016140d165da572
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/contract-liability.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:12ceec6206b84eb9562c4111d8c4c2a1bc140b37963535c171b6a1bdbf55e2a7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/goods-regulation.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:50be422f63c81ecbebf090e4d4f7996299517b5542522e729d381c6736e0d6bf
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/money-ownership.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:6f700962e681d9272f3761e4cc03750892fb6e27c0dd50010ee770422ea53dff
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/platforms-providers.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:a3d4a23ee7a4959cf66974ea817325050a2a4f1bd406b9381fec9f3c6faff5dc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/questions.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:0a0c1c6679c6c3d199f00321b201261e47b3752726cb3736db0092db87ca92e9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/shipper-duties.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:3a8297c0f2cf8fbb84eac5fd15406870c66434ebc11e6b2d0e3c047c9ca47c73
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/standards-identification.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:342c0436ac606adf1b8a8b90b0fc6fe1723bb48fed84205bfe43b4af3ecd2602
+- kind: project-relative
+  target: codex
+  value: .agents/skills/logistics-master/references/warehouse-operations.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:8be71b75a25b625c886776a99efc6ed96f5c471fd93dd6b2d1d8a8da967a3bb0
+- kind: project-relative
+  target: codex
   value: .agents/skills/manage-design-documents
   runtime: null
   scope: user
@@ -1795,7 +2028,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
+  content_hash: sha256:2d361e781de98c85656a7cfd14c78f5b9427c7fd61da3e9f9993cbc7cebe3f54
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/agents/openai.yaml
@@ -1813,7 +2046,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:699ef679d5de0507ae53beaeb5bf30563fe55da4e368f46100fb2bcfbd3b3c23
+  content_hash: sha256:caf0d406735ba3053cf1abce77a4f12bd86ea84c3e89c7e74689512672f2ccd3
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-bot.sh
@@ -1822,7 +2055,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:6189be68b4ec5325b77f896901e58ed5c49106ad518647dcdf470195391a6a9f
+  content_hash: sha256:29a50db760934c3c62f42b6bc19ed5621e3090bc65a6161b62c8177a05f7c3d6
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-brief.sh
@@ -1840,7 +2073,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
+  content_hash: sha256:8e494c69e208e37bd61cc9a1966d06c790b9fdefd25f23074245cebdf4f7a9d1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/oe-end.sh
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:f063d3ee46d4e73d418a3e1da3c3c0666fb27a356112aca2020c04165fb7ff3c
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-hold.sh
@@ -1849,7 +2091,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:c8c8a30540aea8ae938eae6f123b25dcf25f0222a506d5c98487ebd3f6a53cec
+  content_hash: sha256:90112bed46330c0795ec90d7003439ecc5d6c226c1eb5f4e06a357d1ae6210dc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/oe-marker.jq
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:5b975842604d0bae238d9219fe903215f631dc9c54827d62a3cabefac33cd374
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-question.jq
@@ -1858,7 +2109,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:d70086fdf21be8cccd70526b86fe788de5d98969aad91dfccc4b2e685b72ea19
+  content_hash: sha256:c1cee34b07ffcd2796934b270a6c2a99f4145a0d770f50f5ede81bc5cd8c2641
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-question.sh
@@ -1867,7 +2118,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:12893fc3fe8ea7317d812a9fdd73e20889a07da656e0eefbc3069528541d9777
+  content_hash: sha256:6af7f8221793374d21ff839c4513eb78c83de04c5c15b1c5622bb291628b4c08
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-ready-checks.graphql
@@ -1903,7 +2154,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:e471a0779b7617e6ad9460f4f9779e35976a86143a04e7511d399dafa58eb705
+  content_hash: sha256:8575a794cb73b1f16383d79d141d016d3a47251b80c892054422cbee3206cf9f
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-ready-issue.graphql
@@ -1912,7 +2163,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:ba6727303a9b3438cefcd677b201828e1157413074a96b6ec961cf958a9c512f
+  content_hash: sha256:45ef19baf5f29a0f30752d9c7f370e240b2c88b57fffe4f58d8d35f2311fc7b0
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-ready.jq
@@ -1921,7 +2172,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
+  content_hash: sha256:ce01403ca7b034a94bc0ab74d216f7f26113be6dab3cb8e26c452f5253b8af9a
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-ready.sh
@@ -1930,7 +2181,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
+  content_hash: sha256:f34848b9aecbdff9ea45d709a68d5d83618b3c7ffba19ccb797eeec119cdbcc2
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-records.jq
@@ -1939,7 +2190,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:dbfd58f651d1b3eee90e944d62e60c7351a7ef6f64ce7642ce4b4c8d6ac411e8
+  content_hash: sha256:a5d00a88e640db7d65dde275f8730a9f10715b026b8b3aa294531aa2cbc0a81f
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-start.sh
@@ -1948,7 +2199,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0ec1629362c97067ed077e9495df0acf741d0722453c170e99c70d0910fae885
+  content_hash: sha256:22729743b23367403bc92afea06b333f4be92032e9e6d0f85542959a9d695c06
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-verdict.sh
@@ -1957,7 +2208,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:d9faa0de5f6b7ad7f1f7f7f7b1f7787a21c52ed2ed153fe3b29d65f85755c950
+  content_hash: sha256:b01e2541b9a9a105176d4f7fc37f91f36127e77d55212ad5b3a54142304a955c
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-wait.sh
@@ -1966,7 +2217,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
+  content_hash: sha256:dd3242ce571017b822f76f80d6d289bb174cefd3ad7f2163c7e0cefea5ef77ee
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/oe-watch.sh
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:c5e7c7965ebd8683cbed56ec999a0463d324723834426905c526df095e618386
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/oe-worktree.sh
@@ -1975,7 +2235,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:931b788704c3a0d8f5f3ae22c1f9d1cc2bde6aa79460b47ebc79ae7007754ecd
+  content_hash: sha256:cbc29eeaca1c17bc57059c8a9de1035cf9e90bc375aa620334c1f93e8f73be2a
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-answer.bats
@@ -1984,7 +2244,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:802c060ce9d6940ea64784765aa398a6cab3b5583a7cca8c69e7f32789a7ce23
+  content_hash: sha256:508895a7b4723eccd329506ebf09d14ec1894485d74a6f9fdb448c3df5219d03
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-bot.bats
@@ -1993,7 +2253,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:317c8417ed14ec310f3485fd010a7d37f0d1cde8669c6f915c4634f798c59c79
+  content_hash: sha256:c20769819db0f191f538bca80b9aeac6a19b190e595560ef4043b771a4c52726
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-brief.bats
@@ -2002,7 +2262,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:24356bac18cb289d914ff9f483a57770bbeea50f431cdd3ae509d0bc8834be8a
+  content_hash: sha256:d273558c847ef84f180cf13bbdacd73771dca233cbda8b48cee5e82782496a23
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/test-oe-end.bats
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:550f6860176e392b4efd6b834d82785b431e8285da0d66ef38b744065570bef7
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-hold.bats
@@ -2011,7 +2280,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
+  content_hash: sha256:034d7f84c69acaa69c2ce569458147379c51109a3509b65e2b2603e8050ba9c1
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-question.bats
@@ -2020,7 +2289,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:4f8194e90dc182f99d9878bfc6e246de73717ddc419bd9c0aac71344cc8a02ec
+  content_hash: sha256:46d632a9dcd3641ede9e9ee992937f085bad984ea4f6c539586b454f50be0f6e
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-ready.bats
@@ -2029,7 +2298,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
+  content_hash: sha256:a10ead1e704407c2e107741f940489f1ffaee92927b5b5818f13482d2b1b60a0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/test-oe-request.bats
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:d9139b713d66f7ad9e1211257d1321a0c8b282d46e214b04e32e943bb95b8e93
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-start.bats
@@ -2038,7 +2316,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
+  content_hash: sha256:ed57f1ef69dafb03e6501d0ee66c2eac7e4a1f52e9c9511f6eb3a63c0cc8c58f
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-verdict.bats
@@ -2047,7 +2325,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:6102006bd334129f82777d75a6156d5f968f9d4c3801e93e51540a1d65daa114
+  content_hash: sha256:d439bf19253a5472f47f706e982e3f5c5fd75f6934ae8cc5989de8a819e4b8da
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-wait.bats
@@ -2056,7 +2334,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
+  content_hash: sha256:03998e9c8897fc94900cd5f48396ef1c74d8d5017842353d103ee14a539c2840
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/test-oe-watch.bats
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:1c708706a7be5febc5efdf28dd48abfe5921b59dda72f4a91ad1824dc6752a8a
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe-worktree.bats
@@ -2065,7 +2352,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:59893c4415ac02f07e7a4ea37b3432925cfaad9d0efd914c93a0c81a7373351a
+  content_hash: sha256:2b91feb713a45a8da78f73b6e68d54ea9ddec038df11436d18d1714a52a5a227
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/test-oe.bats
@@ -2074,7 +2361,16 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:16e9af472f1793a4b229d3747cb68ff83daceef4414ce56fff07df64a3f90a59
+  content_hash: sha256:fbfd9daf8a70a3f19b66a4c9efd6db57922d60406aaafc4b8edd28f604ada171
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/testdata/fake-agent.sh
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:50e485727474cdc138d53f7e5522780eb26f8938c78c95086cf5531358246f6f
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/testdata/fake-gh.sh
@@ -2083,7 +2379,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:eb179296a4bc102a7b575fdfac70b197369e582bf895365f29ad4884b2c4c088
+  content_hash: sha256:e2549062fdb6d496c6d54ca9d0a806672e6323bb9fa8119c676cbba51f583441
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq
@@ -2092,7 +2388,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:a2e729e937cb3b5a23c3f09b8efc79343969790aedb05f33ab25837eb95190f8
+  content_hash: sha256:f95dce9eea26b7e7e0b89dec88d204b5f306ade735f58e0d3295de2ab65a8ab3
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrate-epic/scripts/testdata/fake-github.jq
@@ -2101,7 +2397,133 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
+  content_hash: sha256:9cfa235ebbfb3a32d779289c640f69976e6d15009b0c49e101e4534c45c5b9c8
+- kind: project-relative
+  target: codex
+  value: .agents/skills/orchestrate-epic/scripts/testdata/watch-helpers.bash
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:659a9e42b733de0d6dae7ae07257bf21ea9f0500518ab407c3588c37fafe0c0c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:51a5196353e3a7af816e387bfb47b44b27e75159dce1c61e81e142ee673015ee
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/card-data-security.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:5aa65db69e339fadf78d5d85ffb745f059fcbc09ca3573c4ca8ae00afe4824c2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/consumer-terms.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:9492437aa9f6b55e08a7fd3ba04b5ad1bb35d26153902db200a1fac46a3c6e58
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/disputes-fraud.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:abae415041bcb484b715eb0ad18dd8f38f102a0431fc49fa8b632e7d70dab5c5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/funds-regulation.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:42a6f87ee41bcae0d85e4ded88779a77efcd9979abbf3aa4a4c84ad7278e1073
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/merchant-duties.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:18850fed7ed7e8d6894f5f1df1eea969cd83bba5cdef0bfce7257beac96d7cf7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/money-accounting.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:8d0acca67ff8b4be1f2e0dbe9fa9cce69252e2d08bb5095f7d4e9adf21288d10
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/payment-methods.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:8e39fdd8a3e71867c0a90b39e670089db358b09e5626e49c8826b1908385aa71
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/psp-providers.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:9f9a73abc11b85affdfa5640ad14591dfe9579084d058c038ab2f6016f3d088b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/questions.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:27fc6e381966f1f945e5be99a9bad34a1b6c6d50e2b66e432934a29a1edd97dc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/scheme-rules.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:5968104c36c7db6f9b19e0fbdd27f90051051a5a227f585bc00ee3aebfc5b362
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payments-master/references/watch.md
+  runtime: null
+  scope: user
+  owners:
+  - maro114510/skills
+  active_owner: maro114510/skills
+  content_hash: sha256:30fbcc281d7ec23814173df2157307e975d544df3f6301f9bf3e4e78897f20cb
 - kind: project-relative
   target: codex
   value: .agents/skills/pick-next
@@ -2164,7 +2586,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:8b01ee58d01bc02f636eb447c56d4195abe54932677187d65c43a376e28a2aaf
+  content_hash: sha256:9a331014f6a6f56a568ec2d1c0f8c840ad312b2cc40d67323023667d4e1c1a5c
 - kind: project-relative
   target: codex
   value: .agents/skills/pick-next/scripts/test-pick.bats
@@ -2173,7 +2595,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:f4d2019348643133a6d0af30727be47471a1319248185a3dffeddc9a59a4ffae
+  content_hash: sha256:26df53cfb650071a3be99513df3fd5677a08b5a82fe7b5805c44448193c37486
 - kind: project-relative
   target: codex
   value: .agents/skills/pr-doc-review-pe
@@ -2218,7 +2640,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:5648434a5e651082229a902df6b689a2aeed1929d3d46e3877d25e4008fe5299
+  content_hash: sha256:3927b0fc6c45db2b410f201e0b05ca211124e658b92bccf09c32d1df6cccd128
 - kind: project-relative
   target: codex
   value: .agents/skills/pr-owner/agents/openai.yaml
@@ -2245,7 +2667,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:dce23e667df87f9aad362dec9c811c6c11998f43a5a6e95988f97951d04fd6bb
+  content_hash: sha256:82a27ae59682a3fe621ea24bd458de234e8f972a0860466f225dbb50157f635b
 - kind: project-relative
   target: codex
   value: .agents/skills/pr-review-pe/references/ai-specific-risks.md
@@ -2263,7 +2685,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:a07ef21da8d1fe50b9eb0116530ba45a184f7d36d2fa8b613c0a2df402b2c8c8
+  content_hash: sha256:61a548e62ba0bcee6f3aeae9652d8a9a8f71768099a5bcce155494473a93adec
 - kind: project-relative
   target: codex
   value: .agents/skills/pr-review-pe/references/observability-gap.md
@@ -2308,7 +2730,7 @@ deployments:
   owners:
   - maro114510/skills
   active_owner: maro114510/skills
-  content_hash: sha256:5f01da6c7be59cb108ad8099f7db362a5c62ddb15901b33fb5a7c59f0eef79be
+  content_hash: sha256:1e136c4707766099c9f765a6eb2dea198013260d927eb0ea044d2ff993cb5d67
 - kind: project-relative
   target: codex
   value: .agents/skills/pr-verify/agents/openai.yaml
@@ -2465,1437 +2887,6 @@ deployments:
 - kind: project-relative
   target: codex
   value: .agents/skills/why-man/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:761ade2d3fd6d54bdd2b3a8cb702689f5f1b0855d93788f1c06b3a9baab3c41b
-- kind: project-relative
-  target: codex
-  value: .codex/agents/pr-owner.toml
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:b80aad0a77e8385821dd09dbea47939a7879d4e6a4c2ee46ae963bdaec14529a
-- kind: project-relative
-  target: codex
-  value: .codex/agents/pr-verify.toml
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:14a3708c123768e91db120b8735f97749e9cc9ec5642188b746c443f5189a4cf
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/agents/pr-owner.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:aaccc50f4557632fc4a441bdd96b2a4855acdd2081444da3759e513461f56532
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/agents/pr-verify.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f8c0ee018b8a5dffc139746c7acd3665c533458f4fbf4cd5f105a6431086f496
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/commit
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/commit/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:fc3bae7a6c61acd90e36b00794901280a10dd757adfa604f17af4cf44b209970
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/commit/references/issue-footer.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:d0de99850abd7e584461c3cd562a9d4dd41ebce8e1248a34160cde3d0f0589bb
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/commit/references/message-examples.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:798da812f9886b7208bebcef7c427cd1cf5ea1116c0b307cb98fb93eec4e1979
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:4e5b1a51dd3c75c8b1e0cc6602a6adaa609d2c4112436b44b3b5df9bd3ba0fca
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/references/bodies.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:e3df77183278a9d1760dbe03e0f83cd3f2d90e7e1cb393e7a817c592ee483d0c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/references/change-units.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:bf091076052add0ee3f864793a4b60a173ca26daa152745a8f59fa6d030301e9
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/references/commands.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:e23ee67625df91020cd2345b8b087de4bd425d4baba365a2ab8447811c71fe7c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/references/question.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f0d7abf6b12015327c35946e27f904af1c0cecd725455442ca85a80911842d3a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/references/structure.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:804e62116a36c4fd92a6e126d68c0cbaf97d49c4b25144e7c2177b0410403fa4
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/references/templates.en.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:215162ef683eb9c6a4784c0c1c9e577b310e312d111c7eb2ae06b8c3752d3732
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-github-issues/references/templates.ja.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:bb1b49b3b1be521d1709371158b3f96d6adf8e8e1f89d380eaf5e87dd2f72f8e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:af8df8eb40c20338a38bc6051569efaf0d3bfa62474a9ac8fd36d3febd511fe8
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/references/description.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f732c996a18c8aa39622851dcf566a33c0392cb0ea3253b449f962d6ee745b3f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/references/result.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a9e52e969a9eee8745d5655c1b5714f3bd99c19f2535c4f40497176afd253eff
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/create-linked-pr.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:11ec31a86e529766fe83134f7c25f0383223290636f88bcf09d364e028b04045
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/describe.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:cc8ab388cf2c94302dccfec182dce31fc24c11a27781fafcb79cf74aaaccb8cf
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/issue-refs.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:18d32c12e45ac35f6cfe171b5a8ad74ed7e766b70ba7f92423bf8312aacd1aaa
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/lang.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:2bce3cda52901d4d50766aa17e347387ae6921005a705d1499a4cc051b5b1217
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/pr-context.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:42c2cf63ecfc176398a75f277b272bed10fa4d9ec570e4f7e24225674a1acc25
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/test-create-linked-pr.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:95a7b59f3cd2a2295ea35554a1632eb1cb116d0907f5ce4420bdc3fe03ac134c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/test-describe.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:b1696ed1039d7f6ac5393afb3e3c044e4576c89de9ea5513de74c7ac2fd4121f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/test-issue-refs.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:4a0821c3eb2aef08e8184de14886bb006fabf88bdb533cc0050dfe11dc664a0d
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/test-lang.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:02d29b598f4fe789c4e5cc1f3f3b1ca5cee47255641fe9ae1959900685cde92e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/create-pr/scripts/test-pr-context.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:11a904bbe5a9d6c1ccb9e5931158fbdad8e3981238f8f28fe0efe85f0400d37b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a8c193036621ce975d461ca339efd9e2e0cdb3537cfcdda948aed12c7c954713
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/references/class.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:b0329178fbdd21aaae1111569e649c2c4f6b367064a7ca1d43d3af4fa09cab1b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/references/component.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:ce469dec6f5f0391b81fb1949f0b0be00a7a15b5e62b2d284e040adc0514b68e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/references/er.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a1b3a555c8e3ced22573d685c4c949ace18e42566e9a3f2eba8488f8d49843d9
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/references/flowchart.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:53cf902d8ef0add127b32043d16c678d5c61fa97f959d2ff9f0753deef5699bb
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/references/gantt.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:2e99653b0ba1dafac288cf38598fc8a3b0c34bd374beaa361b47ef44e4477dab
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/references/sequence.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:35114d1c5890af13a22ee5cc2ffa77b37db2f2d99452fd1131f03a573613f851
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/diagram-conventions/references/state.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:7b257943ff1bc79f3c6170b63f696dfe60d3500d0a5baa4fe8ba5fa747bd9b4b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/difit
-  runtime: null
-  scope: user
-  owners:
-  - yoshiko-pg/difit/skills/difit
-  active_owner: yoshiko-pg/difit/skills/difit
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/difit-review
-  runtime: null
-  scope: user
-  owners:
-  - yoshiko-pg/difit/skills/difit-review
-  active_owner: yoshiko-pg/difit/skills/difit-review
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/difit-review/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - yoshiko-pg/difit/skills/difit-review
-  active_owner: yoshiko-pg/difit/skills/difit-review
-  content_hash: sha256:0b82f030f95046d1df85fa87c16afb6789b85870263732d384bcee489050e876
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/difit-review/agents/openai.yaml
-  runtime: null
-  scope: user
-  owners:
-  - yoshiko-pg/difit/skills/difit-review
-  active_owner: yoshiko-pg/difit/skills/difit-review
-  content_hash: sha256:8436c3a9d6f88c3c2852856f4a1cf4be19ca2f3f44bc5d629d43612ba57ab70b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/difit/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - yoshiko-pg/difit/skills/difit
-  active_owner: yoshiko-pg/difit/skills/difit
-  content_hash: sha256:1383364baebfc69da8bd3da95356f25eb926de99ec2d9b357c5bdced452a3f93
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/difit/agents/openai.yaml
-  runtime: null
-  scope: user
-  owners:
-  - yoshiko-pg/difit/skills/difit
-  active_owner: yoshiko-pg/difit/skills/difit
-  content_hash: sha256:305d35f2ee4dda20d4c7fbe1eb18fda366f3e84d9ff84b2111d4faa3a608007f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/domain-master
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/domain-master/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:edb1d173c3dbe4c276345c5b51ecbc4ddbc092f2ab9bcbdbc018c7827eb38a14
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/domain-master/references/semantic-review.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f8be0914e2c5ecc771dfa5013d400e282803a0940d0236905daed05894ae627c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/empirical-prompt-tuning
-  runtime: null
-  scope: user
-  owners:
-  - mizchi/skills/empirical-prompt-tuning
-  active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/empirical-prompt-tuning/README.md
-  runtime: null
-  scope: user
-  owners:
-  - mizchi/skills/empirical-prompt-tuning
-  active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/empirical-prompt-tuning/SKILL-ja.md
-  runtime: null
-  scope: user
-  owners:
-  - mizchi/skills/empirical-prompt-tuning
-  active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/empirical-prompt-tuning/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - mizchi/skills/empirical-prompt-tuning
-  active_owner: mizchi/skills/empirical-prompt-tuning
-  content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/extreme-compact
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/extreme-compact/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:5d92367fa0535efb8cf4e5e245afc8b141f04aa43c7e00f8dc2802e258dcaa1f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/frame-problem
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/frame-problem/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:7482f3b551d3f42bc3468fb8adcaaf5b17bcd71ca4109f5b12b8fb49a0c0b5f7
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/frame-problem/references/question-loop.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:8e432ef20504effa9b92c83674110a3c793f3ddeb551afcf7635be740ce6d4ec
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/frame-problem/references/template.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:e7beb1dbc4f13862166550f429c0bbc6d05dbf59f69f80edc672a34c911000ee
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/herdr
-  runtime: null
-  scope: user
-  owners:
-  - herdrdev/herdr/skills/herdr
-  active_owner: herdrdev/herdr/skills/herdr
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/herdr/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - herdrdev/herdr/skills/herdr
-  active_owner: herdrdev/herdr/skills/herdr
-  content_hash: sha256:fbd9d502767f7dff29c211505a0bd9ba34e980ed4cc456247e2adc1642883984
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:ee92b359b7a2ea64926f55d5d896e2d88833f7d7acfd7fa4b2acf1de8aa56b3d
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/evidence.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:eb0ead1907d72fde66d5c25ed97a88f126ac315bca8e8a76926b1c1cb8a8b01f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/playbooks/behavior-change.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:d46cd7aca956fa25e7a11b2ff553dbc4f6c6b24c4ba8d53da11e6718070cc17e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/playbooks/bug-fix.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:dc76a41c3c08598a84deeff0418ae1c7cdc460f00cdaca2b023b1816369bd7cf
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/playbooks/refactor.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:26f41e26844874d47f29e3732d9bf9d298fc5b443ccad250e95a71cc5703e63c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/question.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f0d7abf6b12015327c35946e27f904af1c0cecd725455442ca85a80911842d3a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/self-review.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:d32140af67f6e16409a66f1ac3ab943844d29c87bc91db71f66af997bcb1f9a2
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/test-policy.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:519f4e8bcd3da8660676cb72d5574ef1a9930c726eff99f81cfe764333e43982
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/references/worktree.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:23a6cfb891e59337fd1dbf242c4bf02c96e4722c47ac0818d4b5278945cad317
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/scripts/lock.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:874e6689c8bc2f91d4e39979d570c679a4f62e688a170a7a2e3041cb580c8510
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/scripts/self-review.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a1f3d92d0daace4c05e4cdd4783bf2bcec1296f7e091bd74c7b39a77b610325b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/scripts/test-lock.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:0c50119ff54b552cfa2950d4ee28df3c8bc3988bf804b3023b445ed379e38b5a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/implement/scripts/test-self-review.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:2a0fd2b0085455f2b0449f58878780b80f3f353454cec9770ba06d82dc92abd2
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/locate
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/locate/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:868b3a5f9a3ce80deaa758367bbcd4529c14973f2317bff0da1aa4b53bdafd2c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/locate/scripts/locate.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:5d933b8bff970e1312f279eafaa1cbb213909ca7475d6f580e25543d76b6a107
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/locate/scripts/pr-state.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:7a959f29beb6df4f0b5386f23b52203456b32dc5eafd39c89ff5231da407fe1a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/locate/scripts/test-locate.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:c4b6220214de3b88c3209f604128f8481d4f383ab9c172ba998cc0c8732a3a20
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/locate/scripts/test-pr-state.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:3e04d454e06399de32e8f5af61043affebc2189a085abc8940efe3e9c0a8a0c4
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/manage-design-documents
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/manage-design-documents/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:1cbcc1e6038d595012ac4a3fcaee31a545ca1d85623ee34a23c36900084b7644
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/manage-design-documents/references/adr.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:d56595684fc701f848f8ad855b1b93e25f9327ae92f77e774474f48ebd1dfee5
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/manage-design-documents/references/design-doc.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:6b3ff3bedf5d083776f3ef8fe224b0bbbd04aca502ca989ca0ce4731c17a396f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:45baa94b1b868fff8254baa96ecba1aa1513a8c161e2db9e78195b633f86f452
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/agents/openai.yaml
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:699ef679d5de0507ae53beaeb5bf30563fe55da4e368f46100fb2bcfbd3b3c23
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-bot.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:6189be68b4ec5325b77f896901e58ed5c49106ad518647dcdf470195391a6a9f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-brief.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:596a31e5ae2e2e6521847ff228408e630ccf9d1bade8765eac725134975a9d8c
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-config.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:2103a66730e9c71fabae4b1989761931c4b40656f18a608a2caf19dad0ee68c2
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-hold.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:c8c8a30540aea8ae938eae6f123b25dcf25f0222a506d5c98487ebd3f6a53cec
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-question.jq
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:d70086fdf21be8cccd70526b86fe788de5d98969aad91dfccc4b2e685b72ea19
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-question.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:12893fc3fe8ea7317d812a9fdd73e20889a07da656e0eefbc3069528541d9777
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready-checks.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:e815c4a17fef50204047a4faef72614bbe88311e080872c8b24bdce736f4ca01
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready-commits.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:aec818f2120d69c7b8c61e8aef201e1e33156fcc6dddddf301babb4dfc5117b8
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready-epic.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:44429b81bfcb987ed7d62a1782c748528ce04e968048bb5e692e03276035c363
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready-head.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:e471a0779b7617e6ad9460f4f9779e35976a86143a04e7511d399dafa58eb705
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready-issue.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:ba6727303a9b3438cefcd677b201828e1157413074a96b6ec961cf958a9c512f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready.jq
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:0c9c95addb639c2d488fc1ffc5a7a42706b9fa4e3b38ba3d2ad8a48729d63c5b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-ready.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:3d82d510ebfaaad83fdcfa209a5723f148ab252a2916c4044a53a0bb07869bf8
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-records.jq
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:dbfd58f651d1b3eee90e944d62e60c7351a7ef6f64ce7642ce4b4c8d6ac411e8
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-start.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:0ec1629362c97067ed077e9495df0acf741d0722453c170e99c70d0910fae885
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-verdict.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:d9faa0de5f6b7ad7f1f7f7f7b1f7787a21c52ed2ed153fe3b29d65f85755c950
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-wait.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:877ce69a1f3a0d07613c9be179769a98fae3f4b7a9544573359e2b3b81616f23
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/oe-worktree.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:931b788704c3a0d8f5f3ae22c1f9d1cc2bde6aa79460b47ebc79ae7007754ecd
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-answer.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:802c060ce9d6940ea64784765aa398a6cab3b5583a7cca8c69e7f32789a7ce23
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-bot.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:317c8417ed14ec310f3485fd010a7d37f0d1cde8669c6f915c4634f798c59c79
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-brief.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:24356bac18cb289d914ff9f483a57770bbeea50f431cdd3ae509d0bc8834be8a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-hold.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f0975ea618f61c80ced71c7275dea9dd3636be0f019c0aea72eea2b6c0519d2b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-question.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:4f8194e90dc182f99d9878bfc6e246de73717ddc419bd9c0aac71344cc8a02ec
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-ready.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:147410a9f50116a623a10a44c7f9193513474b42c1fab7a596476efee550142e
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-start.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:0eeaf6159f920c91b7f0b1436f812d353a081d4fe87daf058d8d70ba56572868
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-verdict.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:6102006bd334129f82777d75a6156d5f968f9d4c3801e93e51540a1d65daa114
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-wait.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:e0c731a3003afb263448d81574618e85d4808515913f70ce5e9cdc8bbea1fcc3
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe-worktree.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:59893c4415ac02f07e7a4ea37b3432925cfaad9d0efd914c93a0c81a7373351a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/test-oe.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:16e9af472f1793a4b229d3747cb68ff83daceef4414ce56fff07df64a3f90a59
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-gh.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:eb179296a4bc102a7b575fdfac70b197369e582bf895365f29ad4884b2c4c088
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github-write.jq
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a2e729e937cb3b5a23c3f09b8efc79343969790aedb05f33ab25837eb95190f8
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/orchestrate-epic/scripts/testdata/fake-github.jq
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:cf3b1797a6d69499104b4fd9304e0c3a4c689b1c908178783439b85f331ef93f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:10c7125b19a8e90d01da36ce02642624264f0d52f3f716fffd6f64843443eae5
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next/scripts/pick-discussions.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:181769731b55397814a7927b0c4f2f7d616721450515726fdde2cd7e4d627b73
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next/scripts/pick-issues.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:bf2a0acedde8438f5f9b58c5306fe20d2c43e929b399ef24288271593483121d
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next/scripts/pick-prs.graphql
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f6cf46cc76175dd5a9bcbba5c56733ff26b23485d874ae789175dfc82e4b4f50
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next/scripts/pick.jq
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:bae6e39ec60e30d4b005c04696ec66bc7c192704dd83b6fa0e058ce6d1b8f54a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next/scripts/pick.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:8b01ee58d01bc02f636eb447c56d4195abe54932677187d65c43a376e28a2aaf
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pick-next/scripts/test-pick.bats
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:f4d2019348643133a6d0af30727be47471a1319248185a3dffeddc9a59a4ffae
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-doc-review-pe
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-doc-review-pe/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:ea654d4a90957c855a64cc9d23227a30c7ed7d1d5c4702c08967100a6d1d8478
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-doc-review-pe/scripts/pr-review-pe-identify-pr.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:845dc1c54f113ce9bf1ec1e6f1366398e54f40193965f6d5bf6986458fc3a63b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-owner
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-owner/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:5648434a5e651082229a902df6b689a2aeed1929d3d46e3877d25e4008fe5299
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-owner/agents/openai.yaml
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-review-pe
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-review-pe/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:dce23e667df87f9aad362dec9c811c6c11998f43a5a6e95988f97951d04fd6bb
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-review-pe/references/ai-specific-risks.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:dc842fc0dce7d7636e93724f2e2d9d3fa37d2ff82f1470f9a0651fb7328f2fe2
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-review-pe/references/existing-pattern-matching.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a07ef21da8d1fe50b9eb0116530ba45a184f7d36d2fa8b613c0a2df402b2c8c8
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-review-pe/references/observability-gap.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:14512c57e41ab0c1dc8336db2a8482ee34d8d01e3873cfb00c5f94e9481047dd
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-review-pe/references/specialist-restart.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:00b59c07ca7fb76588dc2da230abc68fd9cb99b4cc75b266bb156c59198ac228
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-review-pe/scripts/pr-review-pe-identify-pr.sh
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:845dc1c54f113ce9bf1ec1e6f1366398e54f40193965f6d5bf6986458fc3a63b
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-verify
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-verify/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:5f01da6c7be59cb108ad8099f7db362a5c62ddb15901b33fb5a7c59f0eef79be
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/pr-verify/agents/openai.yaml
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/shakedown
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/shakedown/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:81a1a10ac6937d85d2cab78843fd8e62eaabad7af46d945776e787acd06c1d9a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/shakedown/references/rebaseline.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:37fce2e094f91cc001f37c294ee9b51c51528ae631fb00b3bdbd9c3310bf7e3a
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/shakedown/references/template.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:e7511e302b1a5913575be280eaba943ccfd3acd73e8835079a1a0afabac264e5
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/shakedown/references/viewpoints.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:1076b156e4ee0a4d0b84637b45ff80506ed40e3026d671e92d7a198eeb97a141
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/skill-cleaner
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/skill-cleaner/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:3028fa526dbb5769c8f81dcf2b223a7c0a5d3badddacd551d73604d6afd8161f
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/steering-audit
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/steering-audit/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:c5e3cca53cc0fb89ea5412868c2fda1918704a7f885856c448858b34d216d629
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/steering-audit/agents/openai.yaml
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/tear-down
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/tear-down/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: sha256:a9fe728d256eef32bcbb0b47c24a401cbb25b11d837ad80b9ae3b49f0983c293
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/why-man
-  runtime: null
-  scope: user
-  owners:
-  - maro114510/skills
-  active_owner: maro114510/skills
-  content_hash: null
-- kind: project-relative
-  target: opencode
-  value: .config/opencode/skills/why-man/SKILL.md
   runtime: null
   scope: user
   owners:

@@ -10,10 +10,11 @@ dependencies:
   apm:
     - maro114510/skills#main
     - maro114510/private-skills#main
-    - mizchi/skills/empirical-prompt-tuning#f9a3069b86a7813c9f39a878667fc811c65b93f1
+    - mizchi/skills/empirical-prompt-tuning#main
     - yoshiko-pg/difit/skills/difit#v5.0.12
     - yoshiko-pg/difit/skills/difit-review#v5.0.12
     - herdrdev/herdr/skills/herdr#v0.9.5
+    - github/gh-stack/skills/gh-stack#main
   mcp: []
 includes: auto
 scripts: {}
